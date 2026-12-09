@@ -86,6 +86,10 @@
 	// first or not.  Its defined In Initialize yet its run first in templates
 	// BEFORE so... hummm
 	SSmapping.reg_in_areas_in_z(areas)
+	// Template rooms often reuse broad area types, so profile the loaded turf
+	// footprint itself instead of changing the shared area's legacy environment.
+	for(var/turf/template_turf as anything in turfs)
+		template_turf.acoustic_auto_profile = TRUE
 	if(!SSatoms.initialized)
 		return
 
@@ -96,6 +100,7 @@
 	// need these two below?
 	SSmachines.setup_template_powernets(cables)
 	SSair.setup_template_machinery(atmos_machines)
+	GLOB.acoustic_system.assign_room_profiles(turfs)
 
 	//calculate all turfs inside the border
 	var/list/template_and_bordering_turfs = block(
@@ -128,6 +133,10 @@
 	//initialize things that are normally initialized after map load
 	initTemplateBounds(bounds)
 	smooth_zlevel(world.maxz)
+	GLOB.acoustic_system.assign_room_profiles(block(
+		bounds[MAP_MINX], bounds[MAP_MINY], bounds[MAP_MINZ],
+		bounds[MAP_MAXX], bounds[MAP_MAXY], bounds[MAP_MAXZ],
+	))
 	log_game("Z-level [name] loaded at [x],[y],[world.maxz]")
 
 	return level
@@ -185,6 +194,7 @@
 	if(has_ceiling)
 		var/affected_turfs = get_affected_turfs(T, FALSE)
 		generate_ceiling(affected_turfs)
+		GLOB.acoustic_system.assign_room_profiles(affected_turfs)
 
 	log_game("[name] loaded at [T.x],[T.y],[T.z]")
 	return bounds

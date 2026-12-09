@@ -703,7 +703,7 @@ GAME_VERB_SRC(/obj/item, move_to_top, oview(1), "Move To Top", null)
 
 /obj/item/proc/sound_chain(sound_to_play, volume = HALFWAY_SOUND_VOLUME, target = src)
 	if(sound_to_play)
-		playsound(target, sound_to_play, volume, sound_vary, ignore_walls = FALSE)
+		playsound(target, sound_to_play, volume, sound_vary, ignore_walls = FALSE, acoustic_profile = /datum/acoustic_event_profile/item_interaction)
 		return TRUE
 	return FALSE
 

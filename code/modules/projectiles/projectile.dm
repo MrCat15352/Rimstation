@@ -32,6 +32,8 @@
 	/// One of three suppression states: NONE displays the hit message and produces a loud sound,
 	/// QUIET makes a quiet sound and only lets the victim know they've been shot, and VERY only makes a very quiet sound with no messages
 	var/suppressed = SUPPRESSED_NONE
+	/// Set by pellet-cloud tracking to avoid repeating impact audio for the same target within one hit event.
+	var/suppress_impact_sound_for_hit = FALSE
 	/// Original clicked target
 	var/atom/original = null
 	/// Initial target x coordinate offset of the projectile
@@ -348,6 +350,9 @@
  */
 /obj/projectile/proc/on_hit(atom/target, blocked = 0, pierce_hit)
 	SHOULD_CALL_PARENT(TRUE)
+	// Pellet-cloud callbacks may suppress duplicate impact audio for this particular target.
+	// Reset per hit so ricocheting pellets can still make a sound on a different target.
+	suppress_impact_sound_for_hit = FALSE
 
 	// i know that this is probably more with wands and gun mods in mind, but it's a bit silly that the projectile on_hit signal doesn't ping the projectile itself.
 	// maybe we care what the projectile thinks! See about combining these via args some time when it's not 5AM
@@ -371,17 +376,18 @@
 		impact_x = entry_x + movement_vector?.pixel_x * rand(0, ICON_SIZE_X / 2)
 		impact_y = entry_y + movement_vector?.pixel_y * rand(0, ICON_SIZE_Y / 2)
 	// SKYRAT EDIT ADDITION BEGIN - IMPACT SOUNDS
-	var/impact_sound
-	if(hitsound)
-		impact_sound = hitsound
-	else
-		impact_sound = target.impact_sound
-		get_sfx()
-	playsound(src, get_sfx_skyrat(impact_sound), vol_by_damage(), TRUE, -1)
-	// SKYRAT EDIT ADDITION END
+	if(!suppress_impact_sound_for_hit)
+		var/impact_sound
+		if(hitsound)
+			impact_sound = hitsound
+		else
+			impact_sound = target.impact_sound
+			get_sfx()
+		playsound(src, get_sfx_skyrat(impact_sound), vol_by_damage(), TRUE, -1)
 
-	if(isturf(target) && hitsound_wall)
-		playsound(src, hitsound_wall, clamp(vol_by_damage() + (suppressed ? 0 : 20), 0, 100), TRUE, -1)
+		if(isturf(target) && hitsound_wall)
+			playsound(src, hitsound_wall, clamp(vol_by_damage() + (suppressed ? 0 : 20), 0, 100), TRUE, -1)
+	// SKYRAT EDIT ADDITION END
 
 	if(damage > 0 && (damage_type == BRUTE || damage_type == BURN) && iswallturf(target_turf) && prob(75))
 		var/turf/closed/wall/target_wall = target_turf
@@ -390,9 +396,6 @@
 
 		target_wall.add_dent(WALL_DENT_SHOT, impact_x, impact_y)
 		return BULLET_ACT_HIT
-
-	if (hitsound)
-		playsound(src, hitsound, vol_by_damage(), TRUE, -1)
 
 	if (!isliving(target))
 		if(impact_effect_type && !hitscan)

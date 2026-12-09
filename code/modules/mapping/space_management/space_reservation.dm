@@ -41,6 +41,7 @@
 /datum/turf_reservation/proc/Release()
 	bottom_left_turfs.Cut()
 	top_right_turfs.Cut()
+	z_size = 0
 
 	var/list/reserved_copy = reserved_turfs.Copy()
 	SSmapping.used_turfs -= reserved_turfs
@@ -214,9 +215,18 @@
 
 /// Calculates the effective bounds information for the given turf. Returns a list of the information, or null if not applicable.
 /datum/turf_reservation/proc/calculate_turf_bounds_information(turf/target)
-	for(var/z_idx in 1 to z_size)
+	if(!target)
+		return
+	// A reservation can be released or only partially built while old turf references
+	// are still resolving their vertical links. Use the bounds that actually exist.
+	var/bounds_count = min(z_size, length(bottom_left_turfs), length(top_right_turfs))
+	if(bounds_count < 1)
+		return
+	for(var/z_idx in 1 to bounds_count)
 		var/turf/bottom_left = bottom_left_turfs[z_idx]
 		var/turf/top_right = top_right_turfs[z_idx]
+		if(!bottom_left || !top_right)
+			continue
 		var/bl_x = bottom_left.x
 		var/bl_y = bottom_left.y
 		var/tr_x = top_right.x
@@ -236,6 +246,7 @@
 
 		var/list/return_information = list()
 		return_information["z_idx"] = z_idx
+		return_information["z_count"] = bounds_count
 		return_information["offset_x"] = target.x - bl_x
 		return_information["offset_y"] = target.y - bl_y
 		return return_information
@@ -249,7 +260,7 @@
 
 	var/z_idx = bounds_info["z_idx"]
 	// check what z level, if its the max, then there is no turf below
-	if(z_idx == z_size)
+	if(z_idx >= bounds_info["z_count"])
 		return null
 
 	var/offset_x = bounds_info["offset_x"]

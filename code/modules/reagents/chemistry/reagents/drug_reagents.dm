@@ -658,7 +658,7 @@
 
 	game_plane_master_controller.remove_filter("blastoff_filter")
 	game_plane_master_controller.remove_filter("blastoff_wave")
-	dancer.sound_environment_override = NONE
+	dancer.sound_environment_override = SOUND_ENVIRONMENT_NONE
 
 /datum/reagent/drug/blastoff/on_mob_life(mob/living/carbon/dancer, seconds_per_tick, metabolization_ratio)
 	. = ..()
@@ -793,7 +793,7 @@
 
 		to_chat(invisible_man, span_notice("As you sober up, opacity once again returns to your body meats."))
 
-	invisible_man.sound_environment_override = NONE
+	invisible_man.sound_environment_override = SOUND_ENVIRONMENT_NONE
 
 	if(!invisible_man.hud_used)
 		return
@@ -860,7 +860,7 @@ If you have at over 25u in your body you restore more than 20 stamina per cycle,
 /datum/reagent/drug/kronkaine/on_mob_end_metabolize(mob/living/kronkaine_fiend)
 	. = ..()
 	kronkaine_fiend.remove_actionspeed_modifier(/datum/actionspeed_modifier/kronkaine)
-	kronkaine_fiend.sound_environment_override = NONE
+	kronkaine_fiend.sound_environment_override = SOUND_ENVIRONMENT_NONE
 	//Stop the rapid heartneats, we make sure we are not in crit as to not mess with the heartbeats from organ/heart.
 	if(!IS_UNCONSCIOUS_OR_CRIT(kronkaine_fiend))
 		kronkaine_fiend.stop_sound_channel(CHANNEL_HEARTBEAT)

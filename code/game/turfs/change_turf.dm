@@ -97,6 +97,7 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	var/old_lattice_underneath = lattice_underneath
 
 	var/old_bp = blueprint_data
+	var/old_acoustic_auto_profile = acoustic_auto_profile
 	blueprint_data = null
 
 	var/list/old_baseturfs = baseturfs
@@ -105,6 +106,7 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	weak_reference = null
 
 	var/list/post_change_callbacks = list()
+	GLOB.acoustic_system?.invalidate_turf(src)
 	SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path, new_baseturfs, flags, post_change_callbacks)
 
 	changing_turf = TRUE
@@ -116,6 +118,7 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	// Turf references survive replacement, but their signal lists must be set before Initialize.
 	var/turf/new_turf = new path(src, old_listen_lookup, old_signal_procs)
 	new_turf.turf_flags |= carryover_turf_flags
+	new_turf.acoustic_auto_profile = old_acoustic_auto_profile
 
 	for(var/datum/callback/callback as anything in post_change_callbacks)
 		callback.InvokeAsync(new_turf)

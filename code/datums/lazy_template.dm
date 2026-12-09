@@ -122,6 +122,8 @@
 	SSlighting.setup_static_lighting_if_needed(loaded_turfs)
 	SSmachines.setup_template_powernets(loaded_cables)
 	SSair.setup_template_machinery(loaded_atmospherics)
+	// Profiles are assigned only after the generated map and its blockers are initialized.
+	GLOB.acoustic_system.assign_room_profiles(loaded_turfs)
 
 	SEND_SIGNAL(src, COMSIG_LAZY_TEMPLATE_LOADED, loaded_atom_movables, loaded_turfs, loaded_areas)
 	reservations += reservation

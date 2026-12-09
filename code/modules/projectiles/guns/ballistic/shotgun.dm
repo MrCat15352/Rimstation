@@ -30,6 +30,45 @@
 
 	pb_knockback = 2
 
+	/// Enables alternate sounds when reloading an entirely empty shotgun.
+	var/empty_reload = FALSE
+	/// Sound for the first pump action after an empty reload.
+	var/empty_pumpsound_back
+	/// Sound for the second pump action after an empty reload.
+	var/empty_pumpsound_forward
+	/// Sound used when inserting a shell into an entirely empty shotgun.
+	var/empty_loadshell_sound
+	/// 0 = inactive, 1 = play back, 2 = play forward.
+	var/empty_reload_sound_step = 0
+
+
+/obj/item/gun/ballistic/shotgun/play_ammo_load_sound(was_completely_empty = FALSE)
+	if(empty_reload && was_completely_empty)
+		empty_reload_sound_step = 1
+		if(empty_loadshell_sound)
+			playsound(src, empty_loadshell_sound, load_sound_volume, load_sound_vary)
+			return
+	..()
+
+
+/obj/item/gun/ballistic/shotgun/get_rack_sound()
+	if(empty_reload)
+		switch(empty_reload_sound_step)
+			if(1)
+				return empty_pumpsound_back
+			if(2)
+				return empty_pumpsound_forward
+	return ..()
+
+/obj/item/gun/ballistic/shotgun/after_rack()
+	if(empty_reload)
+		switch(empty_reload_sound_step)
+			if(1)
+				empty_reload_sound_step = 2
+			if(2)
+				empty_reload_sound_step = 0
+	return ..()
+
 /obj/item/gun/ballistic/shotgun/blow_up(mob/user)
 	. = 0
 	if(chambered?.loaded_projectile)
@@ -48,6 +87,10 @@
 	inhand_icon_state = "shotgun"
 	fire_delay = 8 DECISECONDS
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/shot/riot
+	empty_reload = TRUE
+	empty_pumpsound_back = 'sound/items/weapons/gun/Shotguns_reheated/Riot/Riotempty_back.ogg'
+	empty_pumpsound_forward = 'sound/items/weapons/gun/Shotguns_reheated/Riot/Riotempty_forward.ogg'
+	empty_loadshell_sound = 'sound/items/weapons/gun/Shotguns_reheated/Shared/chambershell.ogg'
 	sawn_desc = "Come with me if you want to live."
 	can_be_sawn_off = TRUE
 	chambered_attack_block = TRUE // necessary for riot shotgun due to fire_delay and wanting to shoot point blank without accidental melee

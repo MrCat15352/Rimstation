@@ -44,7 +44,7 @@
 	spin_chamber(user)
 	return CLICK_ACTION_SUCCESS
 
-/obj/item/gun/ballistic/revolver/fire_sounds()
+/obj/item/gun/ballistic/revolver/fire_sounds(list/precomputed_listeners = null)
 	var/frequency_to_use = sin((90/magazine?.max_ammo) * get_ammo(TRUE, FALSE)) // fucking REVOLVERS
 	var/click_frequency_to_use = 1 - frequency_to_use * 0.75
 	var/play_click = sqrt(magazine?.max_ammo) > get_ammo(TRUE, FALSE)
@@ -53,9 +53,10 @@
 		if(play_click)
 			playsound(src, 'sound/items/weapons/gun/general/ballistic_click.ogg', suppressed_volume, vary_fire_sound, ignore_walls = FALSE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0, frequency = click_frequency_to_use)
 	else
-		playsound(src, fire_sound, fire_sound_volume, vary_fire_sound)
+		playsound(src, fire_sound, fire_sound_volume, vary_fire_sound, acoustic_profile = fire_sound_acoustic_profile, precomputed_listeners = precomputed_listeners, use_precomputed_listeners = !isnull(precomputed_listeners))
 		if(play_click)
 			playsound(src, 'sound/items/weapons/gun/general/ballistic_click.ogg', fire_sound_volume, vary_fire_sound, frequency = click_frequency_to_use)
+	return suppressed ? suppressed_sound : fire_sound
 
 GAME_VERB(/obj/item/gun/ballistic/revolver, spin, "Spin Chamber", null)
 	spin_chamber(usr)

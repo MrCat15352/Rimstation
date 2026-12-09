@@ -223,7 +223,7 @@
 /obj/item/gun/ballistic/add_weapon_description()
 	AddElement(/datum/element/weapon_description, attached_proc = PROC_REF(add_notes_ballistic))
 
-/obj/item/gun/ballistic/fire_sounds()
+/obj/item/gun/ballistic/fire_sounds(list/precomputed_listeners = null)
 	var/max_ammo = magazine?.max_ammo || initial(spawn_magazine_type.max_ammo)
 	var/current_ammo = get_ammo()
 	var/frequency_to_use = sin((90 / max_ammo) * current_ammo)
@@ -234,9 +234,10 @@
 		if(play_click && click_on_low_ammo)
 			playsound(src, 'sound/items/weapons/gun/general/ballistic_click.ogg', suppressed_volume, vary_fire_sound, ignore_walls = FALSE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0, frequency = click_frequency_to_use)
 	else
-		playsound(src, fire_sound, fire_sound_volume, vary_fire_sound)
+		playsound(src, fire_sound, fire_sound_volume, vary_fire_sound, acoustic_profile = fire_sound_acoustic_profile, precomputed_listeners = precomputed_listeners, use_precomputed_listeners = !isnull(precomputed_listeners))
 		if(play_click && click_on_low_ammo)
 			playsound(src, 'sound/items/weapons/gun/general/ballistic_click.ogg', fire_sound_volume, vary_fire_sound, frequency = click_frequency_to_use)
+	return suppressed ? suppressed_sound : fire_sound
 
 
 /**
@@ -474,24 +475,35 @@
 	UnregisterSignal(chambered, COMSIG_MOVABLE_MOVED)
 	chambered = null
 
+/// Returns the sound used when cycling the weapon.
+/obj/item/gun/ballistic/proc/get_rack_sound()
+	return rack_sound
+
+/// Called after a successful rack cycle.
+/obj/item/gun/ballistic/proc/after_rack()
+	return
+
 ///updates a bunch of racking related stuff and also handles the sound effects and the like
+/// Updates racking-related state and handles the associated sound effects.
 /obj/item/gun/ballistic/proc/rack(mob/user = null)
-	if (bolt_type == BOLT_TYPE_NO_BOLT) //If there's no bolt, nothing to rack
+	if(bolt_type == BOLT_TYPE_NO_BOLT)
 		return
-	if (bolt_type == BOLT_TYPE_OPEN)
-		if(!bolt_locked) //If it's an open bolt, racking again would do nothing
-			if (user)
+	if(bolt_type == BOLT_TYPE_OPEN)
+		if(!bolt_locked)
+			if(user)
 				balloon_alert(user, "[bolt_wording] already cocked!")
 			return
 		bolt_locked = FALSE
-	if (user)
+	if(user)
 		balloon_alert(user, "[bolt_wording] racked")
+	var/rack_sound_to_play = get_rack_sound()
 	process_chamber(!chambered, FALSE)
-	if (bolt_type == BOLT_TYPE_LOCKING && !chambered)
+	if(bolt_type == BOLT_TYPE_LOCKING && !chambered)
 		bolt_locked = TRUE
 		playsound(src, lock_back_sound, lock_back_sound_volume, lock_back_sound_vary)
-	else
-		playsound(src, rack_sound, rack_sound_volume, rack_sound_vary)
+	else if(rack_sound_to_play)
+		playsound(src, rack_sound_to_play, rack_sound_volume, rack_sound_vary)
+	after_rack()
 	update_appearance()
 
 ///Drops the bolt from a locked position
@@ -596,20 +608,24 @@
 	if (can_be_sawn_off && try_sawoff(user, tool))
 		return ITEM_INTERACT_SUCCESS
 
+/// Plays the sound for loading ammunition into the weapon.
+/obj/item/gun/ballistic/proc/play_ammo_load_sound(was_completely_empty = FALSE)
+	playsound(src, load_sound, load_sound_volume, load_sound_vary)
+
 /obj/item/gun/ballistic/proc/load_gun(obj/item/ammo, mob/living/user)
-	if (chambered && !chambered.loaded_projectile)
+	// Capture the state before ejecting a spent chambered casing.
+	var/was_completely_empty = !chambered && (!magazine || !magazine.ammo_count())
+	if(chambered && !chambered.loaded_projectile)
 		chambered.forceMove(drop_location())
 		if(length(magazine?.stored_ammo) && chambered != magazine.stored_ammo[1])
 			magazine.stored_ammo -= chambered
 		chambered = null
-
 	var/num_loaded = magazine?.try_load(user, ammo, silent = TRUE)
-	if (!num_loaded)
+	if(!num_loaded)
 		return FALSE
-
-	handle_box_reload(user, ammo, num_loaded) // BUBBER EDIT CHANGE - Original: balloon_alert(user, "[num_loaded] [cartridge_wording]\s loaded")
-	playsound(src, load_sound, load_sound_volume, load_sound_vary)
-	if (chambered == null && bolt_type == BOLT_TYPE_NO_BOLT)
+	handle_box_reload(user, ammo, num_loaded)
+	play_ammo_load_sound(was_completely_empty)
+	if(chambered == null && bolt_type == BOLT_TYPE_NO_BOLT)
 		chamber_round()
 	ammo.update_appearance()
 	update_appearance()

@@ -163,20 +163,20 @@
 /datum/sound_token/proc/send_listener_sound(mob/listener_mob, update_sound)
 	PRIVATE_PROC(TRUE)
 
-	sound.status = sound_status|listeners[listener_mob]
+	var/sound/listener_sound = clone_sound_datum(sound)
+	listener_sound.status = sound_status|listeners[listener_mob]
 	if(update_sound)
-		sound.status |= SOUND_UPDATE
+		listener_sound.status |= SOUND_UPDATE
 	else
-		sound.offset = calculate_offset()
+		listener_sound.offset = calculate_offset()
 
-	if(sound.status & SOUND_MUTE)
-		SEND_SOUND(listener_mob, sound)
+	if(listener_sound.status & SOUND_MUTE)
+		SEND_SOUND(listener_mob, listener_sound)
 		return
 
-	if(!listener_mob.playsound_local(get_turf(source), vol = volume, falloff_exponent = falloff_exponent, channel = sound_channel, sound_to_use = sound, max_distance = range, falloff_distance = falloff_distance, use_reverb = TRUE))
-		sound.status = SOUND_UPDATE|SOUND_MUTE
-		SEND_SOUND(listener_mob, sound)
-	sound.offset = null
+	if(!listener_mob.playsound_local(get_turf(source), vol = volume, falloff_exponent = falloff_exponent, channel = sound_channel, sound_to_use = listener_sound, max_distance = range, falloff_distance = falloff_distance, use_reverb = TRUE))
+		listener_sound.status = SOUND_UPDATE|SOUND_MUTE
+		SEND_SOUND(listener_mob, listener_sound)
 
 /datum/sound_token/proc/update_all_listeners()
 	for(var/mob/listener_mob in listeners)

@@ -1,3 +1,46 @@
+/// Returns client mobs from a bounded turf region. Used only for generated maps,
+/// whose freshly reserved turfs may not yet be represented in the spatial index.
+/proc/get_generated_map_sound_listeners(turf/center_turf, listener_range)
+	if(!center_turf)
+		return
+	. = list()
+	for(var/turf/candidate_turf in range(listener_range, center_turf))
+		if(get_dist(center_turf, candidate_turf) > listener_range)
+			continue
+		for(var/atom/movable/holder as anything in candidate_turf)
+			var/list/client_mobs = holder.important_recursive_contents?[RECURSIVE_CONTENTS_CLIENT_MOBS]
+			if(client_mobs)
+				. |= client_mobs
+
+/// Collects one range-bounded listener superset for layered acoustic events such as gun reports and tails.
+/// The caller supplies the largest acoustic range required by any layer. Each playsound call still
+/// applies its own propagation map and maximum distance, so this only shares spatial discovery.
+/proc/get_acoustic_sound_listener_candidates(turf/turf_source, listener_range)
+	if(!turf_source)
+		return list()
+	var/source_z = turf_source.z
+	var/list/listeners = get_hearers_in_range(listener_range, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
+	var/turf/above_turf = GET_TURF_ABOVE(turf_source)
+	var/turf/below_turf = GET_TURF_BELOW(turf_source)
+	var/source_has_vertical_path = (above_turf && (turf_source.acoustic_vertical_link || above_turf.acoustic_vertical_link || istransparentturf(turf_source) || istransparentturf(above_turf))) || (below_turf && (turf_source.acoustic_vertical_link || below_turf.acoustic_vertical_link || istransparentturf(turf_source) || istransparentturf(below_turf)))
+	var/list/stacked_levels = SSmapping.get_connected_levels(turf_source)
+	var/source_can_reach_other_z = source_has_vertical_path || length(stacked_levels) > 1
+	var/source_is_generated = turf_source.acoustic_auto_profile || (turf_source.turf_flags & RESERVATION_TURF)
+	if(source_is_generated && !length(listeners))
+		listeners |= get_generated_map_sound_listeners(turf_source, listener_range)
+	if(source_can_reach_other_z && length(stacked_levels) > 1)
+		for(var/connected_z in stacked_levels)
+			if(connected_z == source_z)
+				continue
+			var/turf/level_origin = locate(turf_source.x, turf_source.y, connected_z)
+			if(!level_origin)
+				continue
+			var/list/level_listeners = get_hearers_in_range(listener_range, level_origin, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
+			if(source_is_generated && !length(level_listeners))
+				level_listeners = get_generated_map_sound_listeners(level_origin, listener_range)
+			listeners |= level_listeners
+	return listeners
+
 /**
  * playsound is a proc used to play a 3D sound in a specific range. This uses SOUND_RANGE + extra_range to determine that.
  *
@@ -16,7 +59,7 @@
  * * volume_preference - Optional: Will be checked to modify the volume of the sound for each listener.
  * * min_volume - minimum volume the sound can reach at max_range.
  */
-/proc/playsound(atom/source, soundin, vol as num, vary, extrarange as num, falloff_exponent = SOUND_FALLOFF_EXPONENT, frequency = null, channel = 0, pressure_affected = TRUE, ignore_walls = TRUE, falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE, use_reverb = TRUE, datum/preference/numeric/volume/volume_preference = null, min_volume = 3)
+/proc/playsound(atom/source, soundin, vol as num, vary, extrarange as num, falloff_exponent = SOUND_FALLOFF_EXPONENT, frequency = null, channel = 0, pressure_affected = TRUE, ignore_walls = TRUE, falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE, use_reverb = TRUE, datum/preference/numeric/volume/volume_preference = null, min_volume = 3, acoustic_profile, list/precomputed_listeners = null, use_precomputed_listeners = FALSE)
 	if(isarea(source))
 		CRASH("playsound(): source is an area")
 
@@ -26,6 +69,8 @@
 	if(!soundin)
 		CRASH("playsound(): no soundin passed")
 
+	// All world sounds use acoustic transmission unless they provide a specialized event profile.
+	acoustic_profile = acoustic_profile || /datum/acoustic_event_profile/world_sound
 
 	var/turf/turf_source = get_turf(source)
 	if (!turf_source)
@@ -36,6 +81,8 @@
 
 	var/sound/S = isdatum(soundin) ? soundin : sound(get_sfx(soundin))
 	var/maxdistance = SOUND_RANGE + extrarange
+	var/datum/acoustic_event_profile/event_profile = GLOB.acoustic_system.get_event_profile(acoustic_profile)
+	var/acoustic_maxdistance = maxdistance * (event_profile ? event_profile.range_multiplier : 1)
 	var/source_z = turf_source.z
 
 	if (falloff_distance >= maxdistance)
@@ -45,34 +92,125 @@
 		frequency = get_rand_frequency() // skips us having to do it per-sound later. should just make this a macro tbh
 
 	var/list/listeners
-
 	var/turf/above_turf = GET_TURF_ABOVE(turf_source)
 	var/turf/below_turf = GET_TURF_BELOW(turf_source)
+	var/source_has_vertical_path = (above_turf && (turf_source.acoustic_vertical_link || above_turf.acoustic_vertical_link || istransparentturf(turf_source) || istransparentturf(above_turf))) || (below_turf && (turf_source.acoustic_vertical_link || below_turf.acoustic_vertical_link || istransparentturf(turf_source) || istransparentturf(below_turf)))
+	var/list/stacked_levels = SSmapping.get_connected_levels(turf_source)
+	var/source_can_reach_other_z = source_has_vertical_path || length(stacked_levels) > 1
+	var/source_is_generated = turf_source.acoustic_auto_profile || (turf_source.turf_flags & RESERVATION_TURF)
 
-	if(ignore_walls)
-		listeners = get_hearers_in_range(maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
-		if(above_turf && istransparentturf(above_turf))
-			listeners += get_hearers_in_range(maxdistance, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
+	if(use_precomputed_listeners)
+		listeners = precomputed_listeners
+	else
+		if(acoustic_profile)
+			listeners = get_hearers_in_range(acoustic_maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
+		else if(ignore_walls)
+			listeners = get_hearers_in_range(maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
+			if(above_turf && istransparentturf(above_turf))
+				listeners += get_hearers_in_range(maxdistance, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
 
-		if(below_turf && istransparentturf(turf_source))
-			listeners += get_hearers_in_range(maxdistance, below_turf, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
+			if(below_turf && istransparentturf(turf_source))
+				listeners += get_hearers_in_range(maxdistance, below_turf, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
 
-	else //these sounds don't carry through walls
-		listeners = get_hearers_in_view(maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
+		else //legacy non-acoustic sound path
+			listeners = get_hearers_in_view(acoustic_maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
 
-		if(above_turf && istransparentturf(above_turf))
-			listeners += get_hearers_in_view(maxdistance, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
+			if(above_turf && istransparentturf(above_turf))
+				listeners += get_hearers_in_view(acoustic_maxdistance, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
 
-		if(below_turf && istransparentturf(turf_source))
-			listeners += get_hearers_in_view(maxdistance, below_turf, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
-		for(var/mob/listening_ghost as anything in SSmobs.dead_players_by_zlevel[source_z])
-			listeners += listening_ghost
+			if(below_turf && istransparentturf(turf_source))
+				listeners += get_hearers_in_view(acoustic_maxdistance, below_turf, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
+			for(var/mob/listening_ghost as anything in SSmobs.dead_players_by_zlevel[source_z])
+				listeners += listening_ghost
+
+		// Listener recovery always uses the spatial grid and remains range-bounded. For
+		// connected z-levels, query around the same coordinates on each reachable level.
+		if(acoustic_profile && source_is_generated && !length(listeners))
+			listeners |= get_generated_map_sound_listeners(turf_source, acoustic_maxdistance)
+		if(acoustic_profile && source_can_reach_other_z && length(stacked_levels) > 1)
+			for(var/connected_z in stacked_levels)
+				if(connected_z == source_z)
+					continue
+				var/turf/level_origin = locate(turf_source.x, turf_source.y, connected_z)
+				if(level_origin)
+					var/list/level_listeners = get_hearers_in_range(acoustic_maxdistance, level_origin, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
+					if(source_is_generated && !length(level_listeners))
+						level_listeners = get_generated_map_sound_listeners(level_origin, acoustic_maxdistance)
+					listeners |= level_listeners
+	var/list/transmissions_by_turf
+	var/list/acoustic_distances_by_turf
+	var/use_full_propagation = event_profile && event_profile.use_full_propagation
+	var/has_cross_z_listener = FALSE
+	if(acoustic_profile && source_can_reach_other_z)
+		for(var/mob/vertical_listener as anything in listeners)
+			var/turf/vertical_turf = get_turf(vertical_listener)
+			if(vertical_turf && vertical_turf.z != source_z)
+				use_full_propagation = TRUE
+				has_cross_z_listener = TRUE
+				break
+	if(acoustic_profile && use_full_propagation && length(listeners))
+		// Gunshots already provide a shared listener superset. On a single z-level,
+		// calculate only the propagation results needed by those listeners instead
+		// of expanding the complete audible region. Cross-z events retain the full
+		// snapshot path because vertical connectivity can produce non-local routes.
+		var/list/target_turfs
+		if(use_precomputed_listeners && !has_cross_z_listener)
+			target_turfs = list()
+			for(var/mob/target_listener as anything in listeners)
+				var/turf/target_turf = get_turf(target_listener)
+				if(!target_turf || target_turf.z != source_z || target_turfs[target_turf])
+					continue
+				// Euclidean distance is a lower bound on any traversable route. Targets
+				// outside it cannot be reached within this profile's distance budget.
+				if(get_dist_euclidean(turf_source, target_turf) > acoustic_maxdistance)
+					continue
+				target_turfs[target_turf] = TRUE
+		if(length(target_turfs))
+			transmissions_by_turf = list()
+			acoustic_distances_by_turf = list()
+			GLOB.acoustic_system.get_transmission(turf_source, null, acoustic_maxdistance, null, transmissions_by_turf, acoustic_distances_by_turf, event_profile, target_turfs)
+		else if(use_precomputed_listeners && !has_cross_z_listener)
+			// Every candidate listener was outside the acoustic range's Euclidean lower
+			// bound. No route can make those listeners reachable, so do not fall back to
+			// an expensive full-region snapshot that cannot produce a playback recipient.
+			transmissions_by_turf = list()
+			acoustic_distances_by_turf = list()
+			GLOB.acoustic_system.transmission_targeted_empty_skips++
+		else
+			var/list/propagation_snapshot = GLOB.acoustic_system.get_transmission_snapshot(turf_source, acoustic_maxdistance, acoustic_profile)
+			transmissions_by_turf = propagation_snapshot["transmission"]
+			acoustic_distances_by_turf = propagation_snapshot["distance"]
 
 	for(var/mob/listening_mob in listeners)//had nulls sneak in here, hence the typecheck
 		var/turf/mob_turf = get_turf(listening_mob)
 		if(!mob_turf)
 			continue
-		if(get_dist_euclidean(mob_turf, turf_source) <= maxdistance)
+		if(acoustic_profile)
+			var/list/transmission
+			var/route_distance
+			if(use_full_propagation)
+				transmission = transmissions_by_turf[mob_turf]
+				route_distance = acoustic_distances_by_turf[mob_turf]
+			else
+				var/list/cached_direct_result = transmissions_by_turf ? transmissions_by_turf[mob_turf] : null
+				if(cached_direct_result)
+					transmission = cached_direct_result
+					route_distance = acoustic_distances_by_turf[mob_turf]
+				else
+					var/list/direct_distance_out = list()
+					transmission = GLOB.acoustic_system.get_direct_transmission(turf_source, mob_turf, direct_distance_out)
+					if(length(direct_distance_out))
+						route_distance = direct_distance_out[1]
+					if(!transmissions_by_turf)
+						transmissions_by_turf = list()
+						acoustic_distances_by_turf = list()
+					transmissions_by_turf[mob_turf] = transmission
+					acoustic_distances_by_turf[mob_turf] = route_distance
+			if(!transmission || isnull(route_distance) || route_distance > acoustic_maxdistance)
+				continue
+			listening_mob.playsound_local(turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, S, acoustic_maxdistance, falloff_distance, 1, use_reverb, volume_preference, 5, acoustic_profile, transmission, route_distance)
+		else if(get_dist_euclidean(mob_turf, turf_source) <= maxdistance)
+			// Preserve the legacy path for sounds that do not opt into acoustics.
 			listening_mob.playsound_local(turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, S, maxdistance, falloff_distance, 1, use_reverb, volume_preference)
 
 	return listeners
@@ -98,12 +236,16 @@
  * * volume_preference - Optional: Will be checked to modify the volume of the sound.
  * * min_volume - minimum volume the sound can reach at max_range.
  */
-/mob/proc/playsound_local(turf/turf_source, soundin, vol as num, vary, frequency, falloff_exponent = SOUND_FALLOFF_EXPONENT, channel = 0, pressure_affected = TRUE, sound/sound_to_use, max_distance, falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE, distance_multiplier = 1, use_reverb = TRUE, datum/preference/numeric/volume/volume_preference = null, min_volume = 5)
+/mob/proc/playsound_local(turf/turf_source, soundin, vol as num, vary, frequency, falloff_exponent = SOUND_FALLOFF_EXPONENT, channel = 0, pressure_affected = TRUE, sound/sound_to_use, max_distance, falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE, distance_multiplier = 1, use_reverb = TRUE, datum/preference/numeric/volume/volume_preference = null, min_volume = 5, acoustic_profile, list/acoustic_transmission, acoustic_distance)
 	if(!client || HAS_TRAIT(src, TRAIT_DEAF))
 		return
 
 	if(!sound_to_use)
 		sound_to_use = sound(get_sfx(soundin))
+	// Acoustic events make new per-listener sample, gain, and reverb edits. Keep those
+	// edits isolated; ordinary sounds retain their established shared-datum path.
+	if(acoustic_profile)
+		sound_to_use = clone_sound_datum(sound_to_use)
 
 	sound_to_use.wait = 0 //No queue
 	sound_to_use.channel = channel || SSsounds.random_available_channel()
@@ -116,15 +258,29 @@
 			sound_to_use.frequency = get_rand_frequency()
 
 	var/distance = 0
+	var/distance_level_gain = 1
+	var/datum/acoustic_room_profile/room_profile
 
 	if(isturf(turf_source))
 		var/turf/turf_loc = get_turf(src)
+		if(acoustic_profile)
+			room_profile = GLOB.acoustic_system.get_room_profile(turf_loc)
 
-		//sound volume falloff with distance
-		distance = get_dist_euclidean(turf_loc, turf_source) * distance_multiplier
+		// Keep physical spacing for direction and atmosphere, but use the traveled route
+		// for acoustic loudness and authored near/mid/far sample selection.
+		var/geometric_distance = get_dist_euclidean(turf_loc, turf_source) * distance_multiplier
+		distance = !isnull(acoustic_distance) ? acoustic_distance * distance_multiplier : geometric_distance
+		if(acoustic_profile)
+			var/distance_sound = GLOB.acoustic_system.get_event_sound(acoustic_profile, distance, turf_loc, acoustic_transmission)
+			if(distance_sound)
+				sound_to_use.file = distance_sound
+			distance_level_gain = GLOB.acoustic_system.get_distance_level_gain(acoustic_profile, distance)
 
 		if(max_distance) //If theres no max_distance we're not a 3D sound, so no falloff.
 			sound_to_use.volume -= CALCULATE_SOUND_VOLUME_RATIO(vol, distance, max_distance, falloff_distance, falloff_exponent) * (vol - min_volume)
+		sound_to_use.volume *= distance_level_gain
+		if(acoustic_profile && acoustic_transmission)
+			sound_to_use.volume *= GLOB.acoustic_system.get_event_gain(acoustic_profile, acoustic_transmission, turf_source, turf_loc)
 
 		if(pressure_affected)
 			//Atmosphere affects sound
@@ -139,7 +295,7 @@
 			else //space
 				pressure_factor = 0
 
-			if(distance <= 1)
+			if(geometric_distance <= 1)
 				pressure_factor = max(pressure_factor, 0.15) //touching the source of the sound
 
 			sound_to_use.volume *= pressure_factor
@@ -159,6 +315,8 @@
 		// 2. the area's (defaults to SOUND_ENVRIONMENT_NONE)
 		if(sound_environment_override != SOUND_ENVIRONMENT_NONE)
 			sound_to_use.environment = sound_environment_override
+		else if(room_profile)
+			sound_to_use.environment = room_profile.custom_sound_environment ? room_profile.custom_sound_environment.Copy() : room_profile.sound_environment
 		else
 			var/area/A = get_area(src)
 			sound_to_use.environment = A.sound_environment

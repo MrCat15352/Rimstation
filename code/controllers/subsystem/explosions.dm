@@ -535,7 +535,10 @@ ADMIN_VERB(check_bomb_impacts, R_DEBUG, "Check Bomb Impact", "See what the effec
 		else
 			creaking = FALSE
 
-	for(var/mob/listener as anything in GLOB.player_list)
+	// Preserve the existing sound, shake, and creak decisions while only visiting
+	// connected client mobs inside the explosion's audible radius.
+	var/list/nearby_listeners = get_hearers_in_range(max(far_distance, near_distance + world.view - 2, echo_factor ? world.view * 2 : 0), epicenter, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
+	for(var/mob/listener as anything in nearby_listeners)
 		var/turf/listener_turf = get_turf(listener)
 		if(!listener_turf || listener_turf.z != blast_z)
 			continue
@@ -574,6 +577,16 @@ ADMIN_VERB(check_bomb_impacts, R_DEBUG, "Check Bomb Impact", "See what the effec
 
 		if(creaking) // 5 seconds after the bang, the station begins to creak
 			addtimer(CALLBACK(listener, TYPE_PROC_REF(/mob, playsound_local), epicenter, null, rand(FREQ_LOWER, FREQ_UPPER), TRUE, frequency, null, null, FALSE, hull_creaking_sound, 0), CREAK_DELAY)
+
+	// Add a size-specific ending as a concurrent layer, without replacing the blast.
+	var/event_size_class = ACOUSTIC_EVENT_SIZE_SMALL
+	if(quake_factor >= 2 || echo_factor >= 4)
+		event_size_class = ACOUSTIC_EVENT_SIZE_LARGE
+	else if(quake_factor > 0 || echo_factor > 0)
+		event_size_class = ACOUSTIC_EVENT_SIZE_MEDIUM
+	var/list/explosion_tail = GLOB.acoustic_system.get_event_size_tail(/datum/acoustic_event_profile/explosion, event_size_class)
+	if(explosion_tail)
+		playsound(epicenter, explosion_tail["sound"], explosion_tail["volume"], TRUE, explosion_tail["range"], acoustic_profile = /datum/acoustic_event_profile/explosion)
 
 #undef CREAK_DELAY
 #undef QUAKE_CREAK_PROB

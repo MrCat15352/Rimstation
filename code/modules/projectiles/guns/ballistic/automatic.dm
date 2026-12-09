@@ -113,9 +113,10 @@
 		'sound/items/weapons/gun/smartgun/smartgun_shoot_3.ogg',
 	)
 
-/obj/item/gun/ballistic/automatic/smartgun/fire_sounds()
+/obj/item/gun/ballistic/automatic/smartgun/fire_sounds(list/precomputed_listeners = null)
 	var/picked_fire_sound = pick(firing_sound_list)
-	playsound(src, picked_fire_sound, fire_sound_volume, vary_fire_sound)
+	playsound(src, picked_fire_sound, fire_sound_volume, vary_fire_sound, acoustic_profile = fire_sound_acoustic_profile, precomputed_listeners = precomputed_listeners, use_precomputed_listeners = !isnull(precomputed_listeners))
+	return picked_fire_sound
 
 /obj/item/gun/ballistic/automatic/mini_uzi
 	name = "\improper Type U3 Uzi"

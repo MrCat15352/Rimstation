@@ -627,6 +627,10 @@ GLOBAL_LIST_INIT(unrecommended_builds, list(
 	return ..()
 
 /client/Destroy()
+	if(acoustic_room_debug_panel)
+		screen -= acoustic_room_debug_panel
+		qdel(acoustic_room_debug_panel)
+		acoustic_room_debug_panel = null
 	if(mob)
 		var/stealth_admin = mob.client?.holder?.fakekey
 		var/announce_join = mob.client?.prefs?.read_preference(/datum/preference/toggle/broadcast_login_logout)

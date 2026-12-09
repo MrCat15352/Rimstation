@@ -361,17 +361,17 @@
 /obj/item/reagent_containers/proc/reagent_container_sound_chain(filled_sound, empty_sound, target, volume)
 	if(reagents.total_volume <= round((reagents.maximum_volume * 0.2), 1))
 		if(empty_sound)
-			playsound(target, empty_sound, volume, vary = sound_vary, ignore_walls = FALSE)
+			playsound(target, empty_sound, volume, vary = sound_vary, ignore_walls = FALSE, acoustic_profile = /datum/acoustic_event_profile/item_interaction)
 			return TRUE
 		return FALSE
 
 	if(reagent_container_liquid_sound)
-		playsound(target, reagent_container_liquid_sound, LIQUID_SLOSHING_SOUND_VOLUME, vary = TRUE, ignore_walls = FALSE)
+		playsound(target, reagent_container_liquid_sound, LIQUID_SLOSHING_SOUND_VOLUME, vary = TRUE, ignore_walls = FALSE, acoustic_profile = /datum/acoustic_event_profile/item_interaction)
 	if(filled_sound)
-		playsound(target, filled_sound, volume, vary = sound_vary, ignore_walls = FALSE)
+		playsound(target, filled_sound, volume, vary = sound_vary, ignore_walls = FALSE, acoustic_profile = /datum/acoustic_event_profile/item_interaction)
 		return TRUE
 	if(empty_sound)
-		playsound(target, empty_sound, volume, vary = sound_vary, ignore_walls = FALSE)
+		playsound(target, empty_sound, volume, vary = sound_vary, ignore_walls = FALSE, acoustic_profile = /datum/acoustic_event_profile/item_interaction)
 		return TRUE
 	return FALSE
 

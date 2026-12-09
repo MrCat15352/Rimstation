@@ -55,7 +55,7 @@
 	/// A divide to the amount of charge lost when the weapon is EMP'd. Higher means more resistant.
 	var/emp_resistance = 1
 
-/obj/item/gun/energy/fire_sounds()
+/obj/item/gun/energy/fire_sounds(list/precomputed_listeners = null)
 	// What frequency the energy gun's sound will make
 	var/pitch_to_use = 1
 
@@ -76,7 +76,8 @@
 	if(suppressed)
 		playsound(src, playing_sound, suppressed_volume, vary_fire_sound, ignore_walls = FALSE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0)
 	else
-		playsound(src, playing_sound, fire_sound_volume, vary_fire_sound)
+		playsound(src, playing_sound, fire_sound_volume, vary_fire_sound, acoustic_profile = fire_sound_acoustic_profile, precomputed_listeners = precomputed_listeners, use_precomputed_listeners = !isnull(precomputed_listeners))
+	return playing_sound.file
 
 /obj/item/gun/energy/emp_act(severity)
 	. = ..()
