@@ -20,14 +20,24 @@
 
 /obj/structure/Initialize(mapload)
 	. = ..()
+	if(is_acoustic_room_content_object(src) && GLOB.acoustic_system)
+		GLOB.acoustic_system.invalidate_room_contents(get_turf(src))
 	if(smoothing_flags & USES_SMOOTHING)
 		QUEUE_SMOOTH(src)
 		QUEUE_SMOOTH_NEIGHBORS(src)
 
 /obj/structure/Destroy(force)
+	if(is_acoustic_room_content_object(src) && GLOB.acoustic_system)
+		GLOB.acoustic_system.invalidate_room_contents(get_turf(src))
 	if(smoothing_flags & USES_SMOOTHING)
 		QUEUE_SMOOTH_NEIGHBORS(src)
 	return ..()
+
+/obj/structure/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change)
+	. = ..()
+	if(is_acoustic_room_content_object(src) && GLOB.acoustic_system)
+		GLOB.acoustic_system.invalidate_room_contents(get_turf(old_loc))
+		GLOB.acoustic_system.invalidate_room_contents(get_turf(src))
 
 /obj/structure/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	add_fingerprint(usr)

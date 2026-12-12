@@ -14,6 +14,10 @@
 	var/fire_sound = null
 	///Which kind of guns it can be loaded into
 	var/caliber = null
+	/// Optional ammunition-owned acoustic soundbank datum type. Missing banks intentionally produce no tail.
+	var/acoustic_soundbank = null
+	/// Optional bank used when the firing weapon is suppressed; no normal-bank fallback is performed.
+	var/acoustic_soundbank_suppressed = null
 	///The bullet type to create when New() is called
 	var/projectile_type = null
 	///Muzzle flash color based on ammo casing.
@@ -46,6 +50,11 @@
 
 	/// Set when this casing is fired. Only used for checking if it should burn a user's hand when caught from an ejection port.
 	var/shot_timestamp = 0
+
+	/// Sound played when this casing bounces on a surface. Null uses the turf's default.
+	var/shell_bounce_sound = null
+	/// Randomized selection of sounds played when this casing bounces.
+	var/list/shell_bounce_sounds = null
 
 /obj/item/ammo_casing/spent
 	name = "spent bullet casing"
@@ -165,11 +174,36 @@
 	bounce_away(FALSE, NONE)
 	return ..()
 
+/obj/item/ammo_casing/proc/get_shell_bounce_sound()
+	if(length(shell_bounce_sounds))
+		return pick(shell_bounce_sounds)
+
+	return shell_bounce_sound
+
 /obj/item/ammo_casing/proc/bounce_away(still_warm = FALSE, bounce_delay = 3)
 	update_appearance()
 	SpinAnimation(10, 1)
+
 	var/turf/T = get_turf(src)
+
+	// Hot casings use the sizzle sound instead of a normal bounce sound.
 	if(still_warm && T?.bullet_sizzle)
-		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), src, 'sound/items/tools/welder.ogg', 20, 1), bounce_delay) //If the turf is made of water and the shell casing is still hot, make a sizzling sound when it's ejected.
-	else if(T?.bullet_bounce_sound)
-		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), src, T.bullet_bounce_sound, 20, 1), bounce_delay) //Soft / non-solid turfs that shouldn't make a sound when a shell casing is ejected over them.
+		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), src, 'sound/items/tools/welder.ogg', 20, 1), bounce_delay)
+		return
+
+	var/bounce_sound
+
+	// A turf override takes priority over casing-specific sounds.
+	if(!isnull(T?.override_shell_bounce_sound))
+		bounce_sound = T.override_shell_bounce_sound
+	else
+		// get_shell_bounce_sound() returns one sound, randomly selected
+		// from shell_bounce_sounds when that list is configured.
+		bounce_sound = get_shell_bounce_sound()
+
+		// Preserve compatibility with existing turf bounce sounds.
+		if(isnull(bounce_sound))
+			bounce_sound = T?.bullet_bounce_sound
+
+	if(bounce_sound)
+		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(playsound), src, bounce_sound, 20, 1), bounce_delay)

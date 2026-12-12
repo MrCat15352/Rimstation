@@ -34,6 +34,8 @@
 	var/list/pellets = list()
 	/// An associated list with the atom hit as the key and how many pellets they've eaten for the value, for printing aggregate messages
 	var/list/targets_hit = list()
+	/// Original atoms that have already received an impact sound from this pellet cloud.
+	var/list/impact_sound_targets = list()
 	/// Another associated list for hit bodyparts on carbons so we can track how much wounding potential we have for each bodypart
 	var/list/wound_info_by_part = list()
 	/// For grenades, any /mob/living's the grenade is moved onto, see [/datum/component/pellet_cloud/proc/handle_martyrs]
@@ -73,6 +75,7 @@
 	purple_hearts = null
 	pellets = null
 	targets_hit = null
+	impact_sound_targets = null
 	wound_info_by_part = null
 	bodies = null
 	return ..()
@@ -238,6 +241,15 @@
 ///One of our pellets hit something, record what it was and check if we're done (terminated == num_pellets)
 /datum/component/pellet_cloud/proc/pellet_hit(obj/projectile/proj, atom/movable/firer, atom/target, Angle, hit_zone)
 	SIGNAL_HANDLER
+
+	// A shell can send many pellets into the same atom. Keep the first impact sound
+	// for that target, but avoid running a separate world-sound listener/attenuation
+	// pass for every additional pellet hitting it. Resetting is handled per hit in
+	// /obj/projectile/on_hit, so a ricocheting pellet can still sound on a new target.
+	if(impact_sound_targets[target])
+		proj.suppress_impact_sound_for_hit = TRUE
+	else
+		impact_sound_targets[target] = TRUE
 
 	pellets -= proj
 	terminated++

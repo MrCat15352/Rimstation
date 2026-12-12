@@ -154,6 +154,11 @@
 		faction = string_list(faction)
 
 	. = ..()
+	if(density || opacity || acoustic_transmission || istype(src, /obj/machinery/door))
+		GLOB.acoustic_system.RegisterSignal(src, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/datum/acoustic_system, on_boundary_moved))
+		GLOB.acoustic_system.RegisterSignal(src, COMSIG_ATOM_SET_OPACITY, TYPE_PROC_REF(/datum/acoustic_system, on_boundary_opacity_changed))
+		GLOB.acoustic_system.RegisterSignal(src, COMSIG_ATOM_DENSITY_CHANGED, TYPE_PROC_REF(/datum/acoustic_system, on_boundary_density_changed))
+		GLOB.acoustic_system.invalidate_turf(get_turf(src))
 #ifdef UNIT_TESTS
 	if(explosion_block && !HAS_TRAIT(src, TRAIT_BLOCKING_EXPLOSIVES))
 		stack_trace("[type] blocks explosives, but does not have the managing element applied")

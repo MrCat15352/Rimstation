@@ -11,9 +11,9 @@ SUBSYSTEM_DEF(gamemode)
 	var/list/event_tracks = EVENT_TRACKS
 	/// Our storyteller. He progresses our trackboards and picks out events
 	var/datum/storyteller/storyteller
-	/// Result of the storyteller vote. Defaults to the guide.
-	var/voted_storyteller = /datum/storyteller/default
-	/// List of all the storytellers. Populated at init. Associative from type
+	/// Result of the storyteller vote. Defaults to extended
+	var/voted_storyteller = "extended"
+	/// List of all the storytellers. Populated at init. Associative from short name
 	var/list/storytellers = list()
 	/// Next process for our storyteller. The wait time is STORYTELLER_WAIT_TIME
 	var/next_storyteller_process = 0
@@ -49,23 +49,6 @@ SUBSYSTEM_DEF(gamemode)
 		EVENT_TRACK_MAJOR = MAJOR_MIN_POP,
 		EVENT_TRACK_CREWSET = CREWSET_MIN_POP,
 		EVENT_TRACK_GHOSTSET = GHOSTSET_MIN_POP
-		)
-
-	/// Configurable multipliers for point gain over time.
-	var/list/point_gain_multipliers = list(
-		EVENT_TRACK_MUNDANE = 1,
-		EVENT_TRACK_MODERATE = 1,
-		EVENT_TRACK_MAJOR = 1,
-		EVENT_TRACK_CREWSET = 1,
-		EVENT_TRACK_GHOSTSET = 1
-		)
-	/// Configurable multipliers for roundstart points.
-	var/list/roundstart_point_multipliers = list(
-		EVENT_TRACK_MUNDANE = 1,
-		EVENT_TRACK_MODERATE = 1,
-		EVENT_TRACK_MAJOR = 1,
-		EVENT_TRACK_CREWSET = 1,
-		EVENT_TRACK_GHOSTSET = 1
 		)
 
 	/// Associative list of control events by their track category. Compiled in Init
@@ -130,8 +113,8 @@ SUBSYSTEM_DEF(gamemode)
 		event_pools[track] = list()
 
 	// Populate storytellers
-	for(var/type in subtypesof(/datum/storyteller))
-		storytellers[type] = new type()
+	storytellers["extended"] = new /datum/storyteller/extended	// this one is kind of special. One of a kind, really.
+	load_config_storytellers()
 
 	for(var/type in typesof(/datum/round_event_control))
 		var/datum/round_event_control/event = new type()
@@ -296,6 +279,12 @@ SUBSYSTEM_DEF(gamemode)
 		candidates += candidate
 	return candidates
 
+/datum/controller/subsystem/gamemode/proc/is_pending_antag(datum/mind/checked_mind)
+	for(var/datum/round_event/antagonist/event in SSevents.running)
+		if(checked_mind in event.setup_minds)
+			return TRUE
+	return FALSE
+
 /// Gets the correct popcount, returning READY people if roundstart, and active people if not.
 /datum/controller/subsystem/gamemode/proc/get_correct_popcount()
 	if(SSticker.HasRoundStarted())
@@ -350,7 +339,6 @@ SUBSYSTEM_DEF(gamemode)
 			if(EVENT_TRACK_GHOSTSET)
 				base_amt = ROUNDSTART_GHOSTSET_BASE
 		var/calc_value = base_amt
-		calc_value *= roundstart_point_multipliers[track]
 		calc_value *= storyteller.starting_point_multipliers[track]
 		calc_value *= (1 + (rand(-storyteller.roundstart_points_variance, storyteller.roundstart_points_variance) / 100))
 		event_track_points[track] = max(0, round(calc_value))
@@ -716,97 +704,11 @@ SUBSYSTEM_DEF(gamemode)
 
 /// Loads config values from game_options.txt
 /datum/controller/subsystem/gamemode/proc/load_config_vars()
-	set_track_config(
-		EVENT_TRACK_MUNDANE,
-		CONFIG_GET(number/mundane_point_gain_multiplier),
-		CONFIG_GET(number/mundane_roundstart_point_multiplier),
-		CONFIG_GET(number/mundane_min_pop),
-		CONFIG_GET(number/mundane_point_threshold),
-		CONFIG_GET(number/mundane_pop_scale_threshold),
-		CONFIG_GET(number/mundane_pop_scale_penalty),
-	)
-	set_track_config(
-		EVENT_TRACK_MODERATE,
-		CONFIG_GET(number/moderate_point_gain_multiplier),
-		CONFIG_GET(number/moderate_roundstart_point_multiplier),
-		CONFIG_GET(number/moderate_min_pop),
-		CONFIG_GET(number/moderate_point_threshold),
-		CONFIG_GET(number/moderate_pop_scale_threshold),
-		CONFIG_GET(number/moderate_pop_scale_penalty),
-	)
-	set_track_config(
-		EVENT_TRACK_MAJOR,
-		CONFIG_GET(number/major_point_gain_multiplier),
-		CONFIG_GET(number/major_roundstart_point_multiplier),
-		CONFIG_GET(number/major_min_pop),
-		CONFIG_GET(number/major_point_threshold),
-		CONFIG_GET(number/major_pop_scale_threshold),
-		CONFIG_GET(number/major_pop_scale_penalty),
-	)
-	set_track_config(
-		EVENT_TRACK_CREWSET,
-		CONFIG_GET(number/crewset_point_gain_multiplier),
-		CONFIG_GET(number/crewset_roundstart_point_multiplier),
-		CONFIG_GET(number/crewset_min_pop),
-		CONFIG_GET(number/crewset_point_threshold),
-		CONFIG_GET(number/crewset_pop_scale_threshold),
-		CONFIG_GET(number/crewset_pop_scale_penalty),
-	)
-	set_track_config(
-		EVENT_TRACK_GHOSTSET,
-		CONFIG_GET(number/ghostset_point_gain_multiplier),
-		CONFIG_GET(number/ghostset_roundstart_point_multiplier),
-		CONFIG_GET(number/ghostset_min_pop),
-		CONFIG_GET(number/ghostset_point_threshold),
-		CONFIG_GET(number/ghostset_pop_scale_threshold),
-		CONFIG_GET(number/ghostset_pop_scale_penalty),
-	)
-	allow_pop_scaling = CONFIG_GET(flag/allow_storyteller_pop_scaling)
-
-/// Applies validated pacing values to a track. Runtime tuning should use this path too.
-/datum/controller/subsystem/gamemode/proc/set_track_config(
-	track,
-	point_gain_multiplier,
-	roundstart_point_multiplier,
-	minimum_population,
-	point_threshold,
-	population_scale_threshold,
-	population_scale_penalty,
-)
-	if(!(track in event_tracks))
-		return FALSE
-	point_gain_multipliers[track] = max(0, point_gain_multiplier)
-	roundstart_point_multipliers[track] = max(0, roundstart_point_multiplier)
-	min_pop_thresholds[track] = max(0, minimum_population)
-	point_thresholds[track] = max(0, point_threshold)
-	pop_scale_thresholds[track] = max(0, population_scale_threshold)
-	pop_scale_penalties[track] = clamp(population_scale_penalty, 0, 100)
-	return TRUE
-
-/// Returns the population component of storyteller point gain for a track.
-/datum/controller/subsystem/gamemode/proc/get_population_frequency_multiplier(track, player_pop)
-	if(!allow_pop_scaling)
-		return 1
-	var/population_threshold = max(0, pop_scale_thresholds[track])
-	if(!population_threshold)
-		return 1
-	var/maximum_penalty = clamp(pop_scale_penalties[track], 0, 100) / 100
-	var/population_ratio = clamp(max(0, player_pop) / population_threshold, 0, 1)
-	return max(0, 1 - maximum_penalty * (1 - population_ratio))
-
-/**
- * Estimated deciseconds until `track` reaches its point threshold at the last observed gain rate.
- *
- * Returns null when the track is gaining nothing, because "never at this rate" is not "right now".
- */
-/datum/controller/subsystem/gamemode/proc/estimate_track_eta(track)
-	var/gain_per_tick = last_point_gains[track]
-	if(gain_per_tick <= 0)
-		return null
-	var/remaining_points = point_thresholds[track] - event_track_points[track]
-	if(remaining_points <= 0)
-		return 0
-	return (remaining_points / gain_per_tick) * STORYTELLER_WAIT_TIME
+	min_pop_thresholds[EVENT_TRACK_MUNDANE] = CONFIG_GET(number/mundane_min_pop)
+	min_pop_thresholds[EVENT_TRACK_MODERATE] = CONFIG_GET(number/moderate_min_pop)
+	min_pop_thresholds[EVENT_TRACK_MAJOR] = CONFIG_GET(number/major_min_pop)
+	min_pop_thresholds[EVENT_TRACK_CREWSET] = CONFIG_GET(number/crewset_min_pop)
+	min_pop_thresholds[EVENT_TRACK_GHOSTSET] = CONFIG_GET(number/ghostset_min_pop)
 
 /datum/controller/subsystem/gamemode/proc/storyteller_vote_choices()
 	var/client_amount = GLOB.clients.len
@@ -895,12 +797,11 @@ SUBSYSTEM_DEF(gamemode)
 		CRASH("Attempted to set an invalid storyteller type: [passed_type].")
 	storyteller = storytellers[passed_type]
 
-	var/datum/storyteller_data/tracks/track_data = storyteller.track_data
-	point_thresholds[EVENT_TRACK_MUNDANE] = max(0, track_data.threshold_mundane * CONFIG_GET(number/mundane_point_threshold))
-	point_thresholds[EVENT_TRACK_MODERATE] = max(0, track_data.threshold_moderate * CONFIG_GET(number/moderate_point_threshold))
-	point_thresholds[EVENT_TRACK_MAJOR] = max(0, track_data.threshold_major * CONFIG_GET(number/major_point_threshold))
-	point_thresholds[EVENT_TRACK_CREWSET] = max(0, track_data.threshold_crewset * CONFIG_GET(number/crewset_point_threshold))
-	point_thresholds[EVENT_TRACK_GHOSTSET] = max(0, track_data.threshold_ghostset * CONFIG_GET(number/ghostset_point_threshold))
+	point_thresholds[EVENT_TRACK_MUNDANE] = storyteller.track_data[EVENT_TRACK_MUNDANE]
+	point_thresholds[EVENT_TRACK_MODERATE] = storyteller.track_data[EVENT_TRACK_MODERATE]
+	point_thresholds[EVENT_TRACK_MAJOR] = storyteller.track_data[EVENT_TRACK_MAJOR]
+	point_thresholds[EVENT_TRACK_CREWSET] = storyteller.track_data[EVENT_TRACK_CREWSET]
+	point_thresholds[EVENT_TRACK_GHOSTSET] = storyteller.track_data[EVENT_TRACK_GHOSTSET]
 
 	log_admin_private("Storyteller switched to [storyteller.name]. [forced ? "Forced by admin ckey [force_ckey]" : ""]")
 
@@ -975,6 +876,51 @@ SUBSYSTEM_DEF(gamemode)
 	if(isnull(event_control))
 		event_control = pick_weight(SSgamemode.antag_rerolls)
 	SSgamemode.inject_event(event_control = event_control)
+
+/datum/controller/subsystem/gamemode/proc/load_config_storytellers()
+	var/json_file = file("[global.config.directory]/bubbers/storytellers.json")
+	if (!fexists(json_file))
+		return
+	var/list/storyteller_configs = json_decode(file2text(json_file))
+	for (var/storyteller in storyteller_configs)
+		var/datum/storyteller/new_storyteller = new
+		var/list/var_list = storyteller_configs[storyteller]
+		for (var/variable, value in var_list)
+			switch (variable)
+				if ("name")
+					new_storyteller.name = value
+				if ("desc")
+					new_storyteller.desc = value
+				if ("welcome_text")
+					new_storyteller.welcome_text = value
+				if ("event_repetition_multiplier")
+					new_storyteller.event_repetition_multiplier = value
+				if ("starting_point_multipliers")
+					new_storyteller.starting_point_multipliers = value[1]
+				if ("track_data")
+					new_storyteller.track_data = value[1]
+				if ("roundstart_points_variance")
+					new_storyteller.roundstart_points_variance = value
+				if ("tag_multipliers")
+					new_storyteller.tag_multipliers = value[1]
+				if ("cost_variance")
+					new_storyteller.cost_variance = value
+				if ("guarantees_roundstart_crewset")
+					new_storyteller.guarantees_roundstart_crewset = value
+				if ("disable_distribution")
+					new_storyteller.disable_distribution = value
+				if ("votable")
+					new_storyteller.votable = value
+				if ("population_min")
+					new_storyteller.population_min = value
+				if ("population_max")
+					new_storyteller.population_max = value
+				if ("antag_divisor")
+					new_storyteller.antag_divisor = value
+				if ("storyteller_type")
+					new_storyteller.storyteller_type = value
+
+		storytellers[storyteller] = new_storyteller
 
 ADMIN_VERB(create_antagonist, R_FUN, "Create Antagonist", "Inject a little more action into the round.", ADMIN_CATEGORY_EVENTS)
 	var/list/available_antags = list()

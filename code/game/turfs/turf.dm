@@ -113,6 +113,16 @@ GLOBAL_LIST_EMPTY(station_turfs)
 	/// If TRUE, then this turf will be skipped entirely by minimap rendering.
 	var/skip_minimap_rendering = FALSE
 
+	/// Overrides the sound played when a casing bounces on this turf. Null uses the casing's sound.
+	var/override_shell_bounce_sound = null
+	/// Acoustic room profile for this tile. This is separate from the area's ambience profile.
+	var/acoustic_room_profile
+	/// Marks template/mapgen turf for automatic room profiling without mapper-authored area settings.
+	var/acoustic_auto_profile = FALSE
+	/// Runtime-filled BYOND reverb environment assigned by the acoustic room resolver.
+	var/auto_acoustic_sound_environment = SOUND_ENVIRONMENT_NONE
+	/// Allows acoustic propagation between this tile and the tile directly above or below.
+	var/acoustic_vertical_link = FALSE
 
 /// ChangeTurf passes the old signal tables here so initialization can update them directly.
 /// In particular, occupant initialization can move or delete existing contents before New() returns.

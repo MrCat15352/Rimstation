@@ -51,7 +51,7 @@
 	charges = reset_fantasy_variable("charges", charges)
 	return ..()
 
-/obj/item/gun/magic/fire_sounds()
+/obj/item/gun/magic/fire_sounds(list/precomputed_listeners = null)
 	var/pitch_to_use = 1
 
 	if (pitch_with_charges && max_charges > 1)
@@ -63,7 +63,8 @@
 	if(suppressed)
 		playsound(src, playing_sound, suppressed_volume, vary_fire_sound, ignore_walls = FALSE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0)
 	else
-		playsound(src, playing_sound, fire_sound_volume, vary_fire_sound)
+		playsound(src, playing_sound, fire_sound_volume, vary_fire_sound, acoustic_profile = fire_sound_acoustic_profile, precomputed_listeners = precomputed_listeners, use_precomputed_listeners = !isnull(precomputed_listeners))
+	return playing_sound.file
 
 /**
  * Signal proc for [COMSIG_ITEM_MAGICALLY_CHARGED]

@@ -138,9 +138,8 @@ SUBSYSTEM_DEF(ticker)
 		// BUBBERSTATION EDIT START
 			// RIMSTATION EDIT START - Validate the configured default instead of crashing set_storyteller() on a bad path.
 			var/storyteller = CONFIG_GET(string/default_storyteller)
-			var/storyteller_type = storyteller ? text2path(storyteller) : null
-			if(SSgamemode.storytellers[storyteller_type])
-				SSgamemode.set_storyteller(storyteller_type, TRUE)
+			if(storyteller)
+				SSgamemode.set_storyteller(storyteller, TRUE)
 			else
 				if(storyteller)
 					log_config("Configured DEFAULT_STORYTELLER '[storyteller]' is not a valid storyteller type, running the vote instead.")

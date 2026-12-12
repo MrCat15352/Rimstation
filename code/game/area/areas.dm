@@ -240,6 +240,7 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 	if(!turfs.len)
 		return
 	map_generator.generate_terrain(turfs, src)
+	GLOB.acoustic_system.assign_room_profiles(turfs)
 
 /// Populate the previously generated terrain with mobs and objects
 /area/proc/RunTerrainPopulation()

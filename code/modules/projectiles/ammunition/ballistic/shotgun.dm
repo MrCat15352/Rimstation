@@ -1,6 +1,23 @@
 // Shotgun
 
+/// Shared acoustic tail bank for every casing derived from /obj/item/ammo_casing/shotgun.
+/// Add only exact room-tail classes that have authored assets; do not add generic fallbacks.
+/datum/acoustic_soundbank/soundbank_shotgun
+	room_tails = list()
+	tail_volume = 40
+	tail_range = 0
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
+/// Optional separate bank for suppressed fire from the same ammunition family.
+/datum/acoustic_soundbank/soundbank_shotgun_suppressed
+	room_tails = list()
+	tail_volume = 40
+	tail_range = 0
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
 /obj/item/ammo_casing/shotgun
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_shotgun
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_shotgun_suppressed
 	name = "shotgun slug"
 	desc = "A 12 gauge lead slug."
 	icon_state = "blshell"
@@ -9,6 +26,13 @@
 	custom_materials = list(/datum/material/iron=SHEET_MATERIAL_AMOUNT*2)
 	projectile_type = /obj/projectile/bullet/shotgun_slug
 	newtonian_force = 1.25
+
+	shell_bounce_sounds = list(
+		"sound/weapons/gun/Shotguns_reheated/shared/casings/12g_fall1.ogg",
+		"sound/weapons/gun/Shotguns_reheated/shared/casings/12g_fall2.ogg",
+		"sound/weapons/gun/Shotguns_reheated/shared/casings/12g_fall3.ogg",
+		"sound/weapons/gun/Shotguns_reheated/shared/casings/12g_fall4.ogg",
+	)
 
 /obj/item/ammo_casing/shotgun/milspec
 	name = "shotgun milspec slug"

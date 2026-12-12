@@ -38,6 +38,7 @@
 	var/fire_sound = 'sound/items/weapons/gun/pistol/shot.ogg'
 	var/vary_fire_sound = TRUE
 	var/fire_sound_volume = 50
+	var/fire_sound_acoustic_profile = /datum/acoustic_event_profile/weapon_report
 	var/dry_fire_sound = 'sound/items/weapons/gun/general/dry_fire.ogg'
 	var/dry_fire_sound_volume = 30
 	/// Whether or not a message is displayed when fired
@@ -233,11 +234,33 @@
 	balloon_alert_to_hearers("*click*")
 	playsound(src, dry_fire_sound, dry_fire_sound_volume, TRUE)
 
-/obj/item/gun/proc/fire_sounds()
+/obj/item/gun/proc/fire_sounds(list/precomputed_listeners = null)
+	var/sound_to_play = suppressed ? suppressed_sound : fire_sound
 	if(suppressed)
-		playsound(src, suppressed_sound, suppressed_volume, vary_fire_sound, ignore_walls = FALSE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0)
+		playsound(src, sound_to_play, suppressed_volume, vary_fire_sound, ignore_walls = FALSE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0)
 	else
-		playsound(src, fire_sound, fire_sound_volume, vary_fire_sound)
+		playsound(src, sound_to_play, fire_sound_volume, vary_fire_sound, acoustic_profile = fire_sound_acoustic_profile, precomputed_listeners = precomputed_listeners, use_precomputed_listeners = !isnull(precomputed_listeners))
+	return sound_to_play
+
+/// Selects a tail from the fired casing's bank using the firing room's exact tail class.
+/// A missing casing bank or room entry intentionally means no tail; weapon defaults are not substituted.
+/obj/item/gun/proc/play_fire_sound_tail(turf/firing_origin, was_suppressed = FALSE, list/precomputed_listeners = null)
+	if(!firing_origin || !chambered)
+		return
+	var/datum/acoustic_room_profile/source_room = GLOB.acoustic_system.get_room_profile(firing_origin)
+	if(!source_room)
+		return
+	var/datum/acoustic_soundbank/soundbank = GLOB.acoustic_system.get_ammunition_soundbank(chambered, was_suppressed)
+	if(!soundbank)
+		return
+	var/tail_sound = GLOB.acoustic_system.get_ammunition_room_tail(chambered, source_room, was_suppressed)
+	if(!tail_sound)
+		return
+	var/origin_x = firing_origin.x
+	var/origin_y = firing_origin.y
+	var/origin_z = firing_origin.z
+	// Queue the exact ammunition/environment tail as the report begins.
+	play_weapon_sound_tail(origin_x, origin_y, origin_z, tail_sound, soundbank.tail_volume, FALSE, soundbank.tail_range, soundbank.tail_acoustic_profile, precomputed_listeners)
 
 /obj/item/gun/proc/muzzle_flash_on()
 	if (can_muzzle_flash)
@@ -253,7 +276,24 @@
 	if(!tk_firing(user))
 		var/actual_angle = get_angle((user || get_turf(src)), pbtarget)
 		simulate_recoil(user, recoil, actual_angle)
-	fire_sounds()
+	var/turf/firing_origin = get_turf(src)
+	var/list/shot_sound_listeners
+	if(!suppressed && firing_origin)
+		// The report and optional tail share one spatial listener query. Their individual
+		// playsound calls still enforce their own propagation maps and audible ranges.
+		var/datum/acoustic_event_profile/report_profile = GLOB.acoustic_system.get_event_profile(fire_sound_acoustic_profile)
+		var/report_listener_range = SOUND_RANGE * (report_profile ? report_profile.range_multiplier : 1)
+		var/combined_listener_range = report_listener_range
+		var/datum/acoustic_room_profile/source_room = GLOB.acoustic_system.get_room_profile(firing_origin)
+		var/datum/acoustic_soundbank/soundbank = GLOB.acoustic_system.get_ammunition_soundbank(chambered, FALSE)
+		var/tail_sound_for_range = (source_room && soundbank) ? soundbank.room_tails[source_room.room_sound_tail] : null
+		if(tail_sound_for_range)
+			var/datum/acoustic_event_profile/tail_profile = GLOB.acoustic_system.get_event_profile(soundbank.tail_acoustic_profile)
+			var/tail_listener_range = (SOUND_RANGE + soundbank.tail_range) * (tail_profile ? tail_profile.range_multiplier : 1)
+			combined_listener_range = max(combined_listener_range, tail_listener_range)
+		shot_sound_listeners = get_acoustic_sound_listener_candidates(firing_origin, combined_listener_range)
+	play_fire_sound_tail(firing_origin, !!suppressed, shot_sound_listeners)
+	fire_sounds(shot_sound_listeners)
 	muzzle_flash_on()
 	if(suppressed || !message)
 		return FALSE
