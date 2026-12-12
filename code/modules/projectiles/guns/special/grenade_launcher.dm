@@ -11,6 +11,8 @@
 	force = 5
 	var/list/grenades = new/list()
 	var/max_grenades = 3
+	var/grenade_throw_range = 30
+	var/grenade_fuse_time = 1.5 SECONDS
 	custom_materials = list(/datum/material/iron=SHEET_MATERIAL_AMOUNT)
 
 /obj/item/gun/grenadelauncher/examine(mob/user)
@@ -48,12 +50,12 @@
 	var/obj/item/grenade/F = grenades[1] //Now with less copypasta!
 	grenades -= F
 	F.forceMove(user.loc)
-	F.throw_at(target, 30, 2, user)
+	F.throw_at(target, grenade_throw_range, 2, user)
 	message_admins("[ADMIN_LOOKUPFLW(user)] fired a grenade ([F.name]) from a grenade launcher ([src]) from [AREACOORD(user)] at [target] [AREACOORD(target)].")
 	user.log_message("fired a grenade ([F.name]) with a grenade launcher ([src]) from [AREACOORD(user)] at [target] [AREACOORD(target)].", LOG_GAME)
 	user.log_message("fired a grenade ([F.name]) with a grenade launcher ([src]) from [AREACOORD(user)] at [target] [AREACOORD(target)].", LOG_ATTACK, log_globally = FALSE)
 	F.active = 1
 	F.icon_state = initial(F.icon_state) + "_active"
 	playsound(user.loc, 'sound/items/weapons/armbomb.ogg', 75, TRUE, -3)
-	addtimer(CALLBACK(F, TYPE_PROC_REF(/obj/item/grenade, detonate)), 1.5 SECONDS)
+	addtimer(CALLBACK(F, TYPE_PROC_REF(/obj/item/grenade, detonate)), grenade_fuse_time)
 	return TRUE

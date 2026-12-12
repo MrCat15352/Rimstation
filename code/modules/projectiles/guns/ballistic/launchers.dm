@@ -99,6 +99,8 @@
 	can_muzzle_flash = FALSE
 	/// Do we shit flames behind us when we fire?
 	var/backblast = TRUE
+	/// Single-tube launchers clear the spent rocket. Multi-tube feeds keep their remaining rounds.
+	var/clear_feed_after_shot = TRUE
 
 /obj/item/gun/ballistic/rocketlauncher/Initialize(mapload)
 	. = ..()
@@ -122,7 +124,8 @@
 	. = ..()
 	if(!.)
 		return
-	magazine.get_round() //Hack to clear the mag after it's fired
+	if(clear_feed_after_shot)
+		magazine.get_round()
 
 /obj/item/gun/ballistic/rocketlauncher/attack_self_tk(mob/user)
 	return //too difficult to remove the rocket with TK

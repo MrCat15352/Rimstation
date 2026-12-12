@@ -19,6 +19,8 @@
 		/obj/item/ammo_box/magazine/recharge,
 		/obj/item/modular_computer,
 		/obj/item/gun/ballistic/automatic/battle_rifle,
+		/obj/item/gun/ballistic/automatic/shiptest_smg/gauss,
+		/obj/item/gun/ballistic/automatic/shiptest_smg/e40,
 	))
 
 /obj/machinery/recharger/RefreshParts()

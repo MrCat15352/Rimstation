@@ -233,6 +233,10 @@
 			do_sparks(spark_amount, FALSE, src)
 
 /mob/living/check_projectile_armor(def_zone, obj/projectile/impacting_projectile, is_silent)
+	if(istype(impacting_projectile, /obj/projectile/bullet/shiptest))
+		var/obj/projectile/bullet/shiptest/imported_bullet = impacting_projectile
+		var/armor = run_armor_check(def_zone, imported_bullet.armor_flag, armour_penetration = 0, silent = TRUE)
+		return imported_bullet.penetrate_shiptest_armor(armor)
 	return run_armor_check(def_zone, impacting_projectile.armor_flag, "","",impacting_projectile.armour_penetration, "", is_silent, impacting_projectile.weak_against_armour)
 
 /mob/living/proc/check_projectile_dismemberment(obj/projectile/proj, def_zone)

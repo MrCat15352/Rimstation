@@ -634,11 +634,11 @@ DEFINE_BITFIELD(turret_flags, list(
 		return 1
 	return
 
-/obj/machinery/porta_turret/proc/shootAt(atom/movable/target)
+/obj/machinery/porta_turret/proc/shootAt(atom/movable/target, burst_round = FALSE, shot_spread = 0)
 	if(!raised) //the turret has to be raised in order to fire - makes sense, right?
 		return
 
-	if(!(obj_flags & EMAGGED)) //if it hasn't been emagged, cooldown before shooting again
+	if(!burst_round && !(obj_flags & EMAGGED)) //if it hasn't been emagged, cooldown before shooting again
 		if(last_fired + shot_delay > world.time)
 			return
 		last_fired = world.time
@@ -676,13 +676,16 @@ DEFINE_BITFIELD(turret_flags, list(
 
 
 	//Shooting Code:
-	A.aim_projectile(target, T)
+	A.aim_projectile(target, T, deviation = shot_spread ? rand(-shot_spread, shot_spread) : 0)
 	A.firer = src
 	A.fired_from = src
 	if(ignore_faction)
 		APPLY_FACTION_AND_ALLIES_FROM(A, src)
 	A.fire()
 	return A
+
+/obj/machinery/porta_turret/proc/use_hostile_targeting()
+	turret_flags = TURRET_FLAG_SHOOT_ALL | TURRET_FLAG_SHOOT_ANOMALOUS | TURRET_FLAG_SHOOT_BORGS
 
 /obj/machinery/porta_turret/proc/setState(on, mode, shoot_cyborgs)
 	if(controllock)
