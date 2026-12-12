@@ -1,0 +1,44 @@
+/obj/item/gun/ballistic/automatic/shiptest_smg/cm82/elysium
+	name = "\improper Model 82 Carbine"
+	desc = "The standard Solarian assault rifle, somewhat outdated, but still accurate, reliable and easy to use. This version was manufactured in the Elysium Republic under license from the Solar Federation for the Elysium Brigade. Chambered in 5.56х42 mm."
+	icon = 'modular_rimstation/shiptest_weapons/icons/field_weapons_48.dmi'
+	icon_state = "cm82_elysium"
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/field_left_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/field_right_32.dmi'
+	inhand_icon_state = "cm82_elysium"
+	worn_icon = 'modular_rimstation/shiptest_weapons/icons/field_worn_32.dmi'
+	worn_icon_state = "cm82_elysium"
+	accepted_magazine_type = /obj/item/ammo_box/magazine/shiptest_p16
+	spread = 20
+	wielded_spread = 2
+	recoil = 4
+	wielded_recoil = 0
+	fire_delay = 0.18 SECONDS
+	wield_delay = 0.5 SECONDS
+	wear_rate = 1
+	w_class = WEIGHT_CLASS_BULKY
+	weapon_weight = WEAPON_MEDIUM
+	aim_zoom_tiles = 2
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
+	can_suppress = FALSE
+	wear_minor_threshold = 300
+	wear_major_threshold = 700
+	wear_maximum = 900
+	grip_slowdown = 0.5
+	bolt_type = BOLT_TYPE_STANDARD
+	manual_bolt_hold_open = TRUE
+	starts_automatic = FALSE
+	actions_types = list(/datum/action/item_action/shiptest_toggle_automatic)
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/cm82.ogg'
+	rack_sound = 'modular_rimstation/shiptest_weapons/sound/ar_cock.ogg'
+	load_sound = 'modular_rimstation/shiptest_weapons/sound/cm82_reload.ogg'
+	load_empty_sound = 'modular_rimstation/shiptest_weapons/sound/cm82_reload.ogg'
+	eject_sound = 'modular_rimstation/shiptest_weapons/sound/cm82_unload.ogg'
+	eject_empty_sound = 'modular_rimstation/shiptest_weapons/sound/cm82_unload.ogg'
+	suppressed_sound = 'modular_rimstation/shiptest_weapons/sound/shot_suppressed.ogg'
+	show_bolt_icon = FALSE
+	mag_display = FALSE
+	empty_indicator = FALSE
+
+/obj/item/gun/ballistic/automatic/shiptest_smg/cm82/elysium/no_mag
+	spawnwithmagazine = FALSE

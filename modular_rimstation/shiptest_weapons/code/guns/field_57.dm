@@ -1,0 +1,83 @@
+/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/asp
+	name = "BC-81 \"Asp\""
+	desc = "An armor-piercing combat handgun once used by Syndicate strike teams, now primarily used by descendants of the Gorlex Marauders. Chambered in 5.7mm."
+	icon = 'modular_rimstation/shiptest_weapons/icons/field_weapons_48.dmi'
+	icon_state = "asp"
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/field_left_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/field_right_32.dmi'
+	inhand_icon_state = "sa_generic"
+	accepted_magazine_type = /obj/item/ammo_box/magazine/shiptest_field/m57_39_asp
+	spread = 7
+	wielded_spread = 5
+	recoil = 3
+	wielded_recoil = 0
+	fire_delay = 0.2 SECONDS
+	grip_settle_delay = 0.2 SECONDS
+	wear_rate = 1
+	w_class = WEIGHT_CLASS_NORMAL
+	weapon_weight = WEAPON_LIGHT
+	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/asp.ogg'
+	rack_sound = 'modular_rimstation/shiptest_weapons/sound/rack.ogg'
+	load_sound = 'modular_rimstation/shiptest_weapons/sound/mag_insert.ogg'
+	load_empty_sound = 'modular_rimstation/shiptest_weapons/sound/mag_insert.ogg'
+	eject_sound = 'modular_rimstation/shiptest_weapons/sound/mag_release.ogg'
+	eject_empty_sound = 'modular_rimstation/shiptest_weapons/sound/mag_release.ogg'
+	lock_back_sound = 'modular_rimstation/shiptest_weapons/sound/lock_small.ogg'
+	bolt_drop_sound = 'modular_rimstation/shiptest_weapons/sound/drop_small.ogg'
+	suppressed_sound = 'modular_rimstation/shiptest_weapons/sound/shot_suppressed.ogg'
+	show_bolt_icon = TRUE
+	mag_display = TRUE
+	empty_indicator = FALSE
+
+/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/asp/no_mag
+	spawnwithmagazine = FALSE
+
+/obj/item/gun/ballistic/automatic/shiptest_smg/sidewinder
+	name = "CDW-81 \"Sidewinder\""
+	desc = "An armor-piercing, compact personal defense weapon, introduced late into the Inter-Corporate War as an improvement over the C-20r when fighting armored personnel. Issued only in small numbers, and used today by specialists of former Syndicate factions. Chambered in 5.7mm."
+	icon = 'modular_rimstation/shiptest_weapons/icons/field_weapons_48.dmi'
+	icon_state = "sidewinder"
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/field_left_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/field_right_32.dmi'
+	inhand_icon_state = "sidewinder"
+	worn_icon = 'modular_rimstation/shiptest_weapons/icons/field_worn_32.dmi'
+	worn_icon_state = "sidewinder"
+	accepted_magazine_type = /obj/item/ammo_box/magazine/shiptest_field/m57_39_sidewinder
+	spread = 10
+	wielded_spread = 7
+	recoil = 4
+	wielded_recoil = 0
+	fire_delay = 0.1 SECONDS
+	wield_delay = 0.5 SECONDS
+	wear_rate = 1
+	w_class = WEIGHT_CLASS_NORMAL
+	weapon_weight = WEAPON_MEDIUM
+	aim_zoom_tiles = 2
+	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
+	can_suppress = FALSE
+	wear_minor_threshold = 300
+	wear_major_threshold = 700
+	wear_maximum = 900
+	grip_slowdown = 0.3
+	bolt_type = BOLT_TYPE_STANDARD
+	manual_bolt_hold_open = FALSE
+	starts_automatic = FALSE
+	actions_types = list(/datum/action/item_action/shiptest_toggle_automatic)
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/sidewinder.ogg'
+	rack_sound = 'modular_rimstation/shiptest_weapons/sound/sidewinder_cocked.ogg'
+	load_sound = 'modular_rimstation/shiptest_weapons/sound/sidewinder_reload.ogg'
+	load_empty_sound = 'modular_rimstation/shiptest_weapons/sound/sidewinder_reload.ogg'
+	eject_sound = 'modular_rimstation/shiptest_weapons/sound/sidewinder_unload.ogg'
+	eject_empty_sound = 'modular_rimstation/shiptest_weapons/sound/sidewinder_unload.ogg'
+	suppressed_sound = 'modular_rimstation/shiptest_weapons/sound/shot_suppressed.ogg'
+	show_bolt_icon = FALSE
+	mag_display = TRUE
+	empty_indicator = FALSE
+	stock_icon_override = 'modular_rimstation/shiptest_weapons/icons/field_stock.dmi'
+	stock_art = "sidewinder_stock"
+	stock_x = -6
+	stock_y = 20
+
+/obj/item/gun/ballistic/automatic/shiptest_smg/sidewinder/no_mag
+	spawnwithmagazine = FALSE

@@ -1,0 +1,66 @@
+/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/auto_elite
+	name = "Model 20 \"Auto Elite\""
+	desc = "A large handgun chambered .44 Roumain. Originally developed by Serene Outdoors for the Star City Police Department when their older handguns proved underpowered, the Auto Elite proved heavy and unwieldy in practice. It has nevertheless seen modest success as a sidearm for big game hunters and among customers looking to make an impression."
+	icon = 'modular_rimstation/shiptest_weapons/icons/field_weapons_48.dmi'
+	icon_state = "m20"
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/field_left_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/field_right_32.dmi'
+	inhand_icon_state = "so_generic"
+	accepted_magazine_type = /obj/item/ammo_box/magazine/shiptest_field/m20_auto_elite
+	spread = 7
+	wielded_spread = 5
+	recoil = 3
+	wielded_recoil = 0.5
+	fire_delay = 0.2 SECONDS
+	grip_settle_delay = 0.2 SECONDS
+	wear_rate = 1
+	w_class = WEIGHT_CLASS_NORMAL
+	weapon_weight = WEAPON_LIGHT
+	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/cm23.ogg'
+	rack_sound = 'modular_rimstation/shiptest_weapons/sound/candor_cocked.ogg'
+	load_sound = 'modular_rimstation/shiptest_weapons/sound/deagle_reload.ogg'
+	load_empty_sound = 'modular_rimstation/shiptest_weapons/sound/deagle_reload.ogg'
+	eject_sound = 'modular_rimstation/shiptest_weapons/sound/deagle_unload.ogg'
+	eject_empty_sound = 'modular_rimstation/shiptest_weapons/sound/deagle_unload.ogg'
+	lock_back_sound = 'modular_rimstation/shiptest_weapons/sound/slide_lock.ogg'
+	bolt_drop_sound = 'modular_rimstation/shiptest_weapons/sound/slide_drop.ogg'
+	suppressed_sound = 'modular_rimstation/shiptest_weapons/sound/shot_suppressed.ogg'
+	show_bolt_icon = TRUE
+	mag_display = FALSE
+	empty_indicator = FALSE
+
+/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/auto_elite/no_mag
+	spawnwithmagazine = FALSE
+
+/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/auto_elite/pinscher
+	name = "PO-20 Pinscher"
+	desc = "A large handgun chambered .44 Roumain and manufactured by Serene Outdoors. Modified to Inteq Risk Management Group's standards and issued as a heavy sidearm for officers."
+	icon = 'modular_rimstation/shiptest_weapons/icons/field_weapons_48.dmi'
+	icon_state = "m20_inteq"
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/field_left_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/field_right_32.dmi'
+	inhand_icon_state = "m20_inteq"
+	accepted_magazine_type = /obj/item/ammo_box/magazine/shiptest_field/m20_auto_elite
+	spread = 7
+	wielded_spread = 5
+	recoil = 3
+	wielded_recoil = 0.5
+	fire_delay = 0.2 SECONDS
+	grip_settle_delay = 0.2 SECONDS
+	wear_rate = 1
+	w_class = WEIGHT_CLASS_NORMAL
+	weapon_weight = WEAPON_LIGHT
+	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/cm23.ogg'
+	rack_sound = 'modular_rimstation/shiptest_weapons/sound/candor_cocked.ogg'
+	load_sound = 'modular_rimstation/shiptest_weapons/sound/deagle_reload.ogg'
+	load_empty_sound = 'modular_rimstation/shiptest_weapons/sound/deagle_reload.ogg'
+	eject_sound = 'modular_rimstation/shiptest_weapons/sound/deagle_unload.ogg'
+	eject_empty_sound = 'modular_rimstation/shiptest_weapons/sound/deagle_unload.ogg'
+	lock_back_sound = 'modular_rimstation/shiptest_weapons/sound/slide_lock.ogg'
+	bolt_drop_sound = 'modular_rimstation/shiptest_weapons/sound/slide_drop.ogg'
+	suppressed_sound = 'modular_rimstation/shiptest_weapons/sound/shot_suppressed.ogg'
+	show_bolt_icon = TRUE
+	mag_display = FALSE
+	empty_indicator = FALSE

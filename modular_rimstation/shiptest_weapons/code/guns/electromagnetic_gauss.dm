@@ -1,0 +1,200 @@
+/obj/item/gun/ballistic/automatic/shiptest_smg/gauss
+	name = "prototype gauss rifle"
+	desc = "An experimental Nanotrasen rifle with a high capacity. Useful for putting down crowds. Chambered in ferromagnetic pellets."
+	icon = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_weapons_48_32.dmi'
+	icon_state = "gauss"
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_left_32_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_right_32_32.dmi'
+	inhand_icon_state = "nt_generic"
+	worn_icon_state = "gun"
+	shiptest_gauss_cell = /obj/item/stock_parts/power_store/cell/shiptest/standard
+	shiptest_gauss_compatible_cells = list(/obj/item/stock_parts/power_store/cell/shiptest/standard, /obj/item/stock_parts/power_store/cell/shiptest/upgraded, /obj/item/stock_parts/power_store/cell/shiptest/sharplite, /obj/item/stock_parts/power_store/cell/shiptest/sharplite_plus)
+	accepted_magazine_type = /obj/item/ammo_box/magazine/shiptest_field/gauss_gauss
+	internal_magazine = FALSE
+	bolt_type = BOLT_TYPE_STANDARD
+	fire_delay = 0.3 SECONDS
+	mag_display = TRUE
+	empty_indicator = TRUE
+	show_bolt_icon = FALSE
+	actions_types = list()
+	w_class = WEIGHT_CLASS_BULKY
+	weapon_weight = WEAPON_MEDIUM
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
+	force = 10
+	ammo_x_offset = 2
+	shiptest_gauss_charge_sections = 4
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/magrifle.ogg'
+	load_sound = 'modular_rimstation/shiptest_weapons/sound/rifle_reload.ogg'
+	rack_sound = 'modular_rimstation/shiptest_weapons/sound/smgrack.ogg'
+	spread = 25
+	recoil = 4
+	wielded_spread = 0
+	wielded_recoil = 0
+	grip_slowdown = 0.6
+	wield_delay = 1 SECONDS
+
+/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/no_mag
+	spawnwithmagazine = FALSE
+
+/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/claris
+	name = "Claris"
+	desc = "An antiquated Solarian rifle. Chambered in ferromagnetic pellets, just as the founding Solarians intended."
+	icon = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_weapons_48_32.dmi'
+	icon_state = "claris"
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_left_32_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_right_32_32.dmi'
+	inhand_icon_state = "claris"
+	worn_icon = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_worn_32_32.dmi'
+	worn_icon_state = "claris"
+	shiptest_gauss_cell = /obj/item/stock_parts/power_store/cell/shiptest/solgov
+	shiptest_gauss_compatible_cells = list(/obj/item/stock_parts/power_store/cell/shiptest/solgov)
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/shiptest/gauss_claris
+	internal_magazine = TRUE
+	tac_reloads = FALSE
+	shiptest_internal_empty_type = /obj/item/ammo_box/magazine/internal/shiptest/gauss_claris/empty
+	bolt_type = BOLT_TYPE_NO_BOLT
+	fire_delay = 0.4 SECONDS
+	mag_display = FALSE
+	empty_indicator = FALSE
+	show_bolt_icon = FALSE
+	actions_types = list()
+	w_class = WEIGHT_CLASS_BULKY
+	weapon_weight = WEAPON_MEDIUM
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
+	force = 10
+	ammo_x_offset = 2
+	shiptest_gauss_charge_sections = 4
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/claris.ogg'
+	load_sound = 'modular_rimstation/shiptest_weapons/sound/sniper_reload.ogg'
+	rack_sound = 'modular_rimstation/shiptest_weapons/sound/smgrack.ogg'
+	spread = 25
+	recoil = 4
+	wielded_spread = 0
+	wielded_recoil = 0
+	grip_slowdown = 0.6
+	wield_delay = 1 SECONDS
+
+/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/gar
+	name = "Solar 'GAR' Carbine"
+	desc = "A Solarian carbine, unusually modern for its producers. Launches ferromagnetic lances at alarming speeds."
+	icon = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_weapons_48_32.dmi'
+	icon_state = "gar"
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_left_32_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_right_32_32.dmi'
+	inhand_icon_state = "gar"
+	worn_icon = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_worn_32_32.dmi'
+	worn_icon_state = "gar"
+	shiptest_gauss_cell = /obj/item/stock_parts/power_store/cell/shiptest/solgov
+	shiptest_gauss_compatible_cells = list(/obj/item/stock_parts/power_store/cell/shiptest/solgov)
+	accepted_magazine_type = /obj/item/ammo_box/magazine/shiptest_field/gauss_gar
+	internal_magazine = FALSE
+	bolt_type = BOLT_TYPE_STANDARD
+	fire_delay = 0.2 SECONDS
+	mag_display = TRUE
+	empty_indicator = FALSE
+	show_bolt_icon = FALSE
+	actions_types = list(/datum/action/item_action/shiptest_toggle_automatic)
+	w_class = WEIGHT_CLASS_BULKY
+	weapon_weight = WEAPON_MEDIUM
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
+	force = 10
+	ammo_x_offset = 2
+	shiptest_gauss_charge_sections = 4
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/gar.ogg'
+	load_sound = 'modular_rimstation/shiptest_weapons/sound/rifle_reload.ogg'
+	rack_sound = 'modular_rimstation/shiptest_weapons/sound/smgrack.ogg'
+	spread = 25
+	recoil = 4
+	wielded_spread = 0
+	wielded_recoil = 0
+	grip_slowdown = 0.6
+	wield_delay = 0.7 SECONDS
+
+/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/gar/no_mag
+	spawnwithmagazine = FALSE
+
+/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/gar/suns
+	name = "Solar 'GAR' Carbine (SUNS)"
+
+/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/gar/suns/no_mag
+	spawnwithmagazine = FALSE
+
+/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/model_h
+	name = "Model H"
+	desc = "A standard-issue pistol exported from the Solarian Confederation. It fires slow flesh-rending ferromagnetic slugs at a high energy cost, however they are ineffective on any armor."
+	icon = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_weapons_48_32.dmi'
+	icon_state = "model-h"
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_left_32_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_right_32_32.dmi'
+	inhand_icon_state = "model-h"
+	worn_icon_state = "gun"
+	shiptest_gauss_cell = /obj/item/stock_parts/power_store/cell/shiptest/solgov
+	shiptest_gauss_compatible_cells = list(/obj/item/stock_parts/power_store/cell/shiptest/solgov)
+	accepted_magazine_type = /obj/item/ammo_box/magazine/shiptest_field/gauss_modelh
+	internal_magazine = FALSE
+	bolt_type = BOLT_TYPE_STANDARD
+	fire_delay = 0.6 SECONDS
+	mag_display = FALSE
+	empty_indicator = FALSE
+	show_bolt_icon = FALSE
+	actions_types = list()
+	w_class = WEIGHT_CLASS_SMALL
+	weapon_weight = WEAPON_MEDIUM
+	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
+	force = 10
+	ammo_x_offset = 2
+	shiptest_gauss_charge_sections = 4
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/modelh.ogg'
+	load_sound = 'modular_rimstation/shiptest_weapons/sound/pistol_reload.ogg'
+	rack_sound = 'modular_rimstation/shiptest_weapons/sound/smgrack.ogg'
+	spread = 12
+	recoil = 4
+	wielded_spread = 6
+	wielded_recoil = 1
+	grip_slowdown = 0.6
+	wield_delay = 1 SECONDS
+	wear_minor_threshold = 360
+
+/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/model_h/no_mag
+	spawnwithmagazine = FALSE
+
+/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/atelier
+	name = "Model 'Atelier' Railgun"
+	desc = "A high powered Solarian railgun. The heavy-duty electromagnets may require time to calibrate before each shot, but the power behind each ferromagnetic rod is well worth the wait."
+	icon = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_weapons_48_32.dmi'
+	icon_state = "railgun"
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_left_32_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_right_32_32.dmi'
+	inhand_icon_state = "railgun"
+	worn_icon = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_worn_32_32.dmi'
+	worn_icon_state = "railgun"
+	shiptest_gauss_cell = /obj/item/stock_parts/power_store/cell/shiptest/solgov
+	shiptest_gauss_compatible_cells = list(/obj/item/stock_parts/power_store/cell/shiptest/solgov)
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/shiptest/gauss_rail
+	internal_magazine = TRUE
+	tac_reloads = FALSE
+	shiptest_internal_empty_type = /obj/item/ammo_box/magazine/internal/shiptest/gauss_rail/empty
+	bolt_type = BOLT_TYPE_NO_BOLT
+	fire_delay = 0.3 SECONDS
+	mag_display = FALSE
+	empty_indicator = FALSE
+	show_bolt_icon = FALSE
+	actions_types = list()
+	w_class = WEIGHT_CLASS_BULKY
+	weapon_weight = WEAPON_MEDIUM
+	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
+	force = 10
+	ammo_x_offset = 2
+	requires_field_grip = TRUE
+	shiptest_gauss_charge_sections = 4
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/blastcannon.ogg'
+	load_sound = 'modular_rimstation/shiptest_weapons/sound/rifle_reload.ogg'
+	rack_sound = 'modular_rimstation/shiptest_weapons/sound/smgrack.ogg'
+	spread = 10
+	recoil = 8
+	wielded_spread = 0
+	wielded_recoil = 1
+	grip_slowdown = 0.9
+	wield_delay = 1.3 SECONDS
+	aim_zoom_tiles = 10
+	scope_component_type = /datum/component/scope/shiptest_hydra
