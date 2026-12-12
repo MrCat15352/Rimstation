@@ -19,6 +19,10 @@
 	name = "CentCom Central Control"
 	icon_state = "centcom_control"
 
+/area/centcom/central_command_areas/poligon
+	name = "CentCom Poligon"
+	icon_state = "centcom_poligon"
+
 /area/centcom/central_command_areas/evacuation
 	name = "CentCom Recovery Wing"
 	icon_state = "centcom_evacuation"
