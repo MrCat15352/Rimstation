@@ -33,6 +33,8 @@
 	projectile_type = /obj/projectile/bullet/rocket/reverse
 
 /obj/item/ammo_casing/a75
+	acoustic_soundbank = null
+	acoustic_soundbank_suppressed = null
 	desc = "A .75 bullet casing."
 	caliber = CALIBER_75
 	icon_state = "s-casing-live"

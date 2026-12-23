@@ -669,10 +669,16 @@
 	switch(animation)
 		if(DOOR_OPENING_ANIMATION)
 			use_energy(50 JOULES)
-			playsound(src, soundin = doorOpen, vol = 30, vary = TRUE)
+			playsound(src, soundin = doorOpen, vol = 24, vary = TRUE)
+			// Emit a quieter secondary copy from the filler tile of 2x1 airlocks.
+			// Preserve its physical origin so it is not normalized back to the anchor.
+			if(multi_tile && filler && filler.loc)
+				playsound(filler, soundin = doorOpen, vol = 12, vary = TRUE, preserve_multitile_source = TRUE)
 		if(DOOR_CLOSING_ANIMATION)
 			use_energy(50 JOULES)
-			playsound(src, soundin = doorClose, vol = 30, vary = TRUE)
+			playsound(src, soundin = doorClose, vol = 24, vary = TRUE)
+			if(multi_tile && filler && filler.loc)
+				playsound(filler, soundin = doorClose, vol = 12, vary = TRUE, preserve_multitile_source = TRUE)
 		if(DOOR_DENY_ANIMATION)
 			if(feedback)
 				playsound(src, soundin = doorDeni, vol = 50, vary = FALSE, extrarange = 3)

@@ -1,6 +1,34 @@
 // .310 Strilka (Sakhno Rifle)
 
+/datum/acoustic_soundbank/soundbank_strilka310
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_mid_02.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_urban_town_close_01.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/tail_urban_city_close_01.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/tail_urban_city_far_03.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_indoors_large_close_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 34
+	tail_range = 3
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
+/datum/acoustic_soundbank/soundbank_strilka310_suppressed
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_sniper_02.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 24
+	tail_range = 2
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
 /obj/item/ammo_casing/strilka310
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_strilka310
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_strilka310_suppressed
 	name = ".310 Strilka bullet casing"
 	desc = "A .310 Strilka bullet casing. Casing is a bit of a fib; there is no case, it's just a block of red powder."
 	icon_state = "310-casing"
@@ -28,7 +56,35 @@
 
 // .223 (M-90gl Carbine)
 
+/datum/acoustic_soundbank/soundbank_223
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_urban_town_mid_04.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_urban_town_close_01.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/tail_urban_city_close_01.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/tail_urban_city_far_03.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_indoors_large_close_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 37
+	tail_range = 3
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
+/datum/acoustic_soundbank/soundbank_223_suppressed
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_sniper_02.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 27
+	tail_range = 2
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
 /obj/item/ammo_casing/a223
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_223
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_223_suppressed
 	name = ".223 bullet casing"
 	desc = "A .223 bullet casing."
 	icon_state = "223-casing"
@@ -45,7 +101,35 @@
 
 // 40mm (Grenade Launcher)
 
+/datum/acoustic_soundbank/soundbank_40mm
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_indoors_large_close_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_urban_town_close_01.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/tail_urban_city_far_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_indoors_large_close_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/noise_field_close_end_02.ogg',
+	)
+	tail_volume = 52
+	tail_range = 4
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
+/datum/acoustic_soundbank/soundbank_40mm_suppressed
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_sniper_02.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 37
+	tail_range = 3
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
 /obj/item/ammo_casing/a40mm
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_40mm
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_40mm_suppressed
 	name = "40mm HE shell"
 	desc = "A cased high explosive grenade that can only be activated once fired out of a ballistic grenade launcher."
 	caliber = CALIBER_40MM

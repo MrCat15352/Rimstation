@@ -232,13 +232,13 @@
 	var/click_frequency_to_use = 1 - frequency_to_use * 0.75
 	var/play_click = round(sqrt(max_ammo * 2)) > current_ammo
 	if(suppressed)
-		playsound(src, suppressed_sound, suppressed_volume, vary_fire_sound, ignore_walls = FALSE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0)
+		playsound(src, suppressed_sound, suppressed_volume, vary_fire_sound, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0, acoustic_profile = /datum/acoustic_event_profile/weapon_report, precomputed_listeners = precomputed_listeners, use_precomputed_listeners = !isnull(precomputed_listeners))
 		if(play_click && click_on_low_ammo)
-			playsound(src, 'sound/items/weapons/gun/general/ballistic_click.ogg', suppressed_volume, vary_fire_sound, ignore_walls = FALSE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0, frequency = click_frequency_to_use)
+			playsound(src, 'sound/items/weapons/gun/general/ballistic_click.ogg', suppressed_volume, vary_fire_sound, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0, frequency = click_frequency_to_use, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 	else
 		playsound(src, fire_sound, fire_sound_volume, vary_fire_sound, acoustic_profile = fire_sound_acoustic_profile, precomputed_listeners = precomputed_listeners, use_precomputed_listeners = !isnull(precomputed_listeners))
 		if(play_click && click_on_low_ammo)
-			playsound(src, 'sound/items/weapons/gun/general/ballistic_click.ogg', fire_sound_volume, vary_fire_sound, frequency = click_frequency_to_use)
+			playsound(src, 'sound/items/weapons/gun/general/ballistic_click.ogg', fire_sound_volume, vary_fire_sound, frequency = click_frequency_to_use, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 	return suppressed ? suppressed_sound : fire_sound
 
 
@@ -502,15 +502,15 @@
 	process_chamber(!chambered, FALSE)
 	if(bolt_type == BOLT_TYPE_LOCKING && !chambered)
 		bolt_locked = TRUE
-		playsound(src, lock_back_sound, lock_back_sound_volume, lock_back_sound_vary)
+		playsound(src, lock_back_sound, lock_back_sound_volume, lock_back_sound_vary, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 	else if(rack_sound_to_play)
-		playsound(src, rack_sound_to_play, rack_sound_volume, rack_sound_vary)
+		playsound(src, rack_sound_to_play, rack_sound_volume, rack_sound_vary, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 	after_rack()
 	update_appearance()
 
 ///Drops the bolt from a locked position
 /obj/item/gun/ballistic/proc/drop_bolt(mob/user = null)
-	playsound(src, bolt_drop_sound, bolt_drop_sound_volume, FALSE)
+	playsound(src, bolt_drop_sound, bolt_drop_sound_volume, FALSE, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 	if (user)
 		balloon_alert(user, "[bolt_wording] dropped")
 	chamber_round()
@@ -529,9 +529,9 @@
 		if (display_message)
 			balloon_alert(user, "[magazine_wording] loaded")
 		if (magazine.ammo_count())
-			playsound(src, load_sound, load_sound_volume, load_sound_vary)
+			playsound(src, load_sound, load_sound_volume, load_sound_vary, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 		else
-			playsound(src, load_empty_sound, load_sound_volume, load_sound_vary)
+			playsound(src, load_empty_sound, load_sound_volume, load_sound_vary, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 		if (bolt_type == BOLT_TYPE_OPEN && !bolt_locked)
 			chamber_round()
 		update_appearance()
@@ -545,9 +545,9 @@
 	if(bolt_type == BOLT_TYPE_OPEN)
 		chambered = null
 	if (magazine.ammo_count())
-		playsound(src, eject_sound, eject_sound_volume, eject_sound_vary)
+		playsound(src, eject_sound, eject_sound_volume, eject_sound_vary, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 	else
-		playsound(src, eject_empty_sound, eject_sound_volume, eject_sound_vary)
+		playsound(src, eject_empty_sound, eject_sound_volume, eject_sound_vary, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 	var/obj/item/ammo_box/magazine/old_mag = magazine
 	magazine.forceMove(drop_location())
 	if (tac_load)
@@ -614,7 +614,7 @@
 
 /// Plays the sound for loading ammunition into the weapon.
 /obj/item/gun/ballistic/proc/play_ammo_load_sound(was_completely_empty = FALSE)
-	playsound(src, load_sound, load_sound_volume, load_sound_vary)
+	playsound(src, load_sound, load_sound_volume, load_sound_vary, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 
 /obj/item/gun/ballistic/proc/load_gun(obj/item/ammo, mob/living/user)
 	// Capture the state before ejecting a spent chambered casing.
@@ -641,15 +641,20 @@
 	return TRUE
 
 /obj/item/gun/ballistic/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
+	// Capture the exact round before fire_casing can eject, move, or otherwise alter it.
+	acoustic_firing_casing = chambered
 	var/could_it_misfire = can_misfire || chambered.can_misfire
 	if(target != user && chambered.loaded_projectile && could_it_misfire && prob(misfire_probability) && blow_up(user))
+		acoustic_firing_casing = null
 		to_chat(user, span_userdanger("[src] misfires!"))
 		return
 
 	if(sawn_off)
 		bonus_spread += SAWN_OFF_ACC_PENALTY
 
-	return ..()
+	. = ..()
+	acoustic_firing_casing = null
+	return .
 
 /obj/item/gun/ballistic/calculate_recoil(mob/living/user, recoil_amount)
 	if(sawn_off)
@@ -698,14 +703,14 @@
 	if (!chambered && !get_ammo())
 		if (bolt_type == BOLT_TYPE_OPEN && !bolt_locked)
 			bolt_locked = TRUE
-			playsound(src, bolt_drop_sound, bolt_drop_sound_volume)
+			playsound(src, bolt_drop_sound, bolt_drop_sound_volume, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 			update_appearance()
 
 ///postfire empty checks for bolt locking and sound alarms
 /obj/item/gun/ballistic/proc/postfire_empty_checks(last_shot_succeeded)
 	if (!chambered && !get_ammo())
 		if (empty_alarm && last_shot_succeeded)
-			playsound(src, empty_alarm_sound, empty_alarm_volume, empty_alarm_vary)
+			playsound(src, empty_alarm_sound, empty_alarm_volume, empty_alarm_vary, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 			update_appearance()
 		if (last_shot_succeeded && bolt_type == BOLT_TYPE_LOCKING && semi_auto)
 			bolt_locked = TRUE
@@ -758,7 +763,7 @@
 	if (!forced)
 		balloon_alert(user, "[num_unloaded] [cartridge_wording]\s unloaded")
 	SEND_SIGNAL(src, COMSIG_UPDATE_AMMO_HUD) // BUBBER EDIT ADDITION - this is normally handled by eject_magazine() but internal magazines are a special case
-	playsound(user, eject_sound, eject_sound_volume, eject_sound_vary)
+	playsound(user, eject_sound, eject_sound_volume, eject_sound_vary, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 	update_appearance()
 
 /obj/item/gun/ballistic/examine(mob/user)
@@ -821,7 +826,7 @@
 			return OXYLOSS
 	else
 		user.visible_message(span_suicide("[user] is pretending to blow [user.p_their()] brain[user.p_s()] out with [src]! It looks like [user.p_theyre()] trying to commit suicide!</b>"))
-		playsound(src, dry_fire_sound, 30, TRUE)
+		playsound(src, dry_fire_sound, 30, TRUE, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 		return OXYLOSS
 
 #undef BRAINS_BLOWN_THROW_SPEED

@@ -627,6 +627,9 @@ GLOBAL_LIST_INIT(unrecommended_builds, list(
 	return ..()
 
 /client/Destroy()
+	if(acoustic_zone_debug_images)
+		images -= acoustic_zone_debug_images
+		acoustic_zone_debug_images = null
 	if(acoustic_room_debug_panel)
 		screen -= acoustic_room_debug_panel
 		qdel(acoustic_room_debug_panel)
@@ -1182,6 +1185,7 @@ GLOBAL_LIST_INIT(unrecommended_builds, list(
 		for(var/atom/movable/thing as anything in mob.contents)
 			verbstoprocess += thing.verbs
 	panel_tabs.Cut() // panel_tabs get reset in init_verbs on JS side anyway
+	var/list/assigned_verb_paths = verbstoprocess.Copy()
 	for(var/procpath/verb_to_init as anything in verbstoprocess)
 		if(!verb_to_init)
 			continue
@@ -1190,7 +1194,33 @@ GLOBAL_LIST_INIT(unrecommended_builds, list(
 		if(!istext(verb_to_init.category))
 			continue
 		panel_tabs |= verb_to_init.category
-		verblist[++verblist.len] = list(verb_to_init.category, verb_to_init.name)
+		verblist[++verblist.len] = list(verb_to_init.category, verb_to_init.name, TRUE)
+
+	// Add registered ordinary verbs to the search catalog without changing assignment.
+	// Hidden verbs and verbs without a visible category remain excluded.
+	for(var/verb_type as anything in SSverbs.verbs_by_type)
+		var/datum/verb_metadata/meta = SSverbs.verbs_by_type[verb_type]
+		var/procpath/verb_path = meta.verb_path
+		if(!verb_path || verb_path.hidden || !istext(meta.category))
+			continue
+		if(verb_path in assigned_verb_paths)
+			continue
+		verblist[++verblist.len] = list(meta.category, meta.name, FALSE, "Not currently assigned to your client, character, or carried items.")
+
+	// Admin verbs are listed as unavailable only when their visibility gate passes.
+	// This avoids disclosing verbs hidden behind admin visibility flags.
+	if(holder)
+		for(var/admin_verb_type as anything in SSadmin_verbs.admin_verbs_by_type)
+			var/datum/admin_verb/admin_meta = SSadmin_verbs.admin_verbs_by_type[admin_verb_type]
+			var/procpath/admin_verb_path = admin_meta.get_verb_path()
+			if(!admin_verb_path || admin_verb_path.hidden || !istext(admin_meta.category))
+				continue
+			if(!SSadmin_verbs.verify_visibility(src, admin_meta))
+				continue
+			if(admin_verb_path in assigned_verb_paths)
+				continue
+			var/unavailable_reason = holder.check_for_rights(admin_meta.permissions) ? "Not currently assigned to your admin client." : "Requires additional admin permissions."
+			verblist[++verblist.len] = list(admin_meta.category, admin_meta.name, FALSE, unavailable_reason)
 	src.stat_panel.send_message("init_verbs", list(panel_tabs = panel_tabs, verblist = verblist))
 
 	var/list/panel_verbs = list()

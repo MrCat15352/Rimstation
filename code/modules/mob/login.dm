@@ -76,6 +76,8 @@
 		return FALSE
 
 	enable_client_mobs_in_contents(client)
+	if(GLOB.acoustic_system)
+		GLOB.acoustic_system.get_host_adapter().handle_listener_login(GLOB.acoustic_system, src)
 
 	SEND_SIGNAL(src, COMSIG_MOB_LOGIN)
 

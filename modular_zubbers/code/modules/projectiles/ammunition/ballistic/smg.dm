@@ -1,4 +1,6 @@
 /obj/item/ammo_casing/c46x30mm
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_46x30
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_46x30_suppressed
 	name = "4.6x30mm bullet casing"
 	desc = "A 4.6x30mm bullet casing."
 	can_be_printed = TRUE
@@ -40,5 +42,7 @@
 	damage = 16
 
 /obj/item/ammo_casing/c45/reaper
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_45
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_45_suppressed
 	projectile_type = /obj/projectile/bullet/c45/lesser_reaper
 	can_be_printed = FALSE

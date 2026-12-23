@@ -149,16 +149,17 @@
 	// This is a microop which is the sole reason why this child exists, because its static this is a really cheap way to set color without setting or checking it every time we create an atom
 	color = EM_BLOCK_COLOR
 
+/// TRUE after acoustic boundary mutation signals have been registered.
+/atom/movable/var/acoustic_boundary_signals_registered = FALSE
+
 /atom/movable/Initialize(mapload, ...)
 	if(LAZYLEN(faction))
 		faction = string_list(faction)
 
 	. = ..()
-	if(density || opacity || acoustic_transmission || istype(src, /obj/machinery/door))
-		GLOB.acoustic_system.RegisterSignal(src, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/datum/acoustic_system, on_boundary_moved))
-		GLOB.acoustic_system.RegisterSignal(src, COMSIG_ATOM_SET_OPACITY, TYPE_PROC_REF(/datum/acoustic_system, on_boundary_opacity_changed))
-		GLOB.acoustic_system.RegisterSignal(src, COMSIG_ATOM_DENSITY_CHANGED, TYPE_PROC_REF(/datum/acoustic_system, on_boundary_density_changed))
+	if(register_acoustic_boundary_signals())
 		GLOB.acoustic_system.invalidate_turf(get_turf(src))
+
 #ifdef UNIT_TESTS
 	if(explosion_block && !HAS_TRAIT(src, TRAIT_BLOCKING_EXPLOSIVES))
 		stack_trace("[type] blocks explosives, but does not have the managing element applied")
@@ -220,7 +221,24 @@
 		if(OVERLAY_LIGHT_BEAM)
 			AddComponent(/datum/component/overlay_lighting, is_directional = TRUE, is_beam = TRUE)
 
+/// Register mutation hooks only after this movable becomes acoustically relevant.
+/// This avoids adding signal listeners to every ordinary movable at initialization.
+/atom/movable/proc/register_acoustic_boundary_signals()
+	if(acoustic_boundary_signals_registered || !GLOB.acoustic_system)
+		return FALSE
+	if(!GLOB.acoustic_system.get_host_adapter().register_movable_boundary_signals(GLOB.acoustic_system, src))
+		return FALSE
+	acoustic_boundary_signals_registered = TRUE
+	return TRUE
+
 /atom/movable/Destroy(force)
+	// A destroyed door leaves an open sound portal, not a merged or reclassified room.
+	// The door turf was excluded from both neighboring compartments for its entire
+	// lifetime. Preserve those already-correct compartment caches; only portal and
+	// propagation-route state changes when the door is removed.
+	var/turf/old_acoustic_turf = get_turf(src)
+	if(GLOB.acoustic_system && old_acoustic_turf)
+		GLOB.acoustic_system.get_host_adapter().handle_movable_destroyed(GLOB.acoustic_system, src, old_acoustic_turf)
 	QDEL_NULL(language_holder)
 	QDEL_NULL(em_block)
 	QDEL_NULL(drift_handler)
@@ -921,6 +939,10 @@
 		on_changed_z_level(old_turf, new_turf, same_z_layer)
 
 	if(HAS_SPATIAL_GRID_CONTENTS(src))
+		// Listeners can move inside a carrier or without being a dense acoustic blocker.
+		// A step within the same grid cell can already put them in earshot.
+		if(old_turf != new_turf && length(important_recursive_contents?[RECURSIVE_CONTENTS_CLIENT_MOBS]) && GLOB.acoustic_system)
+			GLOB.acoustic_system.listener_discovery_generation++
 		if(old_turf && new_turf && (old_turf.z != new_turf.z \
 			|| GET_SPATIAL_INDEX(old_turf.x) != GET_SPATIAL_INDEX(new_turf.x) \
 			|| GET_SPATIAL_INDEX(old_turf.y) != GET_SPATIAL_INDEX(new_turf.y)))

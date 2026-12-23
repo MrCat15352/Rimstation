@@ -1,6 +1,34 @@
 // .357 (Syndie Revolver)
 
+/datum/acoustic_soundbank/soundbank_357
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_indoors_large_close_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/tail_urban_city_close_01.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/tail_urban_city_far_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_indoors_large_close_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 44
+	tail_range = 3
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
+/datum/acoustic_soundbank/soundbank_357_suppressed
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_sniper_02.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 32
+	tail_range = 2
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
 /obj/item/ammo_casing/c357
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_357
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_357_suppressed
 	name = ".357 bullet casing"
 	desc = "A .357 bullet casing."
 	caliber = CALIBER_357
@@ -30,7 +58,35 @@
 
 // 7.62x38mmR (Nagant Revolver)
 
+/datum/acoustic_soundbank/soundbank_762x38r
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_close_06.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/tail_urban_town_mid_04.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/tail_urban_city_close_01.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_close_06.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/noise_field_close_end_02.ogg',
+	)
+	tail_volume = 29
+	tail_range = 2
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
+/datum/acoustic_soundbank/soundbank_762x38r_suppressed
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_sniper_02.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 21
+	tail_range = 1
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
 /obj/item/ammo_casing/n762
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_762x38r
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_762x38r_suppressed
 	name = "7.62x38mmR bullet casing"
 	desc = "A 7.62x38mmR bullet casing."
 	caliber = CALIBER_N762
@@ -38,7 +94,35 @@
 
 // .38 (Detective's Gun)
 
+/datum/acoustic_soundbank/soundbank_38
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_close_06.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_urban_town_close_01.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_mid_02.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_close_06.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/noise_field_close_end_02.ogg',
+	)
+	tail_volume = 25
+	tail_range = 2
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
+/datum/acoustic_soundbank/soundbank_38_suppressed
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_sniper_02.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 18
+	tail_range = 1
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
 /obj/item/ammo_casing/c38
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_38
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_38_suppressed
 	name = ".38 bullet casing"
 	desc = "A .38 bullet casing."
 	caliber = CALIBER_38
@@ -90,7 +174,35 @@
 	lead_or_laser = "laser"
 
 //gatfruit
+/datum/acoustic_soundbank/soundbank_pea
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_close_06.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/tail_urban_town_mid_04.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_mid_02.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_close_06.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/noise_field_close_end_02.ogg',
+	)
+	tail_volume = 18
+	tail_range = 1
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
+/datum/acoustic_soundbank/soundbank_pea_suppressed
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_sniper_02.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 14
+	tail_range = 1
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
 /obj/item/ammo_casing/pea
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_pea
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_pea_suppressed
 	name = "pea bullet casing"
 	desc = "A bizarre pea bullet."
 	caliber = CALIBER_PEA

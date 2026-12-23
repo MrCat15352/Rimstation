@@ -1,4 +1,6 @@
 /mob/Logout()
+	if(GLOB.acoustic_system)
+		GLOB.acoustic_system.get_host_adapter().handle_listener_logout(GLOB.acoustic_system, src)
 	SEND_SIGNAL(src, COMSIG_MOB_LOGOUT)
 	log_message("[key_name(src)] is no longer owning mob [src]([src.type])", LOG_OWNERSHIP)
 	SStgui.on_logout(src)

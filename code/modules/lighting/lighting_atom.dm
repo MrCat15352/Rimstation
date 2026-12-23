@@ -73,11 +73,20 @@
 	SEND_SIGNAL(src, COMSIG_ATOM_SET_OPACITY, new_opacity)
 	. = opacity
 	opacity = new_opacity
+	if(isturf(src))
+		GLOB.acoustic_system?.invalidate_turf(src)
 	return .
 
 /atom/movable/set_opacity(new_opacity)
 	. = ..()
-	if(isnull(.) || !isturf(loc))
+	if(isnull(.))
+		return
+	// set_opacity() emits its signal before changing opacity. If this is the
+	// first boundary property on the movable, install movement tracking now
+	// and invalidate once after the new opacity has taken effect.
+	if(register_acoustic_boundary_signals())
+		GLOB.acoustic_system?.invalidate_turf(get_turf(src))
+	if(!isturf(loc))
 		return
 
 	if(opacity)

@@ -1,3 +1,14 @@
+// Conventional .38 and .32 revolver ammunition uses the ballistic soundbanks.
+// The hardlight/laser casings below intentionally remain unconfigured.
+/obj/item/ammo_casing/c38
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_38
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_38_suppressed
+
+// Nanotrasen's Murphy 9mm casing is conventional powder-driven ammunition.
+/obj/item/ammo_casing/security
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_9mm
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_9mm_suppressed
+
 /obj/item/ammo_casing/caseless/c22hl
 	caliber = ENERGY
 	projectile_type = /obj/projectile/bullet/c22hl
@@ -80,7 +91,36 @@
 		icon_state = "ntusp-l"
 	..()
 
+// .32 revolver ammunition has a lighter report than the parent .38 load.
+/datum/acoustic_soundbank/soundbank_32
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_close_06.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_urban_town_close_01.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/tail_urban_town_mid_04.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_close_06.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/noise_field_close_end_02.ogg',
+	)
+	tail_volume = 21
+	tail_range = 2
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
+/datum/acoustic_soundbank/soundbank_32_suppressed
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_sniper_02.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 15
+	tail_range = 1
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
 /obj/item/ammo_casing/c38/c32 //They will never know
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_32
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_32_suppressed
 	name = ".32 bullet casing"
 	desc = "A .32 bullet casing."
 	projectile_type = /obj/projectile/bullet/c38/c32

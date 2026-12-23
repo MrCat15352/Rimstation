@@ -3,16 +3,29 @@
 /// Shared acoustic tail bank for every casing derived from /obj/item/ammo_casing/shotgun.
 /// Add only exact room-tail classes that have authored assets; do not add generic fallbacks.
 /datum/acoustic_soundbank/soundbank_shotgun
-	room_tails = list()
-	tail_volume = 40
-	tail_range = 0
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_mid_02.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_urban_town_close_01.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/tail_indoors_large_close_01.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/tail_urban_city_far_03.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_close_06.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/noise_field_close_end_02.ogg',
+	)
+	tail_volume = 43
+	tail_range = 3
 	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
 
-/// Optional separate bank for suppressed fire from the same ammunition family.
 /datum/acoustic_soundbank/soundbank_shotgun_suppressed
-	room_tails = list()
-	tail_volume = 40
-	tail_range = 0
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_sniper_02.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 31
+	tail_range = 2
 	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
 
 /obj/item/ammo_casing/shotgun
@@ -28,10 +41,10 @@
 	newtonian_force = 1.25
 
 	shell_bounce_sounds = list(
-		"sound/weapons/gun/Shotguns_reheated/shared/casings/12g_fall1.ogg",
-		"sound/weapons/gun/Shotguns_reheated/shared/casings/12g_fall2.ogg",
-		"sound/weapons/gun/Shotguns_reheated/shared/casings/12g_fall3.ogg",
-		"sound/weapons/gun/Shotguns_reheated/shared/casings/12g_fall4.ogg",
+		'sound/items/weapons/gun/Shotguns_reheated/shared/casings/12g_fall1.ogg',
+		'sound/items/weapons/gun/Shotguns_reheated/shared/casings/12g_fall2.ogg',
+		'sound/items/weapons/gun/Shotguns_reheated/shared/casings/12g_fall3.ogg',
+		'sound/items/weapons/gun/Shotguns_reheated/shared/casings/12g_fall4.ogg',
 	)
 
 /obj/item/ammo_casing/shotgun/milspec
@@ -95,6 +108,8 @@
 	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT * 6.5, /datum/material/glass = SHEET_MATERIAL_AMOUNT * 3.2)
 
 /obj/item/ammo_casing/shotgun/pulseslug
+	acoustic_soundbank = null
+	acoustic_soundbank_suppressed = null
 	name = "pulse slug"
 	desc = "A delicate device which can be loaded into a shotgun. The primer acts as a button which triggers the gain medium and fires a powerful \
 	energy blast. While the heat and power drain limit it to one use, it can still allow an operator to engage targets that ballistic ammunition \
@@ -179,6 +194,8 @@
 	pellets = 5
 
 /obj/item/ammo_casing/shotgun/ion
+	acoustic_soundbank = null
+	acoustic_soundbank_suppressed = null
 	name = "ion shell"
 	desc = "An advanced shotgun shell which uses a subspace ansible crystal to produce an effect similar to a standard ion rifle. \
 	The unique properties of the crystal split the pulse into a spread of individually weaker bolts."
@@ -190,6 +207,8 @@
 	custom_materials = list(/datum/material/glass = SHEET_MATERIAL_AMOUNT * 1.15, /datum/material/iron = HALF_SHEET_MATERIAL_AMOUNT, /datum/material/silver = SMALL_MATERIAL_AMOUNT, /datum/material/gold = SMALL_MATERIAL_AMOUNT, /datum/material/uranium = SMALL_MATERIAL_AMOUNT * 0.6)
 
 /obj/item/ammo_casing/shotgun/scatterlaser
+	acoustic_soundbank = null
+	acoustic_soundbank_suppressed = null
 	name = "scatter laser shell"
 	desc = "An advanced shotgun shell that uses a micro laser to replicate the effects of a scatter laser weapon in a ballistic package."
 	icon_state = "lshell"
@@ -209,6 +228,8 @@
 	loaded_projectile = new projectile_type(src)
 
 /obj/item/ammo_casing/shotgun/techshell
+	acoustic_soundbank = null
+	acoustic_soundbank_suppressed = null
 	name = "unloaded technological shell"
 	desc = "A high-tech shotgun shell which can be loaded with materials to produce unique effects."
 	icon_state = "cshell"

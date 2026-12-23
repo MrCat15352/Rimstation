@@ -107,6 +107,7 @@ _ADMIN_VERB_CONTEXT(verb_path_name, verb_permissions, verb_name, verb_desc, verb
 // Special categories that are separated
 #define ADMIN_CATEGORY_DEBUG "Debug"
 #define ADMIN_CATEGORY_PERSISTENCE "Debug.Persistence"
+#define ADMIN_CATEGORY_DEBUG_ACOUSTICS "Debug.Acoustics"
 #define ADMIN_CATEGORY_SERVER "Server"
 #define ADMIN_CATEGORY_MAPPING "Mapping"
 #define ADMIN_CATEGORY_PROFILE "Profile"

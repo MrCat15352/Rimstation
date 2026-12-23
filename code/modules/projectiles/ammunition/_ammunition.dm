@@ -56,6 +56,7 @@
 	/// Randomized selection of sounds played when this casing bounces.
 	var/list/shell_bounce_sounds = null
 
+
 /obj/item/ammo_casing/spent
 	name = "spent bullet casing"
 	loaded_projectile = null

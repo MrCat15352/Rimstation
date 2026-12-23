@@ -1,3 +1,9 @@
+// The .310 Strilka is caseless, but it is still a powder-driven ballistic round.
+// Keep the soundbank on the casing so every compatible weapon inherits it.
+/obj/item/ammo_casing/strilka310
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_strilka310
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_strilka310_suppressed
+
 /obj/item/ammo_casing/strilka310/phasic
 	can_be_printed = FALSE
 
