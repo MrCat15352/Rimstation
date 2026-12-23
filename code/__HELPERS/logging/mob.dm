@@ -11,7 +11,7 @@
 
 
 /// Logs a message in a mob's individual log, and in the global logs as well if log_globally is true
-/mob/log_message(message, message_type, color = null, log_globally = TRUE, list/data)
+/mob/log_message(message, message_type, color = null, log_globally = TRUE, list/data, snapshot_shot = FALSE)
 	if(!LAZYLEN(message))
 		stack_trace("Empty message")
 		return
@@ -52,7 +52,12 @@
 		if(LOG_RADIO_EMOTE)
 			colored_message = "(RADIOEMOTE) [colored_message]"
 
-	var/list/timestamped_message = list("\[[server_timestamp(format = "YYYY-MM-DD hh:mm:ss")]\] [key_name_and_tag(src)] [loc_name(src)] (Event #[LAZYLEN(logging[smessage_type])])" = colored_message)
+	var/list/timestamped_message
+	if(snapshot_shot && message_type == LOG_ATTACK)
+		// Store only values at launch. Never retain the mob, its turf or the projectile.
+		timestamped_message = list(list(server_timestamp(format = "YYYY-MM-DD hh:mm:ss"), key_name_and_tag(src), loc_name(src), LAZYLEN(logging[smessage_type]), colored_message))
+	else
+		timestamped_message = list("\[[server_timestamp(format = "YYYY-MM-DD hh:mm:ss")]\] [key_name_and_tag(src)] [loc_name(src)] (Event #[LAZYLEN(logging[smessage_type])])" = colored_message)
 
 	logging[smessage_type] += timestamped_message
 

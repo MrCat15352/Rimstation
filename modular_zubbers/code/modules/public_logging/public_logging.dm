@@ -10,4 +10,4 @@ GLOBAL_VAR(master_public_log_file)
 			return
 		var/regex/stripping = regex(@"\((\w+)\)", "i")
 		var/stripped_copy = replacetext(redacted_log_text, stripping, "redacted key")
-		rustg_file_append("\[[time2text(world.timeofday)]\] : [stripped_copy]\n", GLOB.master_public_log_file)
+		WRITE_LOG_NO_FORMAT(GLOB.master_public_log_file, "\[[time2text(world.timeofday)]\] : [stripped_copy]\n")

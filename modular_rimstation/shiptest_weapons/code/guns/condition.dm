@@ -28,9 +28,16 @@
 		var/wear_per_shot = istype(round) ? round.wear_modifier : 1
 		gun_wear = min(wear_maximum, gun_wear + wear_rate * wear_per_shot)
 
+/// Same eligibility as ammo_count(FALSE). A jam check only needs the first live round.
+/obj/item/ammo_box/magazine/proc/shiptest_has_live_round()
+	for(var/obj/item/ammo_casing/round as anything in stored_ammo)
+		if(ispath(round) || round?.loaded_projectile)
+			return TRUE
+	return FALSE
+
 /datum/component/shiptest_gun_condition/proc/try_jam()
 	var/obj/item/gun/ballistic/gun = parent
-	if(gun.bolt_type == BOLT_TYPE_NO_BOLT || !gun.magazine?.ammo_count(FALSE))
+	if(gun.bolt_type == BOLT_TYPE_NO_BOLT || !gun.magazine?.shiptest_has_live_round())
 		return FALSE
 	shots_since_jam++
 	var/jam_chance = gun_wear >= wear_major_threshold ? 30 : (gun_wear >= wear_minor_threshold && shots_since_jam >= 4 ? 10 : 0)

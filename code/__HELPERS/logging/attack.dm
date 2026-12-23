@@ -29,7 +29,12 @@
 
 	var/postfix = "[sobject][saddition][hp]"
 	var/message = "[what_done] [starget][postfix]"
-	user.log_message(message, LOG_ATTACK, color="red") // BUBBER EDIT
+	var/mob/shooter = user
+	var/obj/projectile/bullet/shiptest/game/shotgun/buckshot/pellet = object
+	if(what_done == "fired at" && istype(shooter) && istype(pellet) && istype(pellet.fired_from, /obj/item/gun/ballistic/automatic/shiptest_smg/shredder))
+		shooter.log_message(message, LOG_ATTACK, color="red", snapshot_shot=TRUE)
+	else
+		user.log_message(message, LOG_ATTACK, color="red") // BUBBER EDIT
 
 	if(user != target)
 		var/reverse_message = "was [what_done] by [ssource][postfix]"

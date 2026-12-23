@@ -719,8 +719,20 @@
  */
 /obj/projectile/proc/on_entered(datum/source, atom/movable/entered_atom)
 	SIGNAL_HANDLER
+	// A non-dense projectile cannot be an incidental living target or a failed Cross here.
+	if(entered_atom != original && isprojectile(entered_atom) && !entered_atom.density)
+		return
 	if(can_hit_target(entered_atom, direct_target = (entered_atom == original)))
 		impact(entered_atom)
+
+// For two projectiles, an ordinary non-dense blocker permits passage.
+// Preserve subscriptions on BOTH objects. In particular, the mover can veto passage.
+/obj/projectile/Cross(atom/movable/crossed_atom)
+	if(!density && isprojectile(crossed_atom) \
+		&& !_listen_lookup?[COMSIG_MOVABLE_CROSS] && !crossed_atom._listen_lookup?[COMSIG_MOVABLE_CROSS_OVER] \
+		&& !_listen_lookup?[COMSIG_ATOM_TRIED_PASS] && !crossed_atom._listen_lookup?[COMSIG_MOVABLE_CAN_PASS_THROUGH])
+		return TRUE
+	return ..()
 
 /**
  * Projectile can pass through

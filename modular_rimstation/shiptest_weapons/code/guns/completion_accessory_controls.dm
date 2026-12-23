@@ -61,12 +61,13 @@
 	UnregisterSignal(old_host, list(COMSIG_ATOM_UPDATE_OVERLAYS, COMSIG_ATOM_EXITED))
 	detached()
 	host_weapon = null
-	if(QDELETED(old_host))
-		return
-	if(toggle_action)
-		old_host.remove_item_action(toggle_action)
-	old_host.remove_item_action(removal_action)
-	old_host.update_appearance(UPDATE_OVERLAYS)
+	// The host disposes of its actions before it destroys its contents.
+	// Drop our references even if we can no longer call back into the gun.
+	if(!QDELETED(old_host))
+		if(toggle_action)
+			old_host.remove_item_action(toggle_action)
+		old_host.remove_item_action(removal_action)
+		old_host.update_appearance(UPDATE_OVERLAYS)
 	toggle_action = null
 	removal_action = null
 
@@ -151,6 +152,7 @@
 
 /obj/item/shiptest_accessory/scope/detached()
 	if(QDELETED(scope_component))
+		scope_component = null
 		return
 	scope_component.stop_zooming()
 	scope_component.offset_tiles = original_range

@@ -57,7 +57,11 @@
 		if(nlog_type & ntype)
 			var/list/all_the_entrys = log_source[log_type]
 			for(var/entry in all_the_entrys)
-				concatenated_logs += "<b>[entry]</b><br>[all_the_entrys[entry]]"
+				if(islist(entry))
+					var/list/fields = entry
+					concatenated_logs += "<b>\[[fields[1]]\] [fields[2]] [fields[3]] (Event #[fields[4]])</b><br>[fields[5]]"
+				else
+					concatenated_logs += "<b>[entry]</b><br>[all_the_entrys[entry]]"
 
 	if(length(concatenated_logs))
 		sortTim(concatenated_logs, cmp = GLOBAL_PROC_REF(cmp_text_dsc)) //Sort by timestamp.
