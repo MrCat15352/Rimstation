@@ -292,6 +292,7 @@
 #include "../../../modular_rimstation/shiptest_weapons/code/tests/magazines.dm"
 #include "../../../modular_rimstation/shiptest_weapons/code/tests/stacks.dm"
 #include "../../../modular_rimstation/shiptest_weapons/code/tests/controls.dm"
+#include "../../../modular_rimstation/shiptest_weapons/code/tests/range_dummy.dm"
 #include "punpun.dm"
 #include "quirks.dm"
 #include "range_return.dm"

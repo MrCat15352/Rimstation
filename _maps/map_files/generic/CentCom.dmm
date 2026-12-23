@@ -5893,7 +5893,7 @@
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/control)
 "yl" = (
-/obj/effect/shiptest_range_dummy,
+/obj/structure/mannequin/shiptest_range,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/poligon)
 "ym" = (
@@ -6348,7 +6348,7 @@
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/supplypod/loading/three)
 "Aa" = (
-/obj/effect/shiptest_range_dummy,
+/obj/structure/mannequin/shiptest_range,
 /obj/effect/turf_decal/stripes/white/line,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/poligon)
@@ -11764,7 +11764,7 @@
 /area/centcom/central_command_areas/poligon)
 "XI" = (
 /obj/effect/turf_decal/vg_decals/numbers/two,
-/obj/effect/shiptest_range_dummy{
+/obj/structure/mannequin/shiptest_range{
 	pixel_x = 15
 	},
 /obj/effect/turf_decal/stripes/white/line,
