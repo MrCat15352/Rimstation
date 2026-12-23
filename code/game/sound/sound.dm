@@ -9,13 +9,24 @@
 	if(!center_turf)
 		return
 	. = list()
-	for(var/turf/candidate_turf in range(listener_range, center_turf))
-		if(get_dist(center_turf, candidate_turf) > listener_range)
-			continue
-		for(var/atom/movable/holder as anything in candidate_turf)
-			var/list/client_mobs = holder.important_recursive_contents?[RECURSIVE_CONTENTS_CLIENT_MOBS]
-			if(client_mobs)
-				. |= client_mobs
+	GLOB.acoustic_system.generated_listener_scans++
+	// Let BYOND filter the range by type. A holder can also be a locker or vehicle.
+	for(var/atom/movable/holder in range(listener_range, center_turf))
+		var/list/client_mobs = holder.important_recursive_contents?[RECURSIVE_CONTENTS_CLIENT_MOBS]
+		if(length(client_mobs) && get_dist(center_turf, holder) <= listener_range)
+			. |= client_mobs
+
+/// On reserved maps physical XY coordinates need not line up across floors.
+/// Return the virtual displacement in BYOND sound axes only for different floors.
+/datum/turf_reservation/proc/get_acoustic_floor_offset(turf/origin, turf/receiver)
+	if(z_size <= 1 || !receiver || SSmapping.get_reservation_from_turf(receiver) != src)
+		return
+	var/list/start = calculate_turf_bounds_information(origin)
+	var/list/end = calculate_turf_bounds_information(receiver)
+	if(!start || !end || start["z_idx"] == end["z_idx"])
+		return
+	// get_turf_below() increments the floor index, so smaller indices are above.
+	return list(start["offset_x"] - end["offset_x"], (end["z_idx"] - start["z_idx"]) * ACOUSTIC_FLOOR_DISTANCE, start["offset_y"] - end["offset_y"])
 
 /// Collects one range-bounded listener superset for layered acoustic events such as gun reports and tails.
 /// The caller supplies the largest acoustic range required by any layer. Each playsound call still
@@ -31,15 +42,33 @@
 		return list()
 	var/source_z = turf_source.z
 	var/list/listeners = get_hearers_in_range(listener_range, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
-	var/turf/above_turf = GET_TURF_ABOVE(turf_source)
-	var/turf/below_turf = GET_TURF_BELOW(turf_source)
-	var/source_has_vertical_path = (above_turf && (turf_source.acoustic_vertical_link || above_turf.acoustic_vertical_link || istransparentturf(turf_source) || istransparentturf(above_turf))) || (below_turf && (turf_source.acoustic_vertical_link || below_turf.acoustic_vertical_link || istransparentturf(turf_source) || istransparentturf(below_turf)))
 	var/list/stacked_levels = SSmapping.get_connected_levels(turf_source)
-	var/source_can_reach_other_z = source_has_vertical_path || length(stacked_levels) > 1
 	var/source_is_generated = turf_source.acoustic_auto_profile || (turf_source.turf_flags & RESERVATION_TURF)
 	if(source_is_generated && !length(listeners))
 		listeners |= get_generated_map_sound_listeners(turf_source, listener_range)
-	if(source_can_reach_other_z && length(stacked_levels) > 1)
+	var/datum/turf_reservation/reservation
+	if(turf_source.turf_flags & RESERVATION_TURF)
+		reservation = SSmapping.get_reservation_from_turf(turf_source)
+	if(reservation && reservation.z_size > 1)
+		// Project the source onto each reachable floor before querying the grid.
+		// The propagation graph still has to find a real opening between floors.
+		var/list/bounds = reservation.calculate_turf_bounds_information(turf_source)
+		if(bounds)
+			for(var/floor_index in 1 to bounds["z_count"])
+				if(floor_index == bounds["z_idx"])
+					continue
+				var/remaining = listener_range - abs(floor_index - bounds["z_idx"]) * ACOUSTIC_FLOOR_DISTANCE
+				var/turf/corner = reservation.bottom_left_turfs[floor_index]
+				if(remaining < 0 || !corner)
+					continue
+				var/turf/projected = locate(corner.x + bounds["offset_x"], corner.y + bounds["offset_y"], corner.z)
+				if(!projected)
+					continue
+				var/list/floor_listeners = get_hearers_in_range(remaining, projected, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
+				if(!length(floor_listeners))
+					floor_listeners = get_generated_map_sound_listeners(projected, remaining)
+				listeners |= floor_listeners
+	else if(length(stacked_levels) > 1)
 		for(var/connected_z in stacked_levels)
 			if(connected_z == source_z)
 				continue
@@ -114,19 +143,15 @@
 		frequency = get_rand_frequency() // skips us having to do it per-sound later. should just make this a macro tbh
 
 	var/list/listeners
-	var/turf/above_turf = GET_TURF_ABOVE(turf_source)
-	var/turf/below_turf = GET_TURF_BELOW(turf_source)
-	var/source_has_vertical_path = (above_turf && (turf_source.acoustic_vertical_link || above_turf.acoustic_vertical_link || istransparentturf(turf_source) || istransparentturf(above_turf))) || (below_turf && (turf_source.acoustic_vertical_link || below_turf.acoustic_vertical_link || istransparentturf(turf_source) || istransparentturf(below_turf)))
-	var/list/stacked_levels = SSmapping.get_connected_levels(turf_source)
-	var/source_can_reach_other_z = source_has_vertical_path || length(stacked_levels) > 1
-	var/source_is_generated = turf_source.acoustic_auto_profile || (turf_source.turf_flags & RESERVATION_TURF)
-
 	if(use_precomputed_listeners)
 		listeners = precomputed_listeners
+	else if(acoustic_profile)
+		// Routine events can reuse confirmed-empty searches just like gunshots.
+		listeners = get_acoustic_sound_listener_candidates(turf_source, acoustic_maxdistance)
 	else
-		if(acoustic_profile)
-			listeners = get_hearers_in_range(acoustic_maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
-		else if(ignore_walls)
+		var/turf/above_turf = GET_TURF_ABOVE(turf_source)
+		var/turf/below_turf = GET_TURF_BELOW(turf_source)
+		if(ignore_walls)
 			listeners = get_hearers_in_range(maxdistance, turf_source, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
 			if(above_turf && istransparentturf(above_turf))
 				listeners += get_hearers_in_range(maxdistance, above_turf, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
@@ -144,49 +169,34 @@
 				listeners += get_hearers_in_view(acoustic_maxdistance, below_turf, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
 			for(var/mob/listening_ghost as anything in SSmobs.dead_players_by_zlevel[source_z])
 				listeners += listening_ghost
-
-		// Listener recovery always uses the spatial grid and remains range-bounded. For
-		// connected z-levels, query around the same coordinates on each reachable level.
-		if(acoustic_profile && source_is_generated && !length(listeners))
-			listeners |= get_generated_map_sound_listeners(turf_source, acoustic_maxdistance)
-		if(acoustic_profile && source_can_reach_other_z && length(stacked_levels) > 1)
-			for(var/connected_z in stacked_levels)
-				if(connected_z == source_z)
-					continue
-				var/turf/level_origin = locate(turf_source.x, turf_source.y, connected_z)
-				if(level_origin)
-					var/list/level_listeners = get_hearers_in_range(acoustic_maxdistance, level_origin, RECURSIVE_CONTENTS_CLIENT_MOBS, TRUE)
-					if(source_is_generated && !length(level_listeners))
-						level_listeners = get_generated_map_sound_listeners(level_origin, acoustic_maxdistance)
-					listeners |= level_listeners
 	var/list/transmissions_by_turf
 	var/list/acoustic_distances_by_turf
 	var/use_full_propagation = event_profile && event_profile.use_full_propagation
-	var/has_cross_z_listener = FALSE
-	if(acoustic_profile && source_can_reach_other_z)
-		for(var/mob/vertical_listener as anything in listeners)
+	var/datum/turf_reservation/reservation
+	if(length(listeners) && (turf_source.turf_flags & RESERVATION_TURF))
+		reservation = SSmapping.get_reservation_from_turf(turf_source)
+	var/offset_floors = reservation && reservation.z_size > 1
+	if(acoustic_profile && !use_full_propagation)
+		for(var/mob/vertical_listener in listeners)
 			var/turf/vertical_turf = get_turf(vertical_listener)
-			if(vertical_turf && vertical_turf.z != source_z)
+			if(vertical_turf && (vertical_turf.z != source_z || (offset_floors && reservation.get_acoustic_floor_offset(turf_source, vertical_turf))))
 				use_full_propagation = TRUE
-				has_cross_z_listener = TRUE
 				break
 	if(acoustic_profile && use_full_propagation && length(listeners))
-		// Gunshots already provide a shared listener superset. On a single z-level,
-		// calculate only the propagation results needed by those listeners instead
-		// of expanding the complete audible region. Cross-z events retain the full
-		// snapshot path because vertical connectivity can produce non-local routes.
-		var/list/target_turfs
-		if(use_precomputed_listeners && !has_cross_z_listener)
-			target_turfs = list()
-			for(var/mob/target_listener as anything in listeners)
-				var/turf/target_turf = get_turf(target_listener)
-				if(!target_turf || target_turf.z != source_z || target_turfs[target_turf])
-					continue
-				// Euclidean distance is a lower bound on any traversable route. Targets
-				// outside it cannot be reached within this profile's distance budget.
-				if(get_dist_euclidean(turf_source, target_turf) > acoustic_maxdistance)
-					continue
-				target_turfs[target_turf] = TRUE
+		// A target is a turf, including its z-level. Keep all vertical edges in
+		// the search and stop only after every requested destination is settled.
+		var/list/target_turfs = list()
+		// Stacked reservation floors can occupy distant XY blocks on one BYOND
+		// level. Only use the planar lower bound when the coordinates align.
+		for(var/mob/target_listener in listeners)
+			if(QDELETED(target_listener))
+				continue
+			var/turf/target_turf = get_turf(target_listener)
+			if(!target_turf || target_turfs[target_turf])
+				continue
+			if(!offset_floors && target_turf.z == source_z && get_dist_euclidean(turf_source, target_turf) > acoustic_maxdistance)
+				continue
+			target_turfs[target_turf] = TRUE
 		if(length(target_turfs))
 			// Cache the listener-directed result under the exact target-turf set. The first
 			// shot retains targeted early termination; repeat shots with the same listener
@@ -195,17 +205,13 @@
 			var/list/propagation_snapshot = GLOB.acoustic_system.get_transmission_snapshot(turf_source, acoustic_maxdistance, event_profile, target_turfs)
 			transmissions_by_turf = propagation_snapshot["transmission"]
 			acoustic_distances_by_turf = propagation_snapshot["distance"]
-		else if(use_precomputed_listeners && !has_cross_z_listener)
+		else
 			// Every candidate listener was outside the acoustic range's Euclidean lower
 			// bound. No route can make those listeners reachable, so do not fall back to
 			// an expensive full-region snapshot that cannot produce a playback recipient.
 			transmissions_by_turf = list()
 			acoustic_distances_by_turf = list()
 			GLOB.acoustic_system.transmission_targeted_empty_skips++
-		else
-			var/list/propagation_snapshot = GLOB.acoustic_system.get_transmission_snapshot(turf_source, acoustic_maxdistance, acoustic_profile)
-			transmissions_by_turf = propagation_snapshot["transmission"]
-			acoustic_distances_by_turf = propagation_snapshot["distance"]
 
 	for(var/mob/listening_mob in listeners)
 		// Typed list iteration does not guarantee every runtime entry is a live mob.
@@ -369,6 +375,14 @@
 
 		var/dx = acoustic_source_turf.x - turf_loc.x // Hearing from the right/left
 		var/dz = acoustic_source_turf.y - turf_loc.y // Hearing from infront/behind
+		var/dy = (acoustic_source_turf.z - turf_loc.z) * ACOUSTIC_FLOOR_DISTANCE
+		if(acoustic_source_turf.turf_flags & RESERVATION_TURF)
+			var/datum/turf_reservation/reservation = SSmapping.get_reservation_from_turf(acoustic_source_turf)
+			var/list/offset = reservation?.get_acoustic_floor_offset(acoustic_source_turf, turf_loc)
+			if(offset)
+				dx = offset[1]
+				dy = offset[2]
+				dz = offset[3]
 		// Multi-tile airlocks occupy the primary door turf plus an adjacent filler turf.
 		// Their opening/closing sound should originate from the centre of that 2x1
 		// footprint, rather than sounding pinned to the anchor tile.
@@ -384,8 +398,7 @@
 					dx -= 0.5
 		sound_to_use.x = dx * distance_multiplier
 		sound_to_use.z = dz * distance_multiplier
-		var/dy = (acoustic_source_turf.z - turf_loc.z) * 5 * distance_multiplier // Hearing from  above / below, multiplied by 5 because we assume height is further along coords.
-		sound_to_use.y = dy
+		sound_to_use.y = dy * distance_multiplier
 
 		sound_to_use.falloff = max_distance || 1 //use max_distance, else just use 1 as we are a direct sound so falloff isnt relevant.
 

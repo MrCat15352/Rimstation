@@ -114,10 +114,10 @@ SUBSYSTEM_DEF(sounds)
 	var/text_channel = num2text(channel)
 	var/using = using_channels[text_channel]
 	using_channels -= text_channel
-	if(using != DATUMLESS) // datum channel
-		using_channels_by_datum[using] -= channel
-		if(!length(using_channels_by_datum[using]))
-			stop_tracking_datum(using)
+	// Temporary gunshot tails also belong to the datumless reservation list.
+	using_channels_by_datum[using] -= channel
+	if(!length(using_channels_by_datum[using]))
+		stop_tracking_datum(using)
 	free_channel(channel)
 
 /// Frees all the channels a datum is using.
@@ -269,7 +269,8 @@ SUBSYSTEM_DEF(sounds)
 	PRIVATE_PROC(TRUE)
 
 	using_channels_by_datum -= channel_owner
-	UnregisterSignal(channel_owner, COMSIG_QDELETING)
+	if(channel_owner != DATUMLESS)
+		UnregisterSignal(channel_owner, COMSIG_QDELETING)
 
 /// Handles a tracked datum being deleted, automatically freeing the channels.
 /datum/controller/subsystem/sounds/proc/tracked_datum_deleted(datum/source)

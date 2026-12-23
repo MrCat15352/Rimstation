@@ -939,6 +939,10 @@
 		on_changed_z_level(old_turf, new_turf, same_z_layer)
 
 	if(HAS_SPATIAL_GRID_CONTENTS(src))
+		// Listeners can move inside a carrier or without being a dense acoustic blocker.
+		// A step within the same grid cell can already put them in earshot.
+		if(old_turf != new_turf && length(important_recursive_contents?[RECURSIVE_CONTENTS_CLIENT_MOBS]) && GLOB.acoustic_system)
+			GLOB.acoustic_system.listener_discovery_generation++
 		if(old_turf && new_turf && (old_turf.z != new_turf.z \
 			|| GET_SPATIAL_INDEX(old_turf.x) != GET_SPATIAL_INDEX(new_turf.x) \
 			|| GET_SPATIAL_INDEX(old_turf.y) != GET_SPATIAL_INDEX(new_turf.y)))

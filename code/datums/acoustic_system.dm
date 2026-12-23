@@ -36,6 +36,11 @@
 	var/tail_range = 0
 	var/tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
 
+/// Suppressed reflections must not reveal a shot beyond its report. Both weapon
+/// profiles use the same range multiplier, applied by playsound after extrarange.
+/datum/acoustic_soundbank/proc/get_tail_extrarange(was_suppressed)
+	return was_suppressed ? min(tail_range, SILENCED_SOUND_EXTRARANGE) : tail_range
+
 /datum/acoustic_room_profile
 	/// BYOND reverb environment used by sounds that opt into acoustic playback.
 	var/sound_environment = SOUND_ENVIRONMENT_ROOM
@@ -643,13 +648,13 @@
 /datum/acoustic_host_adapter/rimstation/register_movable_boundary_signals(datum/acoustic_system/system, atom/movable/source)
 	if(!system || !source || !(source.density || source.opacity || source.acoustic_transmission || is_door(source)))
 		return FALSE
-	// Register exactly one owner for each signal. Listener movement generation is
-	// updated by the existing on_boundary_moved handler; never install a second handler.
 	system.RegisterSignal(source, COMSIG_MOVABLE_MOVED, TYPE_PROC_REF(/datum/acoustic_system, on_boundary_moved))
 	system.RegisterSignal(source, COMSIG_ATOM_SET_OPACITY, TYPE_PROC_REF(/datum/acoustic_system, on_boundary_opacity_changed))
 	system.RegisterSignal(source, COMSIG_ATOM_DENSITY_CHANGED, TYPE_PROC_REF(/datum/acoustic_system, on_boundary_density_changed))
 	system.RegisterSignal(source, COMSIG_MOVABLE_SET_ANCHORED, TYPE_PROC_REF(/datum/acoustic_system, on_boundary_anchored_changed))
-	system.RegisterSignal(source, COMSIG_ATOM_DIR_CHANGE, TYPE_PROC_REF(/datum/acoustic_system, on_boundary_dir_changed))
+	// Facing changes only affect a pane's blocked edges or a doorway's footprint.
+	if(is_door(source) || is_window(source))
+		system.RegisterSignal(source, COMSIG_ATOM_DIR_CHANGE, TYPE_PROC_REF(/datum/acoustic_system, on_boundary_dir_changed))
 	return TRUE
 
 /datum/acoustic_host_adapter/rimstation/handle_movable_destroyed(datum/acoustic_system/system, atom/movable/source, turf/old_turf)
@@ -862,8 +867,15 @@
 	// construction materials such as indoor stone flooring.
 	if(istype(candidate, /turf/open/misc/asteroid) || istype(candidate, /turf/open/misc/basalt))
 		return TRUE
+	// Only the type path contributes here. Cache negative results as well.
+	var/static/list/cave_by_type = list()
+	var/cached = cave_by_type[candidate.type]
+	if(!isnull(cached))
+		return cached
 	var/turf_path_text = lowertext("[candidate.type]")
-	return findtext(turf_path_text, "/rock") || findtext(turf_path_text, "/cave") || findtext(turf_path_text, "/asteroid") || findtext(turf_path_text, "/basalt") || findtext(turf_path_text, "/mineral") || findtext(turf_path_text, "/lavaland")
+	var/is_cave = !!(findtext(turf_path_text, "/rock") || findtext(turf_path_text, "/cave") || findtext(turf_path_text, "/asteroid") || findtext(turf_path_text, "/basalt") || findtext(turf_path_text, "/mineral") || findtext(turf_path_text, "/lavaland"))
+	cave_by_type[candidate.type] = is_cave
+	return is_cave
 
 /datum/acoustic_host_adapter/rimstation/get_area_acoustic_mode(area/area_source)
 	if(!area_source)
@@ -936,7 +948,7 @@
 	var/list/boundary_cache = list()
 	/// Normalized authored absorption per turf; false entries cache the absence of an override.
 	var/list/acoustic_absorption_cache = list()
-	/// Directional window transmission cached per source turf and route direction.
+	/// Directional window transmission keyed by the two adjacent turfs.
 	var/list/window_edge_cache_by_turf = list()
 	/// Cached room reflection estimates, shared by all listeners hearing the same event.
 	var/list/reflection_gain_cache = list()
@@ -1052,6 +1064,8 @@
 	var/listener_discovery_generation = 0
 	var/listener_topology_generation = 0
 	var/empty_listener_query_cache_limit = 512
+	var/empty_listener_query_hits = 0
+	var/generated_listener_scans = 0
 
 /// Builds a cache key for a confirmed empty listener query. Exact source turf and range are
 /// required; listener movement/login and geometry mutation advance the generations.
@@ -1062,7 +1076,10 @@
 
 /datum/acoustic_system/proc/has_cached_empty_listener_query(turf/source_turf, listener_range)
 	var/cache_key = get_empty_listener_query_cache_key(source_turf, listener_range)
-	return cache_key && !!empty_listener_query_cache[cache_key]
+	if(!cache_key || !empty_listener_query_cache[cache_key])
+		return FALSE
+	empty_listener_query_hits++
+	return TRUE
 
 /datum/acoustic_system/proc/cache_empty_listener_query(turf/source_turf, listener_range)
 	var/cache_key = get_empty_listener_query_cache_key(source_turf, listener_range)
@@ -1870,6 +1887,7 @@
 	// cannot trigger a world-sized flood on the first sound.
 	var/room_scan_limit = footprint ? length(footprint) : 1024
 	room_scan_limit = max(room_scan_limit, 1)
+	var/datum/acoustic_host_adapter/adapter = get_host_adapter()
 
 	while(queue_index <= length(queue) && length(region_turfs) < room_scan_limit)
 		var/turf/current_turf = queue[queue_index++]
@@ -1877,8 +1895,8 @@
 			continue
 		region_turfs += current_turf
 		var/area/current_area = get_area(current_turf)
-		var/current_area_environment = get_host_adapter().get_area_acoustic_environment(current_area)
-		var/surface_key = get_host_adapter().get_surface_class(current_turf)
+		var/current_area_environment = adapter.get_area_acoustic_environment(current_area)
+		var/surface_key = adapter.get_surface_class(current_turf)
 		var/previous_surface_count = surface_counts[surface_key]
 		surface_counts[surface_key] = previous_surface_count ? previous_surface_count + 1 : 1
 		var/environment_key = "[current_area_environment]"
@@ -1894,29 +1912,33 @@
 			if(!neighbor)
 				wall_faces++
 				continue
+			// Only traversable turfs enter the queue. Recheck walls for every
+			// exposed face, but don't rescan the contents of visited floor tiles.
+			if(visited[neighbor])
+				continue
 			if(!is_room_scan_turf(neighbor))
 				wall_faces++
 				continue
 			if(footprint && !footprint[neighbor])
 				open_faces++
 				continue
-			if(!visited[neighbor])
-				visited[neighbor] = TRUE
-				queue += neighbor
+			visited[neighbor] = TRUE
+			queue += neighbor
 
-		var/turf/above_turf = get_host_adapter().get_turf_above(current_turf)
+		var/turf/above_turf = adapter.get_turf_above(current_turf)
 		// A missing turf above is not evidence of an open ceiling. Single-Z lazy
 		// templates and reserved map blocks commonly have no allocated upper Z
 		// level even when the room is fully enclosed. Only explicit transparency
 		// or an actual space turf above contributes to open-ceiling geometry.
-		if(get_host_adapter().is_transparent_turf(current_turf) || (above_turf && get_host_adapter().is_space_turf(above_turf)))
+		var/transparent = adapter.is_transparent_turf(current_turf)
+		if(transparent || (above_turf && adapter.is_space_turf(above_turf)))
 			open_ceiling_tiles++
-		if(above_turf && (get_host_adapter().has_vertical_acoustic_link(current_turf) || get_host_adapter().has_vertical_acoustic_link(above_turf) || get_host_adapter().is_transparent_turf(current_turf) || get_host_adapter().is_transparent_turf(above_turf)))
+		if(above_turf && (transparent || adapter.has_vertical_acoustic_link(current_turf) || adapter.has_vertical_acoustic_link(above_turf) || adapter.is_transparent_turf(above_turf)))
 			if((!footprint || footprint[above_turf]) && !visited[above_turf] && is_room_scan_turf(above_turf))
 				visited[above_turf] = TRUE
 				queue += above_turf
-		var/turf/below_turf = get_host_adapter().get_turf_below(current_turf)
-		if(below_turf && (get_host_adapter().has_vertical_acoustic_link(current_turf) || get_host_adapter().has_vertical_acoustic_link(below_turf) || get_host_adapter().is_transparent_turf(current_turf) || get_host_adapter().is_transparent_turf(below_turf)))
+		var/turf/below_turf = adapter.get_turf_below(current_turf)
+		if(below_turf && (transparent || adapter.has_vertical_acoustic_link(current_turf) || adapter.has_vertical_acoustic_link(below_turf) || adapter.is_transparent_turf(below_turf)))
 			if((!footprint || footprint[below_turf]) && !visited[below_turf] && is_room_scan_turf(below_turf))
 				visited[below_turf] = TRUE
 				queue += below_turf
@@ -2234,8 +2256,9 @@
 	// If topology was invalidated before this deferred job ran, discard it.
 	if(!length(compartment.turfs) || compartment_by_turf[compartment.turfs[1]] != compartment)
 		return
+	// Each domain entry retains the already cached tree and bush counts.
 	var/list/domain_turfs = list()
-	var/list/vegetation_summary_by_turf = list()
+	var/datum/acoustic_host_adapter/adapter = get_host_adapter()
 	var/list/vegetation_source_turfs = list()
 	var/list/cave_terrain_source_turfs = list()
 	var/list/tree_influence_by_turf = list()
@@ -2246,19 +2269,16 @@
 		if(get_explicit_acoustic_profile_path(domain_turf))
 			continue
 		var/area/domain_area = get_area(domain_turf)
-		if(get_host_adapter().is_area_environment_override(domain_area))
+		if(adapter.is_area_environment_override(domain_area))
 			continue
-		domain_turfs[domain_turf] = TRUE
 		tree_influence_by_turf[domain_turf] = 0
 		bush_influence_by_turf[domain_turf] = 0
 		cave_terrain_influence_by_turf[domain_turf] = 0
-		if(get_host_adapter().is_cave_terrain_turf(domain_turf))
-			cave_terrain_source_turfs += domain_turf
+		if(adapter.is_cave_terrain_turf(domain_turf))
+			cave_terrain_source_turfs[domain_turf] = TRUE
 		var/list/content_summary = get_room_content_summary(domain_turf, FALSE)
-		var/tree_count = content_summary["tree"]
-		var/bush_count = content_summary["bush"]
-		vegetation_summary_by_turf[domain_turf] = list(tree_count, bush_count)
-		if(tree_count || bush_count)
+		domain_turfs[domain_turf] = content_summary
+		if(content_summary["tree"] || content_summary["bush"])
 			vegetation_source_turfs += domain_turf
 	if(!length(domain_turfs))
 		return
@@ -2272,7 +2292,9 @@
 		source_budget_counter++
 		if(!(source_budget_counter % 16))
 			CHECK_TICK
-		var/list/source_counts = vegetation_summary_by_turf[vegetation_source]
+		var/list/source_counts = domain_turfs[vegetation_source]
+		var/trees = source_counts["tree"]
+		var/bushes = source_counts["bush"]
 		var/list/influence_frontier = list(vegetation_source)
 		var/list/influence_distance_by_turf = list()
 		influence_distance_by_turf[vegetation_source] = 0
@@ -2284,8 +2306,8 @@
 			influence_frontier_index++
 			var/influence_distance = influence_distance_by_turf[influence_turf]
 			var/influence_weight = 1 / (1 + influence_distance)
-			tree_influence_by_turf[influence_turf] += source_counts[1] * influence_weight
-			bush_influence_by_turf[influence_turf] += source_counts[2] * influence_weight
+			tree_influence_by_turf[influence_turf] += trees * influence_weight
+			bush_influence_by_turf[influence_turf] += bushes * influence_weight
 			if(influence_distance >= influence_radius)
 				continue
 			for(var/influence_direction in GLOB.cardinals)
@@ -2336,14 +2358,14 @@
 		var/vegetation_density = (tree_influence + bush_influence) / max_sample_weight
 		var/vegetation_score_per_turf = (tree_influence * tree_vegetation_score + bush_influence * bush_vegetation_score) / max_sample_weight
 		var/cave_terrain_density = cave_terrain_influence_by_turf[classify_turf] / max_sample_weight
-		var/grass_coverage = (get_host_adapter().get_surface_class(classify_turf) == "grass") ? 1 : 0
+		var/grass_coverage = (adapter.get_surface_class(classify_turf) == "grass") ? 1 : 0
 		var/local_profile_path = /datum/acoustic_room_profile/open_space
 		// A strong local concentration of natural geological turf wins over
 		// vegetation. At the cave mouth, the intermediate geological band becomes
 		// forest_edge; deeper cave interiors remain cave even when bushes/trees are
 		// placed on the floor. The domain is compartment-bounded, so walls remain
 		// hard stops for this contextual classification.
-		if(get_host_adapter().is_cave_terrain_turf(classify_turf) || cave_terrain_density >= 0.30)
+		if(cave_terrain_source_turfs[classify_turf] || cave_terrain_density >= 0.30)
 			local_profile_path = /datum/acoustic_room_profile/cave
 		else if(cave_terrain_density >= 0.10 && (vegetation_density >= 0.025 || grass_coverage))
 			local_profile_path = /datum/acoustic_room_profile/forest_edge
@@ -2373,21 +2395,20 @@
 			continue
 		zone_index++
 		var/list/component_turfs = list(seed_turf)
-		var/list/zone_frontier = list(seed_turf)
 		assigned_turfs[seed_turf] = TRUE
 		var/zone_frontier_index = 1
 		var/zone_tree_total = 0
 		var/zone_bush_total = 0
 		var/zone_vegetation_density_total = 0
 		var/zone_grass_coverage_total = 0
-		while(zone_frontier_index <= length(zone_frontier))
+		while(zone_frontier_index <= length(component_turfs))
 			if(!(zone_frontier_index % 128))
 				CHECK_TICK
-			var/turf/zone_current_turf = zone_frontier[zone_frontier_index]
+			var/turf/zone_current_turf = component_turfs[zone_frontier_index]
 			zone_frontier_index++
-			var/list/zone_content_summary = vegetation_summary_by_turf[zone_current_turf]
-			zone_tree_total += zone_content_summary[1]
-			zone_bush_total += zone_content_summary[2]
+			var/list/zone_content_summary = domain_turfs[zone_current_turf]
+			zone_tree_total += zone_content_summary["tree"]
+			zone_bush_total += zone_content_summary["bush"]
 			zone_vegetation_density_total += local_vegetation_density_by_turf[zone_current_turf]
 			zone_grass_coverage_total += local_grass_coverage_by_turf[zone_current_turf]
 			for(var/zone_direction in GLOB.cardinals)
@@ -2396,7 +2417,6 @@
 					continue
 				assigned_turfs[zone_neighbor] = TRUE
 				component_turfs += zone_neighbor
-				zone_frontier += zone_neighbor
 		var/component_count = max(length(component_turfs), 1)
 		var/datum/acoustic_room_profile/zone_profile = room_profiles[zone_profile_path]
 		if(!zone_profile)
@@ -2456,6 +2476,7 @@
 	compartment.furniture_cluster_aspect_ratio = furniture_cluster_aspect_ratio
 	compartment.furniture_classification_accepted = furniture_classification_accepted
 	compartment.furniture_classification_reason = furniture_classification_reason
+	var/datum/acoustic_host_adapter/adapter = get_host_adapter()
 	for(var/turf/room_turf as anything in region_turfs)
 		var/datum/acoustic_room_profile/turf_profile = profile
 		var/explicit_profile_path = get_explicit_acoustic_profile_path(room_turf)
@@ -2469,8 +2490,8 @@
 				room_profiles[explicit_profile_path] = turf_profile
 		else
 			var/area/turf_area = get_area(room_turf)
-			if(get_host_adapter().is_area_environment_override(turf_area))
-				var/override_environment = get_host_adapter().get_area_acoustic_environment(turf_area)
+			if(adapter.is_area_environment_override(turf_area))
+				var/override_environment = adapter.get_area_acoustic_environment(turf_area)
 				turf_profile = get_or_create_environment_room_profile(override_environment)
 		room_profile_by_turf[room_turf] = turf_profile
 		compartment_by_turf[room_turf] = compartment
@@ -3171,15 +3192,14 @@
 /datum/acoustic_system/proc/get_window_edge_transmission(turf/from_turf, turf/to_turf)
 	if(!from_turf || !to_turf)
 		return list(1, 1, 1)
-	var/direction = get_dir(from_turf, to_turf)
 	var/list/source_cache = window_edge_cache_by_turf[from_turf]
 	if(!source_cache)
 		source_cache = list()
 		window_edge_cache_by_turf[from_turf] = source_cache
-	var/cache_key = "[direction]"
-	var/list/cached = source_cache[cache_key]
+	var/list/cached = source_cache[to_turf]
 	if(cached)
 		return cached
+	var/direction = get_dir(from_turf, to_turf)
 	var/list/result = list(1, 1, 1)
 	if(direction == NORTHEAST || direction == SOUTHEAST || direction == SOUTHWEST || direction == NORTHWEST)
 		// A diagonal route can pass around a directional pane by either cardinal
@@ -3197,7 +3217,7 @@
 			var/path_a_gain = path_a_first[band] * path_a_second[band]
 			var/path_b_gain = path_b_first[band] * path_b_second[band]
 			result[band] = max(path_a_gain, path_b_gain)
-		source_cache[cache_key] = result
+		source_cache[to_turf] = result
 		return result
 	var/reverse_direction = REVERSE_DIR(direction)
 	for(var/atom/movable/candidate as anything in from_turf)
@@ -3212,17 +3232,16 @@
 		var/list/window_transmission = get_host_adapter().get_window_transmission(candidate)
 		for(var/band in 1 to 3)
 			result[band] *= window_transmission[band]
-	source_cache[cache_key] = result
+	source_cache[to_turf] = result
 	return result
 
-/// Combines destination-turf attenuation with window attenuation on the crossed edge.
+/// Edge gains are read-only. Most edges have no window, so reuse the tile's
+/// three bands rather than allocating a new list on every traversal.
 /datum/acoustic_system/proc/get_route_edge_transmission(turf/from_turf, turf/to_turf)
-	var/list/turf_transmission = get_boundary_transmission(to_turf)
-	if(!islist(turf_transmission) || length(turf_transmission) < 3)
-		turf_transmission = list(1, 1, 1)
-	var/list/window_transmission = get_window_edge_transmission(from_turf, to_turf)
-	if(!islist(window_transmission) || length(window_transmission) < 3)
-		window_transmission = list(1, 1, 1)
+	var/list/turf_transmission = boundary_cache[to_turf] || get_boundary_transmission(to_turf)
+	var/list/window_transmission = window_edge_cache_by_turf[from_turf]?[to_turf] || get_window_edge_transmission(from_turf, to_turf)
+	if(window_transmission[1] == 1 && window_transmission[2] == 1 && window_transmission[3] == 1)
+		return turf_transmission
 	return list(turf_transmission[1] * window_transmission[1], turf_transmission[2] * window_transmission[2], turf_transmission[3] * window_transmission[3])
 
 /datum/acoustic_system/proc/get_boundary_transmission(turf/boundary_turf)
@@ -3413,7 +3432,7 @@
 	return best_entry
 
 /// Relaxes one acoustic graph edge without allocating per-edge neighbor or candidate lists.
-/datum/acoustic_system/proc/relax_transmission_edge(turf/current, turf/neighbor, step_cost, list/edge_a_transmission, list/edge_b_transmission, list/edge_c_transmission, max_distance, list/steps_by_turf, list/transmission_by_turf, list/previous_turf_by_turf, list/frontier, list/settled_turfs, low_weight, mid_weight, high_weight)
+/datum/acoustic_system/proc/relax_transmission_edge(turf/current, turf/neighbor, step_cost, direction, max_distance, list/steps_by_turf, list/transmission_by_turf, list/previous_turf_by_turf, list/frontier, list/settled_turfs, low_weight, mid_weight, high_weight)
 	if(settled_turfs[neighbor])
 		return
 	var/current_steps = steps_by_turf[current]
@@ -3423,6 +3442,16 @@
 	var/known_steps = steps_by_turf[neighbor]
 	if(!isnull(known_steps) && known_steps < next_steps)
 		return
+	// Reject settled, longer and out-of-budget paths before resolving geometry.
+	// A vertical step crosses the destination boundary without a planar pane.
+	var/list/edge_a_transmission = direction ? get_route_edge_transmission(current, neighbor) : get_boundary_transmission(neighbor)
+	var/list/edge_b_transmission
+	var/list/edge_c_transmission
+	if(ISDIAGONALDIR(direction))
+		var/turf/corner_a = get_step(current, NSCOMPONENT(direction))
+		var/turf/corner_b = get_step(current, EWCOMPONENT(direction))
+		edge_b_transmission = boundary_cache[corner_a] || get_boundary_transmission(corner_a)
+		edge_c_transmission = boundary_cache[corner_b] || get_boundary_transmission(corner_b)
 	var/list/current_transmission = transmission_by_turf[current]
 	var/new_low = current_transmission[1] * edge_a_transmission[1]
 	var/new_mid = current_transmission[2] * edge_a_transmission[2]
@@ -3505,6 +3534,7 @@
 	var/expanded = 0
 	var/pending_target_count = target_turfs ? length(target_turfs) : 0
 	var/expansion_limit = clamp(round(max_distance * max_distance * 12), 512, 8192)
+	var/datum/acoustic_host_adapter/adapter = get_host_adapter()
 	var/static/list/acoustic_directions = list(NORTH, NORTHEAST, EAST, SOUTHEAST, SOUTH, SOUTHWEST, WEST, NORTHWEST)
 	while(length(frontier) && expanded < expansion_limit && (!target_turfs || pending_target_count > 0))
 		var/list/frontier_entry = pop_transmission_frontier(frontier)
@@ -3530,72 +3560,20 @@
 		expanded++
 		if(current_steps >= max_distance)
 			continue
-		// Resolve cardinal neighbors once. Diagonal corner checks below reuse these
-		// turfs instead of issuing another four get_step() calls for every expansion.
-		var/turf/north_turf = get_step(current, NORTH)
-		var/turf/east_turf = get_step(current, EAST)
-		var/turf/south_turf = get_step(current, SOUTH)
-		var/turf/west_turf = get_step(current, WEST)
-		// Resolve cardinal boundary transmission once per expanded node. Diagonal
-		// edges reuse these same cardinal values for their corner-crossing checks.
-		var/list/north_transmission = north_turf ? get_boundary_transmission(north_turf) : null
-		var/list/east_transmission = east_turf ? get_boundary_transmission(east_turf) : null
-		var/list/south_transmission = south_turf ? get_boundary_transmission(south_turf) : null
-		var/list/west_transmission = west_turf ? get_boundary_transmission(west_turf) : null
 		for(var/direction in acoustic_directions)
-			var/turf/next_turf
-			var/list/next_edge_transmission
-			var/list/diagonal_crossed_a_transmission
-			var/list/diagonal_crossed_b_transmission
-			var/is_diagonal = FALSE
-			switch(direction)
-				if(NORTH)
-					next_turf = north_turf
-					next_edge_transmission = get_route_edge_transmission(current, next_turf)
-				if(EAST)
-					next_turf = east_turf
-					next_edge_transmission = get_route_edge_transmission(current, next_turf)
-				if(SOUTH)
-					next_turf = south_turf
-					next_edge_transmission = get_route_edge_transmission(current, next_turf)
-				if(WEST)
-					next_turf = west_turf
-					next_edge_transmission = get_route_edge_transmission(current, next_turf)
-				if(NORTHEAST)
-					next_turf = get_step(current, NORTHEAST)
-					next_edge_transmission = next_turf ? get_route_edge_transmission(current, next_turf) : null
-					diagonal_crossed_a_transmission = north_transmission
-					diagonal_crossed_b_transmission = east_transmission
-					is_diagonal = TRUE
-				if(SOUTHEAST)
-					next_turf = get_step(current, SOUTHEAST)
-					next_edge_transmission = next_turf ? get_route_edge_transmission(current, next_turf) : null
-					diagonal_crossed_a_transmission = south_transmission
-					diagonal_crossed_b_transmission = east_transmission
-					is_diagonal = TRUE
-				if(SOUTHWEST)
-					next_turf = get_step(current, SOUTHWEST)
-					next_edge_transmission = next_turf ? get_route_edge_transmission(current, next_turf) : null
-					diagonal_crossed_a_transmission = south_transmission
-					diagonal_crossed_b_transmission = west_transmission
-					is_diagonal = TRUE
-				if(NORTHWEST)
-					next_turf = get_step(current, NORTHWEST)
-					next_edge_transmission = next_turf ? get_route_edge_transmission(current, next_turf) : null
-					diagonal_crossed_a_transmission = north_transmission
-					diagonal_crossed_b_transmission = west_transmission
-					is_diagonal = TRUE
-			if(!next_turf)
+			var/turf/next_turf = get_step(current, direction)
+			if(!next_turf || settled_turfs[next_turf])
 				continue
-			relax_transmission_edge(current, next_turf, is_diagonal ? 1.414 : 1, next_edge_transmission, diagonal_crossed_a_transmission, diagonal_crossed_b_transmission, max_distance, steps_by_turf, transmission_by_turf, previous_turf_by_turf, frontier, settled_turfs, low_weight, mid_weight, high_weight)
-		var/turf/above_turf = get_host_adapter().get_turf_above(current)
-		var/turf/below_turf = get_host_adapter().get_turf_below(current)
-		if(above_turf && (get_host_adapter().has_vertical_acoustic_link(current) || get_host_adapter().has_vertical_acoustic_link(above_turf) || get_host_adapter().is_transparent_turf(current) || get_host_adapter().is_transparent_turf(above_turf)))
-			var/list/above_transmission = get_boundary_transmission(above_turf)
-			relax_transmission_edge(current, above_turf, 5, above_transmission, null, null, max_distance, steps_by_turf, transmission_by_turf, previous_turf_by_turf, frontier, settled_turfs, low_weight, mid_weight, high_weight)
-		if(below_turf && (get_host_adapter().has_vertical_acoustic_link(current) || get_host_adapter().has_vertical_acoustic_link(below_turf) || get_host_adapter().is_transparent_turf(current) || get_host_adapter().is_transparent_turf(below_turf)))
-			var/list/below_transmission = get_boundary_transmission(below_turf)
-			relax_transmission_edge(current, below_turf, 5, below_transmission, null, null, max_distance, steps_by_turf, transmission_by_turf, previous_turf_by_turf, frontier, settled_turfs, low_weight, mid_weight, high_weight)
+			var/step_cost = ISDIAGONALDIR(direction) ? 1.414 : 1
+			relax_transmission_edge(current, next_turf, step_cost, direction, max_distance, steps_by_turf, transmission_by_turf, previous_turf_by_turf, frontier, settled_turfs, low_weight, mid_weight, high_weight)
+		if(current_steps + ACOUSTIC_FLOOR_DISTANCE > max_distance)
+			continue
+		var/turf/above_turf = adapter.get_turf_above(current)
+		var/turf/below_turf = adapter.get_turf_below(current)
+		if(above_turf && (adapter.has_vertical_acoustic_link(current) || adapter.has_vertical_acoustic_link(above_turf) || adapter.is_transparent_turf(current) || adapter.is_transparent_turf(above_turf)))
+			relax_transmission_edge(current, above_turf, ACOUSTIC_FLOOR_DISTANCE, NONE, max_distance, steps_by_turf, transmission_by_turf, previous_turf_by_turf, frontier, settled_turfs, low_weight, mid_weight, high_weight)
+		if(below_turf && (adapter.has_vertical_acoustic_link(current) || adapter.has_vertical_acoustic_link(below_turf) || adapter.is_transparent_turf(current) || adapter.is_transparent_turf(below_turf)))
+			relax_transmission_edge(current, below_turf, ACOUSTIC_FLOOR_DISTANCE, NONE, max_distance, steps_by_turf, transmission_by_turf, previous_turf_by_turf, frontier, settled_turfs, low_weight, mid_weight, high_weight)
 	transmission_searches++
 	transmission_nodes_expanded += expanded
 	transmission_max_nodes_expanded = max(transmission_max_nodes_expanded, expanded)
@@ -3635,7 +3613,7 @@
 	for(var/turf/footprint_turf as anything in changed_footprint)
 		boundary_cache -= footprint_turf
 		window_edge_cache_by_turf -= footprint_turf
-		for(var/direction in list(NORTH, EAST, SOUTH, WEST))
+		for(var/direction in GLOB.alldirs)
 			var/turf/adjacent = get_step(footprint_turf, direction)
 			if(adjacent)
 				window_edge_cache_by_turf -= adjacent
@@ -3666,6 +3644,11 @@
 			window_edge_cache_by_turf -= adjacent
 			reflection_gain_cache -= adjacent
 			invalidate_room_profile(adjacent)
+	// A diagonal window route depends on the destination as well as both corners.
+	for(var/direction in GLOB.diagonals)
+		var/turf/diagonal = get_step(changed_turf, direction)
+		if(diagonal)
+			window_edge_cache_by_turf -= diagonal
 	var/turf/above_turf = get_host_adapter().get_turf_above(changed_turf)
 	var/turf/below_turf = get_host_adapter().get_turf_below(changed_turf)
 	if(above_turf)
@@ -3741,18 +3724,9 @@
 
 /datum/acoustic_system/proc/on_boundary_moved(atom/movable/source, atom/old_loc)
 	SIGNAL_HANDLER
-	// This is the existing COMSIG_MOVABLE_MOVED handler. Reuse it for listener
-	// invalidation rather than registering a second callback for the same signal.
-	// RegisterSignal supports one handler per signal/target unless explicitly overridden;
-	// overriding here would silently remove boundary topology invalidation.
+	// Listener movement is tracked with the spatial grid in Moved(). Mob density
+	// affects collisions, not room topology.
 	if(ismob(source))
-		var/mob/moved_mob = source
-		if(moved_mob.client)
-			listener_discovery_generation++
-		// Mob density is a movement/collision property, not a static acoustic
-		// boundary. Do not invalidate room topology when a player or NPC walks.
-		// The listener generation above is sufficient to invalidate negative
-		// listener-discovery results after a client moves.
 		return
 	var/turf/old_turf = get_turf(old_loc)
 	var/turf/new_turf = get_turf(source)
@@ -3808,6 +3782,8 @@
 
 /datum/acoustic_system/proc/on_boundary_dir_changed(atom/source, old_dir, new_dir)
 	SIGNAL_HANDLER
+	if(old_dir == new_dir)
+		return
 	var/turf/changed_turf = get_turf(source)
 	if(get_host_adapter().is_door(source))
 		GLOB.acoustic_system.invalidate_portal_state(changed_turf)

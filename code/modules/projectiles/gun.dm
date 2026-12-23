@@ -257,7 +257,12 @@
 /// Selects a tail from the fired casing's bank using the firing room's exact tail class.
 /// A missing casing bank or room entry intentionally means no tail; weapon defaults are not substituted.
 /obj/item/gun/proc/play_fire_sound_tail(turf/firing_origin, was_suppressed = FALSE, list/precomputed_listeners = null, obj/item/ammo_casing/fired_ammunition = null)
-	if(!firing_origin)
+	// A null list requests discovery. An empty list means discovery found nobody.
+	if(!firing_origin || (!isnull(precomputed_listeners) && !length(precomputed_listeners)))
+		return
+	fired_ammunition ||= acoustic_firing_casing || chambered
+	var/datum/acoustic_soundbank/soundbank = GLOB.acoustic_system.get_ammunition_soundbank(fired_ammunition, was_suppressed)
+	if(!soundbank)
 		return
 	// An active tail does not block the next shot. Reuse the weapon's reserved channel;
 	// playsound() on that channel replaces the previous tail instance for each listener.
@@ -269,13 +274,6 @@
 		return
 	var/datum/acoustic_room_profile/source_room = GLOB.acoustic_system.get_room_profile(firing_origin)
 	if(!source_room || istype(source_room, /datum/acoustic_room_profile/space))
-		return
-	if(!fired_ammunition)
-		fired_ammunition = acoustic_firing_casing || chambered
-	if(!fired_ammunition)
-		return
-	var/datum/acoustic_soundbank/soundbank = GLOB.acoustic_system.get_ammunition_soundbank(fired_ammunition, was_suppressed)
-	if(!soundbank)
 		return
 	var/tail_sound = soundbank.room_tails[source_room.room_sound_tail]
 	if(!tail_sound)
@@ -295,7 +293,7 @@
 	var/origin_x = firing_origin.x
 	var/origin_y = firing_origin.y
 	var/origin_z = firing_origin.z
-	play_weapon_sound_tail(origin_x, origin_y, origin_z, tail_sound, soundbank.tail_volume, FALSE, soundbank.tail_range, soundbank.tail_acoustic_profile, precomputed_listeners, acoustic_tail_channel)
+	play_weapon_sound_tail(origin_x, origin_y, origin_z, tail_sound, soundbank.tail_volume, FALSE, soundbank.get_tail_extrarange(was_suppressed), soundbank.tail_acoustic_profile, precomputed_listeners, acoustic_tail_channel)
 	// get_sound_length returns deciseconds (the ambience subsystem consumes it directly
 	// as a decisecond cooldown); addtimer also uses deciseconds. Keep a conservative
 	// fallback for builds without rust_g or assets whose duration cannot be resolved.
@@ -339,13 +337,14 @@
 		var/report_base_range = SOUND_RANGE + (suppressed ? SILENCED_SOUND_EXTRARANGE : 0)
 		var/report_listener_range = report_base_range * (report_profile ? report_profile.range_multiplier : 1)
 		var/combined_listener_range = report_listener_range
-		var/datum/acoustic_room_profile/source_room = GLOB.acoustic_system.get_room_profile(firing_origin)
-		var/datum/acoustic_soundbank/soundbank = GLOB.acoustic_system.get_ammunition_soundbank(fired_ammunition, !!suppressed)
-		var/tail_sound_for_range = (source_room && soundbank) ? soundbank.room_tails[source_room.room_sound_tail] : null
-		if(tail_sound_for_range)
-			var/datum/acoustic_event_profile/tail_profile = GLOB.acoustic_system.get_event_profile(soundbank.tail_acoustic_profile)
-			var/tail_listener_range = (SOUND_RANGE + soundbank.tail_range) * (tail_profile ? tail_profile.range_multiplier : 1)
-			combined_listener_range = max(combined_listener_range, tail_listener_range)
+		// Only unsuppressed tails can extend the listener search beyond the report.
+		if(!suppressed)
+			var/datum/acoustic_soundbank/soundbank = GLOB.acoustic_system.get_ammunition_soundbank(fired_ammunition)
+			var/datum/acoustic_room_profile/source_room = soundbank ? GLOB.acoustic_system.get_room_profile(firing_origin) : null
+			if(source_room && soundbank.room_tails[source_room.room_sound_tail])
+				var/datum/acoustic_event_profile/tail_profile = GLOB.acoustic_system.get_event_profile(soundbank.tail_acoustic_profile)
+				var/tail_listener_range = (SOUND_RANGE + soundbank.tail_range) * (tail_profile ? tail_profile.range_multiplier : 1)
+				combined_listener_range = max(combined_listener_range, tail_listener_range)
 		shot_sound_listeners = get_acoustic_sound_listener_candidates(firing_origin, combined_listener_range)
 	play_fire_sound_tail(firing_origin, !!suppressed, shot_sound_listeners, fired_ammunition)
 	acoustic_firing_casing = null

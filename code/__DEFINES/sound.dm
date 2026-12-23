@@ -38,6 +38,8 @@
 
 ///Default range of a sound.
 #define SOUND_RANGE 15
+/// One floor of vertical propagation, in horizontal tile units.
+#define ACOUSTIC_FLOOR_DISTANCE 5
 #define MEDIUM_RANGE_SOUND_EXTRARANGE -3
 ///default extra range for sounds considered to be quieter
 #define SHORT_RANGE_SOUND_EXTRARANGE -7
