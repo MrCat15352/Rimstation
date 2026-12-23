@@ -1,0 +1,433 @@
+profile,type,name,scope_component,factory_action,fixed_tiles,viewport_multiplier,sight_actions
+Native optic,/obj/item/gun/ballistic/automatic/ar/modular/m44a/scoped,NT M44AS Pulse Rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,2.2,1
+Native optic,/obj/item/gun/ballistic/automatic/battle_rifle,NT BR-38 battle rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,2,1
+Native optic,/obj/item/gun/ballistic/automatic/lanca,Lanca Battle Rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,1.25,1
+Native optic,/obj/item/gun/ballistic/automatic/lanca/jastrzab,Jastrząb Marksman Rifle,/datum/component/scope/szot,/datum/action/item_action/weapon_scope,,1.9,1
+Native optic,/obj/item/gun/ballistic/automatic/lanca/no_mag,Lanca Battle Rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,1.25,1
+Native optic,/obj/item/gun/ballistic/automatic/laser/ctf/marksman,designated marksman rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,1.7,1
+Native optic,/obj/item/gun/ballistic/automatic/laser/ctf/marksman/blue,designated marksman rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,1.7,1
+Native optic,/obj/item/gun/ballistic/automatic/laser/ctf/marksman/green,designated marksman rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,1.7,1
+Native optic,/obj/item/gun/ballistic/automatic/laser/ctf/marksman/red,designated marksman rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,1.7,1
+Native optic,/obj/item/gun/ballistic/automatic/laser/ctf/marksman/yellow,designated marksman rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,1.7,1
+Native optic,/obj/item/gun/ballistic/automatic/laser/marksman,designated marksman rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,1.5,1
+Native optic,/obj/item/gun/ballistic/automatic/sniper_rifle,sniper rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,2,1
+Native optic,/obj/item/gun/ballistic/automatic/sniper_rifle/modular,AUS-107 anti-materiel rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,2,1
+Native optic,/obj/item/gun/ballistic/automatic/sniper_rifle/modular/blackmarket,SA-107 anti-materiel rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,2,1
+Native optic,/obj/item/gun/ballistic/automatic/sniper_rifle/modular/syndicate,'Caracal' anti-materiel rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,2,1
+Native optic,/obj/item/gun/ballistic/automatic/sniper_rifle/syndicate,syndicate sniper rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,2,1
+Native optic,/obj/item/gun/ballistic/automatic/sol_rifle/marksman,Cawil Marksman Rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,2,1
+Native optic,/obj/item/gun/ballistic/automatic/sol_rifle/marksman/no_mag,Cawil Marksman Rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,2,1
+Native optic,/obj/item/gun/ballistic/automatic/wt550/dmr,WT-550-C Autorifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,2,1
+Native optic,/obj/item/gun/ballistic/rifle/boltaction/lionhunterlarp,antique hunting rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,1.5,1
+Native optic,/obj/item/gun/ballistic/rifle/boltaction/prime,Sakhno-Zhihao Sporting Rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,1.5,1
+Native optic,/obj/item/gun/ballistic/rifle/boltaction/sporterized,Rengo Precision Rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,1.5,1
+Native optic,/obj/item/gun/ballistic/rifle/boltaction/sporterized/empty,Rengo Precision Rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,1.5,1
+Native optic,/obj/item/gun/ballistic/rifle/lionhunter,Lionhunter's Rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,3.2,1
+Native optic,/obj/item/gun/ballistic/rifle/lionhunter/clockwork,brass rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,3.2,1
+Native optic,/obj/item/gun/ballistic/rifle/rebarxbow/syndie,syndicate rebar crossbow,/datum/component/scope,/datum/action/item_action/weapon_scope,,2,1
+Native optic,/obj/item/gun/ballistic/rifle/sniper_rifle,anti-materiel sniper rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,4,1
+Native optic,/obj/item/gun/ballistic/rifle/sniper_rifle/syndicate,anti-materiel sniper rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,4,1
+Native optic,/obj/item/gun/energy/event_horizon,Event Horizon anti-existential beam rifle,/datum/component/scope,/datum/action/item_action/weapon_scope,,4,1
+No sight,/obj/item/gun/ballistic/rocketlauncher/shiptest_hammer,Hammer,,,,,0
+No sight,/obj/item/gun/ballistic/rocketlauncher/shiptest_hammer/hedp,Hammer-DP,,,,,0
+No sight,/obj/item/gun/ballistic/rocketlauncher/shiptest_mako,"RR-86 ""Mako""",,,,,0
+No sight,/obj/item/gun/ballistic/rocketlauncher/shiptest_mako/light,"RR-86 ""Mako""",,,,,0
+No sight,/obj/item/gun/ballistic/rocketlauncher/shiptest_panzerfaust,Panzerfaust XII,,,,,0
+No sight,/obj/item/gun/ballistic/rocketlauncher/shiptest_pm9,PML-9,,,,,0
+No sight,/obj/item/gun/ballistic/shotgun/automatic/combat/compact/shiptest,compact combat shotgun,,,,,0
+No sight,/obj/item/gun/ballistic/shotgun/automatic/combat/shiptest,combat shotgun,,,,,0
+No sight,/obj/item/gun/ballistic/shotgun/doublebarrel/presawn/shiptest,sawn-off double-barreled shotgun,,,,,0
+No sight,/obj/item/gun/ballistic/shotgun/doublebarrel/presawn/shiptest/shiptest_empty,sawn-off double-barreled shotgun,,,,,0
+No sight,/obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_empty,double-barreled shotgun,,,,,0
+No sight,/obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_trabuco,"six-barreled ""TRABUCO"" shotgun",,,,,0
+No sight,/obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_trabuco/force_of_nature,Force of Nature,,,,,0
+No sight,/obj/item/gun/ballistic/shotgun/shiptest_blasting_hammer,blasting hammer,,,,,0
+No sight,/obj/item/gun/ballistic/shotgun/shiptest_blasting_hammer/ramzislayer,ramzislayers hammer,,,,,0
+No sight,/obj/item/gun/blastcannon/shiptest_debug,blast cannon,,,,,0
+No sight,/obj/item/gun/chem/shiptest,reagent gun,,,,,0
+No sight,/obj/item/gun/energy/laser/instakill/shiptest,instakill rifle,,,,,0
+No sight,/obj/item/gun/energy/laser/instakill/shiptest/blue,instakill rifle,,,,,0
+No sight,/obj/item/gun/energy/laser/instakill/shiptest/red,instakill rifle,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/alien,alien pistol,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/bluetag,laser tag gun,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/crossbow,energy crossbow,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/dragnet,DRAGnet,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/dueling,dueling pistol,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/floral,floral somatoray,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/gravity,one-point gravitational manipulator,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/kinetic,kinetic accelerator,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/laser_gatling,laser gatling gun,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/mini_crossbow,mini energy crossbow,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/nuclear,advanced energy gun,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/plasma_cutter,plasma cutter,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/plasma_cutter_advanced,advanced plasma cutter,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/proto_kinetic,proto-kinetic accelerator,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/redtag,laser tag gun,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/temperature,temperature gun,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/temperature_security,security temperature gun,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/tesla_cannon,tesla cannon,,,,,0
+No sight,/obj/item/gun/energy/shiptest/support/wormhole,bluespace wormhole projector,,,,,0
+No sight,/obj/item/gun/grenadelauncher/shiptest,grenade launcher,,,,,0
+No sight,/obj/item/gun/medbeam/shiptest,Medical Beamgun,,,,,0
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/himehabu,"PC-81 ""Himehabu""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/himehabu/no_mag,"PC-81 ""Himehabu""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/m17,"Model 17 ""Micro Target""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/m17/empty,"Model 17 ""Micro Target""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/m17/no_mag,"Model 17 ""Micro Target""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/burst_pistol/champion,VI PHB Champion,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/burst_pistol/champion/no_mag,VI PHB Champion,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/burst_pistol/cm70,CM-70 machine pistol,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/burst_pistol/rattlesnake,"MP-84 ""Rattlesnake""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/burst_pistol/rattlesnake/cottonmouth,MP-84m Cottonmouth,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/burst_pistol/rattlesnake/kingsnake,MP-84m Kingsnake,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/burst_pistol/rattlesnake/kingsnake/no_mag,MP-84m Kingsnake,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/burst_pistol/rattlesnake/no_mag,"MP-84 ""Rattlesnake""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/challenger,VI PS9 Challenger,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/challenger/commissioner,PS-03 Commissioner,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/challenger/commissioner/no_mag,PS-03 Commissioner,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/challenger/no_mag,VI PS9 Challenger,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/commissar,Commissar,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/glock,Glock 17,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/glock/no_mag,Glock 17,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/mauler,Mauler machine pistol,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/mauler/regular,Mauler pistol,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/mauler/regular/shiptest_ctf,Mauler pistol,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/asp,"BC-81 ""Asp""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/asp/no_mag,"BC-81 ""Asp""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/auto_elite,"Model 20 ""Auto Elite""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/auto_elite/no_mag,"Model 20 ""Auto Elite""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/auto_elite/pinscher,PO-20 Pinscher,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/candor,Candor,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/candor/factory,Candor (factory),/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/candor/factory/no_mag,Candor (factory),/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/candor/no_mag,Candor,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/candor/phenex,HP Phenex,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/cm23,CM-23,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/cm23/no_mag,CM-23,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/cm23/shiptest_ctf,CM-23,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/cm357,CM-357,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/cm357/no_mag,CM-357,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/pistole_c,Pistole C,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/pistole_c/no_mag,Pistole C,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/pistole_c/old,Pistole C,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/podium,VI PH46 Podium,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/podium/no_mag,VI PH46 Podium,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/podium/schnauzer,P46 Schnauzer,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/podium/schnauzer/no_mag,P46 Schnauzer,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/ringneck,"PC-76 ""Ringneck""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/ringneck/indie,Ringneck-76,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/ringneck/indie/no_mag,Ringneck-76,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/ringneck/no_mag,"PC-76 ""Ringneck""",/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/usp45,USP .45,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production/usp45/no_mag,USP .45,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/pistol/shiptest_disposable,disposable gun,/datum/component/scope/shiptest_pistol,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_hydra,"SMR-80 ""Hydra""",/datum/component/scope/shiptest_hydra,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_hydra/indie,Hydra-80,/datum/component/scope/shiptest_hydra,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_hydra/indie/no_mag,Hydra-80,/datum/component/scope/shiptest_hydra,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_hydra/lmg,"SAW-80 ""Hydra""",/datum/component/scope/shiptest_hydra,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_hydra/lmg/casket_mag,"SAW-80 ""Hydra""",/datum/component/scope/shiptest_hydra,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_hydra/lmg/extended,"SAW-80 ""Hydra""",/datum/component/scope/shiptest_hydra,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_hydra/no_mag,"SMR-80 ""Hydra""",/datum/component/scope/shiptest_hydra,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_hydra/underbarrel_gl,"SMR-80 ""Hydra"" (40mm launcher)",/datum/component/scope/shiptest_hydra,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/bockadam,"SG-60db ""Bockadam""",/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/bulldog,"SG-60r ""Bulldog""",/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/bulldog/drum,"SG-60r ""Bulldog""",/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/bulldog/mastiff,Mastiff Shotgun,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/bulldog/mastiff/no_mag,Mastiff Shotgun,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/bulldog/no_mag,"SG-60r ""Bulldog""",/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cm15,CM-15,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cm15/incendiary,CM-15,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cm15/no_mag,CM-15,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cm40,CM-40,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cm82,CM-82,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cm82/elysium,Model 82 Carbine,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cm82/elysium/no_mag,Model 82 Carbine,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cm82/no_mag,CM-82,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cm82/shiptest_ctf,CM-82,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cobra,"C-20r ""Cobra""",/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cobra/indie,Cobra-20,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cobra/indie/no_mag,Cobra-20,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/cobra/no_mag,"C-20r ""Cobra""",/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/e40,E-40 Hybrid Rifle,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/firestorm,HP Firestorm,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/firestorm/no_mag,HP Firestorm,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/firestorm/pan,HP Firestorm,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/g36,G36,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/g36/g36m,G36m,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/g36/g36m/no_mag,G36m,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/g36/no_mag,G36,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/g36_sh,G36с,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/g36_sh/no_mag,G36с,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/gauss,prototype gauss rifle,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/claris,Claris,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/gar,Solar 'GAR' Carbine,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/gar/no_mag,Solar 'GAR' Carbine,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/gar/suns,Solar 'GAR' Carbine (SUNS),/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/gar/suns/no_mag,Solar 'GAR' Carbine (SUNS),/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/model_h,Model H,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/model_h/no_mag,Model H,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/no_mag,prototype gauss rifle,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/invictus,HP Invictus,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/invictus/empty,HP Invictus,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/invictus/no_mag,HP Invictus,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/invictus/old,HP Invictus (old pattern),/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/mongrel,SKM-44v Mongrel,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/mongrel/no_mag,SKM-44v Mongrel,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/morita,Morita MK.I,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/morita/no_mag,Morita MK.I,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/mower,Mower,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/cm5,CM-5,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/cm5/compact,CM-5c,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/cm5/compact/no_mag,CM-5c,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/cm5/no_mag,CM-5,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/cm5/rubber,CM-5 (rubber-loaded),/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/expedition,VI SGL9 Expedition,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/expedition/no_mag,VI SGL9 Expedition,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/saber,Saber SMG,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/saber/no_mag,Saber SMG,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/spitter,Spitter,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/vector,Vector carbine,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/vector/no_mag,Vector carbine,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/zip_pistol,makeshift pistol,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/pounder,Pounder,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/resolution,VI PD46 Resolution,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/resolution/akita,BDM-50 Akita,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/resolution/akita/no_mag,BDM-50 Akita,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/resolution/no_mag,VI PD46 Resolution,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/rottweiler,KM-05 Rottweiler,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/saiga,"Saiga-410 ""Saiga""",/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/saiga/no_mag,"Saiga-410 ""Saiga""",/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/shredder,Shredder,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/sidewinder,"CDW-81 ""Sidewinder""",/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/sidewinder/no_mag,"CDW-81 ""Sidewinder""",/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/skm24,SKM-24,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/skm24/chopper,Chopper,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/skm24/cm24,CM-24,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/skm24/cm24/no_mag,CM-24,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/skm24/no_mag,SKM-24,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/skm24/shiptest_ctf,SKM-24,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/skm24/skm44,SKM-44,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/skm24u,SKM-24u,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/skm24u/drum_mag,SKM-24u (drum magazine),/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/skm24u/extended,SKM-24u (extended magazine),/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/skm24v,SKM-24v,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/skm24v/no_mag,SKM-24v,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/slammer,Slammer,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/solar,Solar,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/super_sporter,Model 15 Super Sporter,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/super_sporter/empty,Model 15 Super Sporter,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/super_sporter/no_mag,Model 15 Super Sporter,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/swiss_cheese,Swiss Cheese,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/wt550,VI WT-550 Automatic Rifle,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_smg/wt550/no_mag,VI WT-550 Automatic Rifle,/datum/component/scope/shiptest_smg,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_sporter,"Model 12 ""Sporter""",/datum/component/scope/shiptest_sporter,/datum/action/item_action/shiptest_pistol_aim,3,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_sporter/empty,"Model 12 ""Sporter""",/datum/component/scope/shiptest_sporter,/datum/action/item_action/shiptest_pistol_aim,3,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_sporter/larker,"Model 13 ""Larker""",/datum/component/scope/shiptest_sporter,/datum/action/item_action/shiptest_pistol_aim,3,,1
+Shiptest Aim,/obj/item/gun/ballistic/automatic/shiptest_sporter/larker/empty,"Model 13 ""Larker""",/datum/component/scope/shiptest_sporter,/datum/action/item_action/shiptest_pistol_aim,3,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/ashhand,HP Ashhand,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/derringer,.38 Derringer,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/derringer/empty,.38 Derringer,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/derringer/gold,Golden Derringer,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/derringer/traitor,.357 Syndicate Derringer,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/detective,HP Detective Special,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/detective/empty,HP Detective Special,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/firebrand,HP Firebrand,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/firebrand/empty,HP Firebrand,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/golden,Golden revolver,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/grenade_launcher,grenade launcher,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/horizonx,Horizon-X revolver,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/horizonx/no_mag,Horizon-X revolver,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/montagne,HP Montagne,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/montagne/empty,HP Montagne,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/rhino,VI Rhino,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/shadow,HP Shadow,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/shadow/empty,HP Shadow,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/viper,"R-23 ""Viper""",/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/viper/empty,"R-23 ""Viper""",/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/viper/indie,Viper-23,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/viper/indie/no_mag,Viper-23,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/revolver/shiptest_service/viper/no_mag,"R-23 ""Viper""",/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/rifle/shiptest_manual/illestren,HP Illestren,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/rifle/shiptest_manual/illestren/empty,HP Illestren,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/rifle/shiptest_manual/illestren/factory,HP Illestren,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/rifle/shiptest_manual/illestren/factory/empty,HP Illestren,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/rifle/shiptest_manual/illestren/sawn,HP Illestren,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/rifle/shiptest_manual/polymer,polymer survivor rifle,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_break/beacon,HP Beacon,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_break/beacon/empty,HP Beacon,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_break/beacon/factory,HP Beacon,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_break/beacon/presawn,HP Beacon,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_break/huntsman,HP Huntsman,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_break/improvised,improvised shotgun,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_break/improvised/sawn,improvised shotgun,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_break/roumain,HP antique double-barreled shotgun,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_break/roumain/empty,HP antique double-barreled shotgun,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/brimstone,HP Brimstone,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/brimstone/empty,HP Brimstone,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/buckmaster,"Model 11 ""Buckmaster""",/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/buckmaster/empty,"Model 11 ""Buckmaster""",/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow,HP Flaming Arrow,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/absolution,HP Absolution,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/absolution/factory,HP Absolution,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/conflagration,HP Conflagration,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/conflagration/empty,HP Conflagration,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/empty,HP Flaming Arrow,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/factory,HP Flaming Arrow,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/factory/presawn,HP Flaming Arrow,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/factory/presawn/empty,HP Flaming Arrow,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/flaming_bolt,HP Flaming Bolt,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/flaming_bolt/empty,HP Flaming Bolt,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/presawn,HP Flaming Arrow,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/presawn/empty,HP Flaming Arrow,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/pyre,HP Pyre,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/pyre/empty,HP Pyre,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/flaming_arrow/pyre/factory,HP Pyre,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/gaboon,"CSG-12 ""Gaboon""",/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/gaboon/empty,"CSG-12 ""Gaboon""",/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/hellfire,HP Hellfire,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/hellfire/empty,HP Hellfire,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/negotiator,VI AST12 Negotiator,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/negotiator/buckshot,VI AST12 Negotiator,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/negotiator/cycler,cycler shotgun,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/ballistic/shotgun/shiptest_pump/negotiator/empty,VI AST12 Negotiator,/datum/component/scope/shiptest_manual,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/amperage,SL X46 “Amperage” Variable Energy Blaster,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/amperage/empty_cell,SL X46 “Amperage” Variable Energy Blaster,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/barghest,PP20 “Barghest” APR,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/bg12,Etherbor BG-12,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/bg12/empty_cell,Etherbor BG-12,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/bg16,Etherbor BG-16,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/bg16/empty_cell,Etherbor BG-16,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/bgc10,Etherbor BGC-10,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/bgc10/empty_cell,Etherbor BGC-10,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/buster,replica buster cannon,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/cadejo,PP10 “Cadejo” Energy Carbine,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/cadejo/empty_cell,PP10 “Cadejo” Energy Carbine,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/captain_brazil,SL X-00 Laser Gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/chirasu,SL X-49 'Chirasu' Energy Shotgun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/cryogelida,SL PPD-142 'Cryogelida' plasma pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/cryogelida/empty_cell,SL PPD-142 'Cryogelida' plasma pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/discharger,SL X-36 'Discharger' Energy SMG,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/e10,E-10 laser pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/e10/empty_cell,E-10 laser pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/e11,E-11 hybrid energy rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/e11/empty_cell,E-11 hybrid energy rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/e60,E-60 personal defense disabler,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/e60/empty_cell,E-60 personal defense disabler,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/ecm1,ECM-1,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/ecm50,ECM-50,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/ecm6,ECM-6,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/ember,SL X-26 'Ember' Miniature Energy Pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/ember/empty_cell,SL X-26 'Ember' Miniature Energy Pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/fuse,SL L-204 'Fuse' Laser Carbine,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/hades,SL AL655 “Hades” Assault Plasma Rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/hades_energy,SL AL-655 'Hades' Energy Assault Rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/hades_energy/empty_cell,SL AL-655 'Hades' Energy Assault Rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/hbg7,Etherbor HBG-7,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/hbg7/empty_cell,Etherbor HBG-7,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/hos_brazil,modified antique laser gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/hos_brazil/true,modified antique laser gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/integrated_lmg,integrated SAW-80 LMG,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/integrated_tac,integrated TAC-rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/maru,SL X-14 'Maru' Advanced Stopping Revolver,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/multiphase,SL X-01 MultiPhase Energy Gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/nanotrasen_standard,nanotrasen-sharplite gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/ohm,SL X26 “Ohm” Variable Energy Pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/ohm/empty_cell,SL X26 “Ohm” Variable Energy Pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/patriot,SL X-10 'Patriot' Energy Carbine,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/patriot/empty_cell,SL X-10 'Patriot' Energy Carbine,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/pyrogelida,SL PPD-238 'Pyrogelida' plasma pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/pyrogelida/empty_cell,SL PPD-238 'Pyrogelida' plasma pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/quemar,VEC-07 'Quemar' Energy Shotgun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/resistor,SL L204 “Resistor” Plasma Rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/resistor/empty_cell,SL L204 “Resistor” Plasma Rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/retro,SL L-104 Laser Gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/retro/empty_cell,SL L-104 Laser Gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/rush,L305 “Rush” Tactical Plasma Gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/sg8,Etherbor SG-8,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/sg8/empty_cell,Etherbor SG-8,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/sgr9,Etherbor SGR-9,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/sgr9/empty_cell,Etherbor SGR-9,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/sharplite_base,sharplite laser gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/captain_scatter,scatter shot laser rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/decloner,biological demolecularisor,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/e20,E-20 mining emitter,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/e20/empty_cell,E-20 mining emitter,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/e50,E-50 energy emitter,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/energy_shotgun,energy shotgun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/hitscan_pistol,experimental laser gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/hybrid_taser,hybrid taser,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/hybrid_taser/empty_cell,hybrid taser,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/ion_carbine,ion carbine,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/ion_carbine/empty_cell,ion carbine,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/ion_rifle,ion rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/ion_rifle/empty_cell,ion rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/laser_cannon,accelerator laser cannon,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/laser_cannon/empty_cell,accelerator laser cannon,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/meteor_gun,meteor gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/meteor_pen,meteor pen,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/mind_flayer,Mind Flayer,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/practice_laser,practice laser gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/pulse,pulse rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/pulse/prize,pulse rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/pulse_carbine,pulse carbine,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/pulse_destroyer,pulse destroyer,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/pulse_pistol,pulse pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/rd_pdw,research director's PDW,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/scatter_laser,scatter laser gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/service_disabler,disabler,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/service_disabler/empty_cell,disabler,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/service_egun,energy rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/service_egun/empty_cell,energy rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/service_taser,taser gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/slowpoke,Slowpoke,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/snare_launcher,Energy Snare Launcher,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/support/xray,X-ray laser gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/vga5,Etherbor VG-A5,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/vga5/empty_cell,Etherbor VG-A5,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/vgf3,Etherbor VG-F3,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/vgf3/empty_cell,Etherbor VG-F3,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/volt,SL X12 “Volt” Variable Energy Carbine,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/volt/empty_cell,SL X12 “Volt” Variable Energy Carbine,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/vuelo,VEC-04 'Vuelo' Energy SMG,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/wasp,Wasp,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/wasp/empty_cell,Wasp,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/x00,SL X-00 Laser Gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/x11,X11 Advanced Stopping Pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/yari,SL X01 “Yari” Heavy Variable Pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/yari/empty_cell,SL X01 “Yari” Heavy Variable Pistol,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/yari_brazil,modified antique laser gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/yari_brazil/true,modified antique laser gun,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest Aim,/obj/item/gun/energy/shiptest/zeta,SL X-45,/datum/component/scope/shiptest_energy,/datum/action/item_action/shiptest_pistol_aim,2,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_hydra/dmr,"SBR-80 ""Hydra""",/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_hydra/dmr/empty,"SBR-80 ""Hydra""",/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/boomslang,"MSR-90 ""Boomslang""",/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,10,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/boomslang/indie,Boomslang-90,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/boomslang/indie/no_mag,Boomslang-90,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/boomslang/no_mag,"MSR-90 ""Boomslang""",/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,10,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/dragunov,SR-33m Dragunov sniper rifle,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,8,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/dragunov/no_mag,SR-33m Dragunov sniper rifle,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,8,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/f4,CM-F4,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/f4/f3,F3,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/f4/ssg04,SsG-04,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/f4/ssg04/no_mag,SsG-04,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/f90,CM-F90,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,10,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/f90/saluki,SSG-08 Saluki,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,10,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/g36/black,G36,/datum/component/scope/shiptest_smg,/datum/action/item_action/weapon_scope,4,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/gauss/atelier,Model 'Atelier' Railgun,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,10,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/taipan,"AMR-83 ""Taipan""",/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,10,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/taipan/no_mag,"AMR-83 ""Taipan""",/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,10,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/vickland,Vickland,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/woodsman,Model 23 Woodsman,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/woodsman/empty,Model 23 Woodsman,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/ballistic/automatic/shiptest_smg/woodsman/no_mag,Model 23 Woodsman,/datum/component/scope/shiptest_hydra,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/ballistic/rifle/shiptest_manual/scout,HP Scout,/datum/component/scope/shiptest_manual,/datum/action/item_action/weapon_scope,10,,1
+Shiptest optic,/obj/item/gun/ballistic/rifle/shiptest_manual/ssg669c,SSG-669C,/datum/component/scope/shiptest_manual,/datum/action/item_action/weapon_scope,10,,1
+Shiptest optic,/obj/item/gun/energy/shiptest/hbg7l,Etherbor HBG-7L,/datum/component/scope/shiptest_energy,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/energy/shiptest/hbg7l/empty_cell,Etherbor HBG-7L,/datum/component/scope/shiptest_energy,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/energy/shiptest/hbs110,Etherbor HBS-110,/datum/component/scope/shiptest_energy,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/energy/shiptest/hbs110/empty_cell,Etherbor HBS-110,/datum/component/scope/shiptest_energy,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/energy/shiptest/parallax,SL L-211 'Parallax' Energy Marksman Rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/weapon_scope,6,,1
+Shiptest optic,/obj/item/gun/energy/shiptest/particle_debug,particle acceleration rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/weapon_scope,2,,1
+Shiptest optic,/obj/item/gun/energy/shiptest/sarissa,SL AL607 “Sarissa” Plasma Accelerator,/datum/component/scope/shiptest_energy,/datum/action/item_action/weapon_scope,10,,1
+Shiptest optic,/obj/item/gun/energy/shiptest/support/particle_rifle,particle acceleration rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/weapon_scope,2,,1
+Shiptest optic,/obj/item/gun/energy/shiptest/surge,SL L201 “Surge” Marksman Plasma Rifle,/datum/component/scope/shiptest_energy,/datum/action/item_action/weapon_scope,6,,1

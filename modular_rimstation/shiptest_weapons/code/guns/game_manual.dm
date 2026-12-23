@@ -25,7 +25,7 @@
 	AddComponent(/datum/component/shiptest_gun_condition, wear_rate = shiptest_manual_wear_rate)
 	AddComponent(/datum/component/two_handed)
 	AddComponent(/datum/component/shiptest_manual_grip)
-	AddComponent(/datum/component/scope/shiptest_manual, range_modifier = shiptest_manual_aim_zoom_tiles / 7.5, zoom_method = ZOOM_METHOD_ITEM_ACTION, item_action_type = /datum/action/item_action/shiptest_pistol_aim)
+	install_shiptest_sight(/datum/component/scope/shiptest_manual, shiptest_manual_aim_zoom_tiles)
 
 /obj/item/gun/ballistic/proc/shiptest_manual_fire_allowed(mob/living/user)
 	var/datum/component/gun_safety/shiptest/safety = GetComponent(/datum/component/gun_safety/shiptest)

@@ -55,7 +55,7 @@
 	. = ..()
 	AddComponent(/datum/component/shiptest_gun_condition, wear_rate = wear_rate, minor_threshold = wear_minor_threshold, major_threshold = wear_major_threshold, maximum = wear_maximum)
 	AddComponent(/datum/component/two_handed)
-	AddComponent(scope_component_type, range_modifier = aim_zoom_tiles / 7.5, zoom_method = ZOOM_METHOD_ITEM_ACTION, item_action_type = /datum/action/item_action/shiptest_pistol_aim)
+	install_shiptest_sight(scope_component_type, aim_zoom_tiles)
 	RegisterSignal(src, COMSIG_TWOHANDED_WIELD, PROC_REF(start_grip))
 	RegisterSignal(src, COMSIG_TWOHANDED_UNWIELD, PROC_REF(end_grip))
 	if(starts_automatic)
@@ -193,12 +193,6 @@
 /datum/component/scope/shiptest_smg/can_aim(mob/user)
 	var/obj/item/gun/ballistic/automatic/shiptest_smg/smg = parent
 	return user.get_active_held_item() == smg && HAS_TRAIT(smg, TRAIT_WIELDED) && !smg.wield_timer
-
-/datum/component/scope/shiptest_smg/on_gun_fire(obj/item/gun/source, mob/living/user, atom/target, flag, params)
-	// The automatic fire component sends a separate trigger check before resolving its target.
-	if(!target)
-		return NONE
-	return ..()
 
 /datum/action/item_action/shiptest_toggle_automatic
 	parent_type = /datum/action/item_action/shiptest_rate

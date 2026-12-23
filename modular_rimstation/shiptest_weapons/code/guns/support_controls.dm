@@ -9,6 +9,7 @@
 	abstract_type = /obj/item/gun/energy/shiptest/support
 
 /obj/item/gun/energy/shiptest/support/particle_rifle
+	shiptest_integrated_scope = TRUE
 	var/shiptest_aim_delay = 2.5 SECONDS
 
 /obj/projectile/beam/shiptest_support_beam_beam_rifle_hitscan/on_hit(atom/target, blocked, pierce_hit)

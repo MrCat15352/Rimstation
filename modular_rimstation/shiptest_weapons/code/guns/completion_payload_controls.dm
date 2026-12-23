@@ -271,6 +271,7 @@
 /obj/item/gun/energy/shiptest/support/particle_rifle/on_shiptest_drop(datum/source, mob/user)
 	SIGNAL_HANDLER
 	. = ..()
+	UnregisterSignal(user, COMSIG_MOB_CLIENT_LOGIN)
 	stop_aiming_input()
 
 /obj/item/gun/energy/shiptest/support/particle_rifle/Destroy()
@@ -281,15 +282,21 @@
 	SIGNAL_HANDLER
 	. = ..()
 	if(!(slot & ITEM_SLOT_HANDS))
+		UnregisterSignal(user, COMSIG_MOB_CLIENT_LOGIN)
 		stop_aiming_input()
 		return
+	RegisterSignal(user, COMSIG_MOB_CLIENT_LOGIN, PROC_REF(bind_aiming_input), override = TRUE)
+	bind_aiming_input(user)
+
+/obj/item/gun/energy/shiptest/support/particle_rifle/proc/bind_aiming_input(mob/user)
+	SIGNAL_HANDLER
 	if(!user.is_holding(src) || !user.client || user.client == aiming_client)
 		return
 	stop_aiming_input()
 	aiming_client = user.client
 	aiming_user = user
 	RegisterSignal(aiming_client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(on_aim_pressed))
-	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(cancel_aim))
+	RegisterSignals(user, list(COMSIG_MOVABLE_MOVED, SIGNAL_REMOVETRAIT(TRAIT_USER_SCOPED)), PROC_REF(cancel_aim))
 	RegisterSignal(user, COMSIG_MOB_LOGOUT, PROC_REF(stop_aiming_input))
 
 /obj/item/gun/energy/shiptest/support/particle_rifle/on_shiptest_swap(mob/user, obj/item/current, obj/item/previous)
@@ -303,14 +310,14 @@
 	if(aiming_client)
 		UnregisterSignal(aiming_client, COMSIG_CLIENT_MOUSEDOWN)
 	if(aiming_user)
-		UnregisterSignal(aiming_user, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_LOGOUT))
+		UnregisterSignal(aiming_user, list(COMSIG_MOVABLE_MOVED, SIGNAL_REMOVETRAIT(TRAIT_USER_SCOPED), COMSIG_MOB_LOGOUT))
 	aiming_client = null
 	aiming_user = null
 
 /obj/item/gun/energy/shiptest/support/particle_rifle/proc/can_start_aim()
 	var/datum/component/scope/scope = GetComponent(/datum/component/scope/shiptest_energy)
 	var/datum/component/gun_safety/shiptest/safety = GetComponent(/datum/component/gun_safety/shiptest)
-	return aiming_user?.get_active_held_item() == src && scope?.tracker && HAS_TRAIT(src, TRAIT_WIELDED) && !safety?.safety_currently_on && !fire_cd && can_shoot() && !HAS_TRAIT(aiming_user, TRAIT_INCAPACITATED)
+	return aiming_user?.get_active_held_item() == src && scope?.viewer == aiming_user && HAS_TRAIT(src, TRAIT_WIELDED) && !safety?.safety_currently_on && !fire_cd && can_shoot() && !HAS_TRAIT(aiming_user, TRAIT_INCAPACITATED)
 
 /obj/item/gun/energy/shiptest/support/particle_rifle/proc/on_aim_pressed(client/source, atom/target, turf/location, control, params)
 	SIGNAL_HANDLER
@@ -320,6 +327,8 @@
 	if(!can_start_aim() || aiming_user.throw_mode)
 		return
 	if(isnull(location) || istype(target, /atom/movable/screen))
+		if(!istype(target, /atom/movable/screen/click_catcher))
+			return // A HUD click must not start a charged shot.
 		target = parse_caught_click_modifiers(modifiers, get_turf(source.eye), source)
 		params = list2params(modifiers)
 	if(!target || !get_turf(target) || aiming_user.Adjacent(target))
@@ -334,6 +343,8 @@
 /obj/item/gun/energy/shiptest/support/particle_rifle/proc/on_aim_drag(client/source, atom/drag_start, atom/new_target, turf/drag_origin, turf/new_location, initial_control, final_control, params)
 	SIGNAL_HANDLER
 	if(!new_location)
+		if(istype(new_target, /atom/movable/screen) && !istype(new_target, /atom/movable/screen/click_catcher))
+			return
 		var/list/modifiers = params2list(params)
 		new_target = parse_caught_click_modifiers(modifiers, get_turf(source.eye), source)
 		params = list2params(modifiers)

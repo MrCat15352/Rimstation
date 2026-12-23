@@ -134,7 +134,6 @@
 /obj/item/gun/ballistic/automatic/shiptest_hydra/proc/fire_launcher(atom/target, mob/living/user, params)
 	if(!user.is_holding(src) || firing_burst)
 		return ITEM_INTERACT_BLOCKING
-	// An aimed rifle's fire signal may redirect a shot to the scope target. The launcher uses its own target.
 	var/datum/component/gun_safety/safety = GetComponent(/datum/component/gun_safety/shiptest)
 	if(safety?.safety_currently_on)
 		balloon_alert(user, "safety is on!")

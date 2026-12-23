@@ -9,11 +9,13 @@
 	righthand_file = 'icons/mob/inhands/items_righthand.dmi'
 	slot_flags = ITEM_SLOT_NECK | ITEM_SLOT_BELT
 	w_class = WEIGHT_CLASS_SMALL
+	/// Maximum pan, as a multiple of half of the user's viewport.
+	var/view_range_modifier = 4
 
 /obj/item/binoculars/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/two_handed, force_unwielded=8, force_wielded=12, wield_callback = CALLBACK(src, PROC_REF(on_wield)), unwield_callback = CALLBACK(src, PROC_REF(on_unwield)))
-	AddComponent(/datum/component/scope, range_modifier = 4, zoom_method = ZOOM_METHOD_WIELD)
+	AddComponent(/datum/component/scope, range_modifier = view_range_modifier, zoom_method = ZOOM_METHOD_WIELD, transition_time = 0.3 SECONDS, initial_focus = 10)
 
 /obj/item/binoculars/proc/on_wield(obj/item/source, mob/user)
 	user.visible_message(span_notice("[user] holds [src] up to [user.p_their()] eyes."), span_notice("You hold [src] up to your eyes."))

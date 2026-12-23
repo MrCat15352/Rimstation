@@ -4,7 +4,7 @@
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_accessories_32_32.dmi'
 	icon_state = "small_scope"
 	slot_category = "optic"
-	scope_range = 4 / 7.5
+	scope_range = 4
 
 /obj/item/shiptest_accessory/scope/old
 	name = "scope"
@@ -12,7 +12,7 @@
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_accessories_32_32.dmi'
 	icon_state = "small_scope_old"
 	slot_category = "optic"
-	scope_range = 4 / 7.5
+	scope_range = 4
 
 /obj/item/shiptest_accessory/long_scope
 	name = "long range scope"
@@ -20,7 +20,7 @@
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_accessories_32_32.dmi'
 	icon_state = "scope"
 	slot_category = "optic"
-	scope_range = 10 / 7.5
+	scope_range = 10
 
 /obj/item/shiptest_accessory/ammo_counter
 	name = "ammunition counter"

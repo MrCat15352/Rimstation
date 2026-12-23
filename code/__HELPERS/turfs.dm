@@ -262,11 +262,18 @@ Turf and target are separate in case you want to teleport some distance from a t
 
 ///Returns a turf based on text inputs, original turf and viewing client
 /proc/parse_caught_click_modifiers(list/modifiers, turf/origin, client/viewing_client)
-	if(!modifiers)
+	if(!origin || !LAZYACCESS(modifiers, SCREEN_LOC))
 		return null
 
+	var/view_size = viewing_client ? viewing_client.view : world.view
+	if(viewing_client?.mob?.active_scope)
+		return resolve_caught_click(modifiers, origin, view_size, viewing_client.pixel_x, viewing_client.pixel_y)
+	return resolve_caught_click(modifiers, origin, view_size)
+
+/// Only background clicks lack a world atom. Carry whole tiles and retain the remaining icon pixels.
+/proc/resolve_caught_click(list/modifiers, turf/origin, view_size, offset_x = 0, offset_y = 0)
 	var/screen_loc = splittext(LAZYACCESS(modifiers, SCREEN_LOC), ",")
-	var/list/actual_view = getviewsize(viewing_client ? viewing_client.view : world.view)
+	var/list/actual_view = getviewsize(view_size)
 	var/click_turf_x = splittext(screen_loc[1], ":")
 	var/click_turf_y = splittext(screen_loc[2], ":")
 	var/click_turf_z = origin.z
@@ -275,6 +282,16 @@ Turf and target are separate in case you want to teleport some distance from a t
 	var/click_turf_py = text2num(click_turf_y[2])
 	click_turf_x = origin.x + text2num(click_turf_x[1]) - round(actual_view[1] / 2) - 1
 	click_turf_y = origin.y + text2num(click_turf_y[1]) - round(actual_view[2] / 2) - 1
+
+	if(offset_x || offset_y)
+		click_turf_px += offset_x
+		click_turf_py += offset_y
+		var/shift_x = floor(click_turf_px / ICON_SIZE_X)
+		var/shift_y = floor(click_turf_py / ICON_SIZE_Y)
+		click_turf_x += shift_x
+		click_turf_y += shift_y
+		click_turf_px -= shift_x * ICON_SIZE_X
+		click_turf_py -= shift_y * ICON_SIZE_Y
 
 	var/turf/click_turf = locate(clamp(click_turf_x, 1, world.maxx), clamp(click_turf_y, 1, world.maxy), click_turf_z)
 	LAZYSET(modifiers, ICON_X, "[(click_turf_px - click_turf.pixel_x) + ((click_turf_x - click_turf.x) * ICON_SIZE_X)]")

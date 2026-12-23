@@ -46,7 +46,7 @@
 	. = ..()
 	AddComponent(/datum/component/shiptest_gun_condition, minor_threshold = wear_minor_threshold, major_threshold = wear_major_threshold, maximum = wear_maximum)
 	AddComponent(/datum/component/two_handed)
-	AddComponent(/datum/component/scope/shiptest_sporter, range_modifier = 3/7.5, zoom_method = ZOOM_METHOD_ITEM_ACTION, item_action_type = /datum/action/item_action/shiptest_pistol_aim)
+	install_shiptest_sight(/datum/component/scope/shiptest_sporter, 3)
 	RegisterSignal(src, COMSIG_TWOHANDED_WIELD, PROC_REF(start_grip))
 	RegisterSignal(src, COMSIG_TWOHANDED_UNWIELD, PROC_REF(release_grip))
 
@@ -82,23 +82,13 @@
 /datum/movespeed_modifier/shiptest_rifle_grip
 	multiplicative_slowdown = 0.45
 
-/datum/component/scope/shiptest_sporter/RegisterWithParent()
-	. = ..()
-	RegisterSignal(parent, SIGNAL_REMOVETRAIT(TRAIT_WIELDED), PROC_REF(on_unwielded))
+/datum/component/scope/shiptest_sporter
+	require_wield = TRUE
+	aim_movespeed_modifier = /datum/movespeed_modifier/shiptest_pistol_aim
 
-/datum/component/scope/shiptest_sporter/zoom(mob/user)
+/datum/component/scope/shiptest_sporter/can_aim(mob/user)
 	var/obj/item/gun/ballistic/automatic/shiptest_sporter/rifle = parent
-	if(user.get_active_held_item() != rifle || !HAS_TRAIT(rifle, TRAIT_WIELDED) || rifle.wield_timer)
-		return FALSE
-	. = ..()
-	if(.)
-		user.add_movespeed_modifier(/datum/movespeed_modifier/shiptest_pistol_aim)
-
-/datum/component/scope/shiptest_sporter/stop_zooming(mob/user)
-	if(!tracker)
-		return
-	user.remove_movespeed_modifier(/datum/movespeed_modifier/shiptest_pistol_aim)
-	return ..()
+	return ..() && !rifle.wield_timer
 
 /obj/item/gun/ballistic/automatic/shiptest_sporter/add_bayonet_point()
 	AddComponent(/datum/component/bayonet_attachable, offset_x = 43, offset_y = 17)

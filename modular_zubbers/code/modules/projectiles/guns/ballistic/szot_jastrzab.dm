@@ -136,10 +136,10 @@
 /obj/item/gun/ballistic/automatic/lanca/jastrzab/proc/find_designation(atom/target, mob/living/user)
 	if(isliving(target))
 		return target
-	// while scoped the cursor resolves to turfs, so the package does the picking for us
+	// Retain the SDC proximity lock only for turf clicks through this rifle.
 	if(!isturf(target) || !user.client)
 		return null
-	if(isnull(locate(/atom/movable/screen/fullscreen/cursor_catcher/scope) in user.client.screen))
+	if(user.active_scope?.parent != src)
 		return null
 	return locate(/mob/living) in range(JASTRZAB_SCOPED_LOCK_RANGE, target)
 

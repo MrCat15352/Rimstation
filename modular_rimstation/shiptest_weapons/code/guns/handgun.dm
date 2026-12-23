@@ -26,7 +26,7 @@
 	if(!use_pistol_grip)
 		return
 	AddComponent(/datum/component/two_handed)
-	AddComponent(/datum/component/scope/shiptest_pistol, range_modifier = 2/7.5, zoom_method = ZOOM_METHOD_ITEM_ACTION, item_action_type = /datum/action/item_action/shiptest_pistol_aim)
+	install_shiptest_sight(/datum/component/scope/shiptest_pistol, 2)
 	RegisterSignal(src, COMSIG_TWOHANDED_WIELD, PROC_REF(on_shiptest_wield))
 	RegisterSignal(src, COMSIG_TWOHANDED_UNWIELD, PROC_REF(on_shiptest_unwield))
 
@@ -66,32 +66,19 @@
 	multiplicative_slowdown = 0.1
 
 /datum/action/item_action/shiptest_pistol_aim
+	parent_type = /datum/action/item_action/weapon_sight
 	name = "Aim"
+	desc = "Steady the weapon with both hands and look along its sights."
+	button_icon = 'icons/hud/actions.dmi'
 	button_icon_state = "sniper_zoom"
 
-/datum/component/scope/shiptest_pistol/RegisterWithParent()
-	. = ..()
-	RegisterSignal(parent, SIGNAL_REMOVETRAIT(TRAIT_WIELDED), PROC_REF(on_unwielded))
-
 /datum/component/scope/shiptest_pistol
-	var/aim_movespeed_modifier = /datum/movespeed_modifier/shiptest_pistol_aim
+	require_wield = TRUE
+	aim_movespeed_modifier = /datum/movespeed_modifier/shiptest_pistol_aim
 
-/datum/component/scope/shiptest_pistol/zoom(mob/user)
-	if(!can_aim(user))
-		return FALSE
-	. = ..()
-	if(.)
-		user.add_movespeed_modifier(aim_movespeed_modifier)
-
-/datum/component/scope/shiptest_pistol/proc/can_aim(mob/user)
+/datum/component/scope/shiptest_pistol/can_aim(mob/user)
 	var/obj/item/gun/ballistic/automatic/pistol/shiptest/pistol = parent
-	return user.get_active_held_item() == pistol && HAS_TRAIT(pistol, TRAIT_WIELDED) && !pistol.wield_timer
-
-/datum/component/scope/shiptest_pistol/stop_zooming(mob/user)
-	if(!tracker)
-		return
-	user.remove_movespeed_modifier(aim_movespeed_modifier)
-	return ..()
+	return ..() && !pistol.wield_timer
 
 /obj/item/gun/ballistic/automatic/pistol/shiptest/attack_self(mob/living/user)
 	// The native ballistic handler uses the primary action to rack the slide.

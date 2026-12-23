@@ -119,6 +119,7 @@
 	wield_delay = 0.85 SECONDS
 	grip_slowdown = 0.6
 	aim_zoom_tiles = 6
+	shiptest_integrated_scope = TRUE
 
 /obj/item/gun/ballistic/automatic/shiptest_hydra/dmr/Initialize(mapload, spawn_without_magazine = FALSE)
 	. = ..()

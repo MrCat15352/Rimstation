@@ -39,7 +39,7 @@
 		update_appearance()
 	AddComponent(/datum/component/shiptest_cell_socket, cell, shiptest_compatible_cells, replacement_delay = 1.2 SECONDS, fixed_battery = shiptest_fixed_cell)
 	AddComponent(/datum/component/two_handed)
-	AddComponent(/datum/component/scope/shiptest_energy, range_modifier = shiptest_zoom / 7.5, zoom_method = ZOOM_METHOD_ITEM_ACTION, item_action_type = /datum/action/item_action/shiptest_pistol_aim)
+	install_shiptest_sight(/datum/component/scope/shiptest_energy, shiptest_zoom)
 	RegisterSignal(src, COMSIG_TWOHANDED_WIELD, PROC_REF(wield_shiptest_energy))
 	RegisterSignal(src, COMSIG_TWOHANDED_UNWIELD, PROC_REF(unwield_shiptest_energy))
 	if(!shiptest_fixed_cell)
@@ -223,11 +223,6 @@
 /datum/component/scope/shiptest_energy/can_aim(mob/user)
 	var/obj/item/gun/energy/shiptest/gun = parent
 	return user.get_active_held_item() == gun && HAS_TRAIT(gun, TRAIT_WIELDED) && !gun.shiptest_wield_timer
-
-/datum/component/scope/shiptest_energy/on_gun_fire(obj/item/gun/source, mob/living/user, atom/target, flag, params)
-	if(!target)
-		return NONE
-	return ..()
 
 /datum/action/item_action/shiptest_energy_ammunition
 	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'

@@ -199,4 +199,5 @@
 	grip_slowdown = 0.9
 	wield_delay = 1.3 SECONDS
 	aim_zoom_tiles = 10
+	shiptest_integrated_scope = TRUE
 	scope_component_type = /datum/component/scope/shiptest_hydra

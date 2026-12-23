@@ -122,6 +122,7 @@
 	wield_delay = 1 SECONDS
 	grip_slowdown = 0.6
 	aim_zoom_tiles = 6
+	shiptest_integrated_scope = TRUE
 	wear_rate = 0.8
 	scope_component_type = /datum/component/scope/shiptest_hydra
 
@@ -335,6 +336,7 @@
 	shiptest_manual_wield_delay = 1.2 SECONDS
 	shiptest_manual_grip_slowdown = 0.9
 	shiptest_manual_aim_zoom_tiles = 10
+	shiptest_integrated_scope = TRUE
 	shiptest_manual_wear_rate = 1
 
 /obj/item/gun/ballistic/rifle/shiptest_manual/ssg669c
@@ -374,6 +376,7 @@
 	shiptest_manual_wield_delay = 1.3 SECONDS
 	shiptest_manual_grip_slowdown = 0.9
 	shiptest_manual_aim_zoom_tiles = 10
+	shiptest_integrated_scope = TRUE
 	shiptest_manual_wear_rate = 1
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/taipan
@@ -411,6 +414,7 @@
 	wield_delay = 1.3 SECONDS
 	grip_slowdown = 1
 	aim_zoom_tiles = 10
+	shiptest_integrated_scope = TRUE
 	wear_rate = 1
 	requires_field_grip = TRUE
 	scope_component_type = /datum/component/scope/shiptest_hydra
@@ -504,6 +508,7 @@
 	wield_delay = 0.5 SECONDS
 	grip_slowdown = 0.55
 	aim_zoom_tiles = 4
+	shiptest_integrated_scope = TRUE
 	wear_rate = 1
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/g36/g36m

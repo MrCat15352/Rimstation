@@ -142,16 +142,18 @@
 		return
 	if(!isturf(source.mob.loc)) //No firing inside lockers and stuff.
 		return
-	if(get_dist(source.mob, _target) < 2) //Adjacent clicking.
+	// A scoped background click needs its world position before the adjacency check.
+	var/scoped_catcher = source.mob.active_scope && istype(_target, /atom/movable/screen/click_catcher)
+	if(!scoped_catcher && get_dist(source.mob, _target) < 2)
 		return
 
-	if(isnull(location) || istype(_target, /atom/movable/screen)) //Clicking on a screen object.
-		if(_target.plane != CLICKCATCHER_PLANE) //The clickcatcher is a special case. We want the click to trigger then, under it.
-			return //If we click and drag on our worn backpack, for example, we want it to open instead.
+	if(isnull(location) || istype(_target, /atom/movable/screen))
+		if(!scoped_catcher && _target?.plane != CLICKCATCHER_PLANE)
+			return // Do not fire through the HUD.
 		_target = parse_caught_click_modifiers(modifiers, get_turf(source.eye), source)
 		params = list2params(modifiers)
-		if(!_target)
-			CRASH("Failed to get the turf under clickcatcher")
+		if(!_target || get_dist(source.mob, _target) < 2)
+			return
 
 	if(SEND_SIGNAL(src, COMSIG_AUTOFIRE_ONMOUSEDOWN, source, _target, location, control, params) & COMPONENT_AUTOFIRE_ONMOUSEDOWN_BYPASS)
 		return
@@ -230,6 +232,8 @@
 
 /datum/component/automatic_fire/proc/on_mouse_drag(client/source, atom/src_object, atom/over_object, turf/src_location, turf/over_location, src_control, over_control, params)
 	SIGNAL_HANDLER
+	if(source.mob?.active_scope && istype(over_object, /atom/movable/screen) && !istype(over_object, /atom/movable/screen/click_catcher))
+		return // Keep the last map target when the pointer crosses an action button.
 	if(isnull(over_location)) //This happens when the mouse is over an inventory or screen object, or on entering deep darkness, for example.
 		var/list/modifiers = params2list(params)
 		var/new_target = parse_caught_click_modifiers(modifiers, get_turf(source.eye), source)

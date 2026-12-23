@@ -106,6 +106,7 @@
 	shiptest_grip_slowdown = 0.6
 	shiptest_wield_delay = 1.3 SECONDS
 	shiptest_zoom = 6
+	shiptest_integrated_scope = TRUE
 
 /obj/item/gun/energy/shiptest/hbs110/empty_cell
 	dead_cell = TRUE
@@ -226,6 +227,7 @@
 	shiptest_grip_slowdown = 0.6
 	shiptest_wield_delay = 1.3 SECONDS
 	shiptest_zoom = 6
+	shiptest_integrated_scope = TRUE
 	shiptest_select_automatic = TRUE
 	shiptest_start_automatic = FALSE
 

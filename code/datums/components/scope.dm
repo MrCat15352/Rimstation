@@ -1,273 +1,356 @@
-///Used to allow reaching the maximum offset range without exiting the boundaries of the game screen.
-#define MOUSE_POINTER_OFFSET_MULT 1.1
+/// One sight owns the local camera. Keeping the eye on the mob preserves BYOND sight and map clicks.
+/mob/var/datum/component/scope/active_scope
 
-///A component that allows players to use the item to zoom out. Mainly intended for firearms, but now works with other items too.
 /datum/component/scope
-	/// How far we can extend, with modifier of 1, up to our vision edge, higher numbers multiply.
+	dupe_mode = COMPONENT_DUPE_UNIQUE
+	/// Native optics have a per-axis limit relative to half the viewport.
 	var/range_modifier = 1
-	/// Fullscreen object we use for tracking.
-	var/atom/movable/screen/fullscreen/cursor_catcher/scope/tracker
-	/// The owner of the tracker's ckey. For comparing with the current owner mob, in case the client has left it (e.g. ghosted).
-	var/tracker_owner_ckey
-	/// The method which we zoom in and out
-	var/zoom_method = ZOOM_METHOD_RIGHT_CLICK
-	/// if not null, an item action will be added. Redundant if the mode is ZOOM_METHOD_RIGHT_CLICK or ZOOM_METHOD_WIELD.
+	/// Fixed-distance sights (in tiles) do not gain range on wide monitors.
+	var/offset_tiles
+	var/zoom_method
+	/// Factory action to restore when a removable optic is detached.
 	var/item_action_type
+	var/require_wield = FALSE
+	var/allow_movement = TRUE
+	/// Allowed axes. A diagonal requires both bits.
+	var/allowed_directions = ALL_CARDINALS
+	var/transition_time = 0.2 SECONDS
+	var/reticle_type = /atom/movable/screen/fullscreen/scope_reticle
+	var/aim_movespeed_modifier
+	/// A holder may have an inactive sight and still needs hand-change notifications.
+	var/mob/holder
+	var/datum/action/item_action/scope_action
+	var/mob/viewer
+	var/client/view_client
+	var/base_x
+	var/base_y
+	var/offset_x
+	var/offset_y
+	var/limit_x
+	var/limit_y
+	/// Optional manual focus within the original limits.
+	var/focus_tiles
+	/// Optional starting distance in tiles for variable-focus devices.
+	var/initial_focus
 
-/datum/component/scope/Initialize(range_modifier = 1, zoom_method = ZOOM_METHOD_RIGHT_CLICK, item_action_type)
+/datum/component/scope/Initialize(range_modifier = 1, zoom_method = ZOOM_METHOD_RIGHT_CLICK, item_action_type, offset_tiles, transition_time, allow_movement, require_wield, allowed_directions, initial_focus)
 	if(!isitem(parent))
 		return COMPONENT_INCOMPATIBLE
 	src.range_modifier = range_modifier
+	src.offset_tiles = offset_tiles
+	src.initial_focus = initial_focus
 	src.zoom_method = zoom_method
 	src.item_action_type = item_action_type
+	if(!isnull(transition_time))
+		src.transition_time = transition_time
+	if(!isnull(allow_movement))
+		src.allow_movement = allow_movement
+	if(!isnull(allowed_directions))
+		src.allowed_directions = allowed_directions
+	if(!isnull(require_wield))
+		src.require_wield = require_wield
+	if(zoom_method == ZOOM_METHOD_WIELD)
+		src.require_wield = TRUE
+	if(isgun(parent) && !item_action_type)
+		src.item_action_type = /datum/action/item_action/weapon_scope
 
 /datum/component/scope/Destroy(force)
-	if(tracker)
-		stop_zooming(tracker.owner)
+	// Forced component deletion skips UnregisterFromParent when the parent is destroyed.
+	if(force)
+		on_leave()
+		scope_action = null
 	return ..()
 
 /datum/component/scope/RegisterWithParent()
-	RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(on_move))
+	RegisterSignal(parent, COMSIG_ITEM_EQUIPPED, PROC_REF(on_equip))
+	RegisterSignals(parent, list(COMSIG_MOVABLE_MOVED, COMSIG_ITEM_DROPPED), PROC_REF(on_leave))
+	RegisterSignal(parent, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
+	if(require_wield)
+		RegisterSignal(parent, SIGNAL_REMOVETRAIT(TRAIT_WIELDED), PROC_REF(stop_zooming))
 	switch(zoom_method)
 		if(ZOOM_METHOD_RIGHT_CLICK)
 			RegisterSignal(parent, COMSIG_RANGED_ITEM_INTERACTING_WITH_ATOM_SECONDARY, PROC_REF(do_secondary_zoom))
 		if(ZOOM_METHOD_WIELD)
 			RegisterSignal(parent, SIGNAL_ADDTRAIT(TRAIT_WIELDED), PROC_REF(on_wielded))
-			RegisterSignal(parent, SIGNAL_REMOVETRAIT(TRAIT_WIELDED), PROC_REF(on_unwielded))
-	if(item_action_type)
-		var/obj/item/parent_item = parent
-		var/datum/action/item_action/scope = parent_item.add_item_action(item_action_type)
-		RegisterSignal(scope, COMSIG_ACTION_TRIGGER, PROC_REF(on_action_trigger))
-	RegisterSignal(parent, COMSIG_ATOM_EXAMINE, PROC_REF(on_examine))
 	if(isgun(parent))
-		RegisterSignal(parent, COMSIG_GUN_TRY_FIRE, PROC_REF(on_gun_fire))
+		RegisterSignal(parent, COMSIG_ITEM_UI_ACTION_SLOT_CHECKED, PROC_REF(check_slot))
+	// A mode can add a scope to an already held weapon.
+	var/obj/item/item = parent
+	if(ismob(item.loc))
+		var/mob/user = item.loc
+		on_equip(item, user, user.get_slot_by_item(item))
+	if(item_action_type)
+		set_action(item_action_type)
 
 /datum/component/scope/UnregisterFromParent()
-	if(item_action_type)
-		var/obj/item/parent_item = parent
-		var/datum/action/item_action/scope = locate(item_action_type) in parent_item.actions
-		parent_item.remove_item_action(scope)
+	on_leave()
+	var/obj/item/item = parent
+	if(!QDELETED(scope_action))
+		item.remove_item_action(scope_action)
+	scope_action = null
 	UnregisterSignal(parent, list(
+		COMSIG_ITEM_EQUIPPED,
 		COMSIG_MOVABLE_MOVED,
+		COMSIG_ITEM_DROPPED,
+		COMSIG_ATOM_EXAMINE,
+		COMSIG_ITEM_UI_ACTION_SLOT_CHECKED,
 		COMSIG_RANGED_ITEM_INTERACTING_WITH_ATOM_SECONDARY,
 		SIGNAL_ADDTRAIT(TRAIT_WIELDED),
 		SIGNAL_REMOVETRAIT(TRAIT_WIELDED),
-		COMSIG_GUN_TRY_FIRE,
-		COMSIG_ATOM_EXAMINE,
 	))
 
-/datum/component/scope/process(seconds_per_tick)
-	var/mob/user_mob = tracker.owner
-	var/client/user_client = user_mob.client
-	if(!user_client)
-		stop_zooming(user_mob)
+/datum/component/scope/proc/set_action(action_type)
+	if(!QDELETED(scope_action) && scope_action.type == action_type)
 		return
-	tracker.calculate_params()
-	if(!user_client.intended_direction)
-		user_mob.face_atom(tracker.given_turf)
-	animate(user_client, world.tick_lag, pixel_x = tracker.given_x, pixel_y = tracker.given_y)
+	var/obj/item/item = parent
+	if(!QDELETED(scope_action))
+		item.remove_item_action(scope_action)
+	// add_item_action immediately checks the slot, so assign the reference first.
+	scope_action = new action_type(item)
+	item.add_item_action(scope_action)
+	RegisterSignal(scope_action, COMSIG_ACTION_REMOVED, PROC_REF(stop_zooming))
 
-/datum/component/scope/proc/on_move(atom/movable/source, atom/oldloc, dir, forced)
+/datum/component/scope/proc/check_slot(obj/item/source, mob/user, datum/action/action, slot)
 	SIGNAL_HANDLER
+	if(action == scope_action && (!(slot & ITEM_SLOT_HANDS) || user.get_active_held_item() != source))
+		return COMPONENT_ITEM_ACTION_SLOT_INVALID
+	return NONE
 
-	if(!tracker)
+/datum/component/scope/proc/on_equip(obj/item/source, mob/user, slot)
+	SIGNAL_HANDLER
+	on_leave()
+	if(!(slot & ITEM_SLOT_HANDS))
 		return
-	stop_zooming(tracker.owner)
+	holder = user
+	RegisterSignal(holder, COMSIG_MOB_SWAP_HANDS, PROC_REF(on_swap))
+	RegisterSignal(holder, COMSIG_QDELETING, PROC_REF(on_leave))
+
+/datum/component/scope/proc/on_leave()
+	SIGNAL_HANDLER
+	stop_zooming()
+	if(holder)
+		UnregisterSignal(holder, list(COMSIG_MOB_SWAP_HANDS, COMSIG_QDELETING))
+		if(!QDELETED(scope_action) && scope_action.owner == holder)
+			scope_action.Remove(holder)
+		holder = null
+
+/datum/component/scope/proc/on_swap(mob/user, obj/item/current, obj/item/previous)
+	SIGNAL_HANDLER
+	if(parent != current && parent != previous)
+		return
+	if(current != parent)
+		stop_zooming()
+	if(scope_action)
+		var/obj/item/item = parent
+		item.give_item_action(scope_action, user, ITEM_SLOT_HANDS)
 
 /datum/component/scope/proc/do_secondary_zoom(datum/source, mob/user, atom/target, list/modifiers)
 	SIGNAL_HANDLER
-
-	if(tracker)
-		stop_zooming(user)
-	else
-		zoom(user)
+	toggle(user)
 	return ITEM_INTERACT_BLOCKING
 
-/datum/component/scope/proc/on_action_trigger(datum/action/source)
+/datum/component/scope/proc/on_wielded(obj/item/source)
 	SIGNAL_HANDLER
-	var/obj/item/item = source.target
-	var/mob/living/user = item.loc
-	if(tracker)
-		stop_zooming(user)
-	else
-		zoom(user)
-
-/datum/component/scope/proc/on_wielded(obj/item/source, trait)
-	SIGNAL_HANDLER
-	var/mob/living/user = source.loc
-	zoom(user)
-
-/datum/component/scope/proc/on_unwielded(obj/item/source, trait)
-	SIGNAL_HANDLER
-	var/mob/living/user = source.loc
-	stop_zooming(user)
-
-/datum/component/scope/proc/on_gun_fire(obj/item/gun/source, mob/living/user, atom/target, flag, params)
-	SIGNAL_HANDLER
-
-	if(!tracker?.given_turf || target == get_target(tracker.given_turf))
-		return NONE
-	INVOKE_ASYNC(source, TYPE_PROC_REF(/obj/item/gun, fire_gun), get_target(tracker.given_turf), user)
-	return COMPONENT_CANCEL_GUN_FIRE
+	zoom(source.loc)
 
 /datum/component/scope/proc/on_examine(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
-
-	var/scope = isgun(parent) ? "scope in" : "zoom out"
 	switch(zoom_method)
 		if(ZOOM_METHOD_RIGHT_CLICK)
-			examine_list += span_notice("You can [scope] with <b>right-click</b>.")
+			examine_list += span_notice("Use the scope button or <b>right-click</b> at range to toggle your sight.")
 		if(ZOOM_METHOD_WIELD)
-			examine_list += span_notice("You can [scope] by wielding it with both hands.")
+			examine_list += span_notice("Hold it with both hands to look ahead.")
+	if(!offset_tiles)
+		examine_list += span_notice("Turn to look in another direction. Use <b>Ctrl + mouse wheel</b> to adjust viewing distance.")
 
-/**
- * We find and return the best target to hit on a given turf.
- *
- * Arguments:
- * * target_turf: The turf we are looking for targets on.
-*/
-/datum/component/scope/proc/get_target(turf/target_turf)
-	var/list/object_targets = list()
-	var/list/non_dense_targets = list()
-	for(var/atom/movable/possible_target in target_turf)
-		if(possible_target.layer <= PROJECTILE_HIT_THRESHHOLD_LAYER)
-			continue
-		if(possible_target.invisibility > tracker.owner.see_invisible)
-			continue
-		if(!possible_target.mouse_opacity)
-			continue
-		if(iseffect(possible_target))
-			continue
-		if(ismob(possible_target))
-			if(possible_target == tracker.owner)
-				continue
-			return possible_target
-		if(!possible_target.density)
-			non_dense_targets += possible_target
-			continue
-		object_targets += possible_target
-	for(var/obj/important_object as anything in object_targets)
-		return important_object
-	for(var/obj/unimportant_object as anything in non_dense_targets)
-		return unimportant_object
-	return target_turf
+/datum/component/scope/proc/toggle(mob/user)
+	if(!user)
+		return FALSE
+	if(viewer == user)
+		stop_zooming()
+		return TRUE
+	return zoom(user)
 
-/**
- * We start zooming by adding our tracker overlay and starting our processing.
- *
- * Arguments:
- * * user: The mob we are starting zooming on.
-*/
+/datum/component/scope/proc/can_aim(mob/user)
+	if(holder)
+		return holder == user && user.get_active_held_item() == parent
+	return !isgun(parent) && zoom_method == ZOOM_METHOD_ITEM_ACTION && scope_action?.owner == user
+
+/datum/component/scope/proc/can_use_camera(mob/user)
+	var/client/camera = user.client
+	return camera && camera.eye == user && camera.perspective == MOB_PERSPECTIVE && !camera.view_size?.is_suppressed && !camera.view_size?.isZooming()
+
 /datum/component/scope/proc/zoom(mob/user)
-	if(isnull(user.client))
-		return
-	if(HAS_TRAIT(user, TRAIT_USER_SCOPED))
-		user.balloon_alert(user, "already zoomed!")
-		return
-	user.playsound_local(parent, 'sound/items/weapons/scope.ogg', 75, TRUE)
-	tracker = user.overlay_fullscreen("scope", /atom/movable/screen/fullscreen/cursor_catcher/scope, isgun(parent))
-	tracker.assign_to_mob(user, range_modifier)
-	tracker_owner_ckey = user.ckey
-	if(user.is_holding(parent))
-		RegisterSignals(user, list(COMSIG_MOB_SWAP_HANDS, COMSIG_QDELETING), PROC_REF(stop_zooming))
-		RegisterSignal(user, COMSIG_ATOM_ENTERING, PROC_REF(on_enter_new_loc))
-	else // The item is likely worn (eg. mothic cap)
+	if(viewer || !isliving(user) || !isturf(user.loc) || IS_UNCONSCIOUS_OR_CRIT(user) || HAS_TRAIT(user, TRAIT_INCAPACITATED) || user.is_blind())
+		return FALSE
+	var/obj/item/item = parent
+	if(item.loc != user || !can_aim(user) || (require_wield && !HAS_TRAIT(item, TRAIT_WIELDED)) || !can_use_camera(user))
+		return FALSE
+	if(!user.dir || (user.dir & ~allowed_directions))
+		return FALSE
+
+	user.active_scope?.stop_zooming(src)
+	viewer = user
+	user.active_scope = src
+	view_client = user.client
+	if(view_client)
+		base_x = view_client.pixel_x
+		base_y = view_client.pixel_y
+		RegisterSignals(view_client, list(COMSIG_CLIENT_SET_EYE, COMSIG_VIEW_SET), PROC_REF(stop_zooming))
+	if(!holder)
 		RegisterSignal(user, COMSIG_QDELETING, PROC_REF(stop_zooming))
-		RegisterSignal(user, COMSIG_ATOM_ENTERING, PROC_REF(on_enter_new_loc))
-		var/static/list/capacity_signals = list(
-			COMSIG_LIVING_STATUS_KNOCKDOWN,
-			COMSIG_LIVING_STATUS_PARALYZE,
-			COMSIG_LIVING_STATUS_STUN,
-		)
-		RegisterSignals(user, capacity_signals, PROC_REF(on_incapacitated))
-	START_PROCESSING(SSprojectiles, src)
+	RegisterSignal(user, COMSIG_ATOM_DIR_CHANGE, PROC_REF(on_turn))
+	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(on_walk))
+	RegisterSignal(user, COMSIG_LIVING_STATUS_APPLIED, PROC_REF(on_status))
+	RegisterSignals(user, stop_signals(), PROC_REF(stop_zooming))
+	if(!offset_tiles)
+		RegisterSignal(user, COMSIG_MOUSE_SCROLL_ON, PROC_REF(on_scroll))
 	ADD_TRAIT(user, TRAIT_USER_SCOPED, REF(src))
+	if(aim_movespeed_modifier)
+		user.add_movespeed_modifier(aim_movespeed_modifier)
+	if(view_client)
+		user.playsound_local(parent, 'sound/items/weapons/scope.ogg', 75, TRUE)
+		show_reticle(user)
+	focus_tiles = initial_focus
+	set_limits(view_client?.view || world.view)
+	update_offset(user.dir)
+	update_button()
 	return TRUE
 
-///Stop scoping if the `newloc` we move to is not a turf
-/datum/component/scope/proc/on_enter_new_loc(datum/source, atom/newloc, atom/old_loc, list/atom/old_locs)
+/datum/component/scope/proc/stop_signals()
+	var/static/list/signals = list(
+		COMSIG_MOB_LOGOUT,
+		COMSIG_MOB_CLIENT_LOGIN,
+		COMSIG_MOB_RESET_PERSPECTIVE,
+		COMSIG_MOB_STATCHANGE,
+		COMSIG_LIVING_DEATH,
+		COMSIG_MOVABLE_Z_CHANGED,
+		COMSIG_MOVABLE_POST_TELEPORT,
+		SIGNAL_ADDTRAIT(TRAIT_INCAPACITATED),
+		SIGNAL_ADDTRAIT(TRAIT_KNOCKEDOUT),
+	)
+	return signals
+
+/datum/component/scope/proc/on_status(mob/user, datum/status_effect/effect)
 	SIGNAL_HANDLER
+	if(istype(effect, /datum/status_effect/grouped/blindness) && user.is_blind())
+		stop_zooming()
 
-	if(!isturf(newloc))
-		stop_zooming(tracker.owner)
-
-/datum/component/scope/proc/on_incapacitated(mob/living/source, amount = 0, ignore_canstun = FALSE)
+/datum/component/scope/proc/on_turn(mob/user, old_dir, new_dir)
 	SIGNAL_HANDLER
-
-	if(amount > 0)
-		stop_zooming(source)
-
-/**
- * We stop zooming, canceling processing, resetting stuff back to normal and deleting our tracker.
- *
- * Arguments:
- * * user: The mob we are canceling zooming on.
-*/
-/datum/component/scope/proc/stop_zooming(mob/user)
-	SIGNAL_HANDLER
-
-	if(!HAS_TRAIT(user, TRAIT_USER_SCOPED))
+	if(old_dir == new_dir)
 		return
+	if(!new_dir || (new_dir & ~allowed_directions))
+		stop_zooming()
+		return
+	// The signal fires before BYOND commits user.dir.
+	update_offset(new_dir)
 
-	STOP_PROCESSING(SSprojectiles, src)
-	UnregisterSignal(user, list(
-		COMSIG_LIVING_STATUS_KNOCKDOWN,
-		COMSIG_LIVING_STATUS_PARALYZE,
-		COMSIG_LIVING_STATUS_STUN,
-		COMSIG_MOB_SWAP_HANDS,
-		COMSIG_QDELETING,
-		COMSIG_ATOM_ENTERING,
-	))
+/datum/component/scope/proc/on_walk(mob/user, atom/old_loc, direction, forced)
+	SIGNAL_HANDLER
+	if(!allow_movement || forced || !isturf(user.loc) || old_loc?.z != user.z)
+		stop_zooming()
+		return
+	// A normal step only matters within reach of a map edge.
+	var/edge_x = min(user.x - 1, old_loc.x - 1, world.maxx - user.x, world.maxx - old_loc.x)
+	var/edge_y = min(user.y - 1, old_loc.y - 1, world.maxy - user.y, world.maxy - old_loc.y)
+	if(edge_x * ICON_SIZE_X < limit_x || edge_y * ICON_SIZE_Y < limit_y)
+		update_offset(user.dir)
+
+/datum/component/scope/proc/on_scroll(mob/user, atom/over, delta_x, delta_y, params)
+	SIGNAL_HANDLER
+	var/list/modifiers = params2list(params)
+	if(!delta_y || istype(over, /atom/movable/screen) || !LAZYACCESS(modifiers, CTRL_CLICK))
+		return
+	var/max_tiles = (user.dir & (EAST|WEST)) ? limit_x / ICON_SIZE_X : limit_y / ICON_SIZE_Y
+	focus_tiles = clamp(min(focus_tiles || max_tiles, max_tiles) + sign(delta_y), 1, max_tiles)
+	update_offset(user.dir)
+
+/datum/component/scope/proc/set_limits(view_size)
+	var/list/dimensions = getviewsize(view_size)
+	limit_x = round(ICON_SIZE_X * (offset_tiles || range_modifier * dimensions[1] / 2))
+	limit_y = round(ICON_SIZE_Y * (offset_tiles || range_modifier * dimensions[2] / 2))
+
+/datum/component/scope/proc/update_offset(direction)
+	var/distance_x = focus_tiles ? min(limit_x, focus_tiles * ICON_SIZE_X) : limit_x
+	var/distance_y = focus_tiles ? min(limit_y, focus_tiles * ICON_SIZE_Y) : limit_y
+	var/new_x = (direction & EAST) ? distance_x : (direction & WEST) ? -distance_x : 0
+	var/new_y = (direction & NORTH) ? distance_y : (direction & SOUTH) ? -distance_y : 0
+	new_x = clamp(new_x, (1 - viewer.x) * ICON_SIZE_X, (world.maxx - viewer.x) * ICON_SIZE_X)
+	new_y = clamp(new_y, (1 - viewer.y) * ICON_SIZE_Y, (world.maxy - viewer.y) * ICON_SIZE_Y)
+	if(new_x == offset_x && new_y == offset_y)
+		return
+	offset_x = new_x
+	offset_y = new_y
+	move_camera(new_x, new_y, transition_time)
+
+/// Replace any pending movement with an absolute destination. Never add to a previous pan.
+/datum/component/scope/proc/move_camera(dx, dy, duration)
+	if(view_client)
+		animate(view_client, pixel_x = base_x + dx, pixel_y = base_y + dy, time = duration, easing = SINE_EASING)
+
+/datum/component/scope/proc/show_reticle(mob/user)
+	return user.overlay_fullscreen("scope", reticle_type, isgun(parent))
+
+/datum/component/scope/proc/stop_zooming(datum/source)
+	SIGNAL_HANDLER
+	var/mob/user = viewer
+	if(!user)
+		return
+	viewer = null
+	UnregisterSignal(user, stop_signals())
+	UnregisterSignal(user, list(COMSIG_ATOM_DIR_CHANGE, COMSIG_MOVABLE_MOVED, COMSIG_LIVING_STATUS_APPLIED, COMSIG_MOUSE_SCROLL_ON))
+	if(!holder)
+		UnregisterSignal(user, COMSIG_QDELETING)
+	if(view_client)
+		UnregisterSignal(view_client, list(COMSIG_CLIENT_SET_EYE, COMSIG_VIEW_SET))
+	if(user.active_scope == src)
+		user.active_scope = null
+		// Restore the original client even during Logout, when mob.client may already be null.
+		move_camera(0, 0, source ? 0 : transition_time)
+		user.clear_fullscreen("scope", FALSE)
+	if(aim_movespeed_modifier)
+		user.remove_movespeed_modifier(aim_movespeed_modifier)
+	if(view_client && user.client == view_client && !QDELETED(parent) && !QDELETED(user))
+		user.playsound_local(parent, 'sound/items/weapons/scope.ogg', 75, TRUE, frequency = -1)
+	view_client = null
+	focus_tiles = null
+	offset_x = null
+	offset_y = null
+	update_button()
 	REMOVE_TRAIT(user, TRAIT_USER_SCOPED, REF(src))
 
-	user.playsound_local(parent, 'sound/items/weapons/scope.ogg', 75, TRUE, frequency = -1)
-	user.clear_fullscreen("scope")
+/datum/component/scope/proc/update_button()
+	if(QDELETED(scope_action) || !istype(scope_action, /datum/action/item_action/weapon_scope))
+		return
+	scope_action.button_icon_state = viewer ? "scope_on" : "scope_off"
+	scope_action.build_all_button_icons()
 
-	// if the client has ended up in another mob, find that mob so we can fix their cursor
-	var/mob/true_user
-	if(user.ckey != tracker_owner_ckey)
-		true_user = get_mob_by_ckey(tracker_owner_ckey)
+/// Use the standard item action group and its incapacitation checks.
+/datum/action/item_action/weapon_scope
+	parent_type = /datum/action/item_action/weapon_sight
+	name = "Toggle Scope"
+	desc = "Look along the sights of the weapon in your active hand. Turn to aim. Press again to lower the scope."
+	button_icon = 'modular_rimstation/icons/optics.dmi'
+	button_icon_state = "scope_off"
 
-	if(!isnull(true_user))
-		user = true_user
+/datum/action/item_action/weapon_sight/do_effect(trigger_flags)
+	var/obj/item/item = target
+	var/datum/component/scope/sight = item?.GetComponent(/datum/component/scope)
+	if(!sight || sight.scope_action != src || owner?.get_active_held_item() != item)
+		return FALSE
+	if(!sight.toggle(owner))
+		owner.balloon_alert(owner, sight.require_wield ? "steady with both hands first!" : "cannot aim now!")
+		return FALSE
+	return TRUE
 
-	if(user.client)
-		animate(user.client, 0.2 SECONDS, pixel_x = 0, pixel_y = 0)
-	tracker = null
-	tracker_owner_ckey = null
+/datum/action/item_action/hands_free/moth_googles/do_effect(trigger_flags)
+	var/obj/item/item = target
+	var/datum/component/scope/sight = item?.GetComponent(/datum/component/scope)
+	return sight?.toggle(owner)
 
-/atom/movable/screen/fullscreen/cursor_catcher/scope
+/// Cosmetic only. Ordinary BYOND map clicks must still supply the exact clicked atom and icon pixels.
+/atom/movable/screen/fullscreen/scope_reticle
 	icon_state = "scope"
-	/// Multiplier for given_X an given_y.
-	var/range_modifier = 1
-
-/atom/movable/screen/fullscreen/cursor_catcher/scope/assign_to_mob(mob/new_owner, range_modifier)
-	src.range_modifier = range_modifier
-	return ..()
-
-/atom/movable/screen/fullscreen/cursor_catcher/scope/Click(location, control, params)
-	if(usr == owner)
-		calculate_params()
-	return ..()
-
-/atom/movable/screen/fullscreen/cursor_catcher/scope/calculate_params()
-	var/list/modifiers = params2list(mouse_params)
-	var/icon_x = text2num(LAZYACCESS(modifiers, VIS_X))
-	if(isnull(icon_x))
-		icon_x = text2num(LAZYACCESS(modifiers, ICON_X))
-		if(isnull(icon_x))
-			icon_x = view_list[1]*ICON_SIZE_X/2
-	var/icon_y = text2num(LAZYACCESS(modifiers, VIS_Y))
-	if(isnull(icon_y))
-		icon_y = text2num(LAZYACCESS(modifiers, ICON_Y))
-		if(isnull(icon_y))
-			icon_y = view_list[2]*ICON_SIZE_Y/2
-	var/x_cap = range_modifier * view_list[1]*ICON_SIZE_X / 2
-	var/y_cap = range_modifier * view_list[2]*ICON_SIZE_Y / 2
-	var/uncapped_x = round(range_modifier * (icon_x - view_list[1]*ICON_SIZE_X/2) * MOUSE_POINTER_OFFSET_MULT)
-	var/uncapped_y = round(range_modifier * (icon_y - view_list[2]*ICON_SIZE_Y/2) * MOUSE_POINTER_OFFSET_MULT)
-	given_x = clamp(uncapped_x, -x_cap, x_cap)
-	given_y = clamp(uncapped_y, -y_cap, y_cap)
-	given_turf = locate(owner.x+round(given_x/ICON_SIZE_X, 1),owner.y+round(given_y/ICON_SIZE_Y, 1),owner.z)
-
-#undef MOUSE_POINTER_OFFSET_MULT
+	plane = HUD_PLANE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT

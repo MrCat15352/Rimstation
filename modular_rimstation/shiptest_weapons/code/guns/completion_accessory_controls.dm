@@ -136,33 +136,27 @@
 	var/datum/component/scope/scope_component
 
 /obj/item/shiptest_accessory/scope/needs_control(obj/item/gun/gun)
-	// Keep the existing Aim action and its wield checks.
-	return !(locate(/datum/action/item_action/shiptest_pistol_aim) in gun.actions)
+	// The host owns one action, including the two-handed grip and settle checks.
+	return FALSE
 
 /obj/item/shiptest_accessory/scope/can_mount(obj/item/gun/gun, mob/living/user)
 	return ..() && gun.GetComponent(/datum/component/scope)
 
 /obj/item/shiptest_accessory/scope/attached(mob/living/user)
 	scope_component = host_weapon.GetComponent(/datum/component/scope)
-	original_range = scope_component.range_modifier
-	if(scope_component.tracker)
-		scope_component.stop_zooming(scope_component.tracker.owner)
-	scope_component.range_modifier = scope_range
+	scope_component.stop_zooming()
+	original_range = scope_component.offset_tiles
+	scope_component.offset_tiles = scope_range
+	scope_component.set_action(/datum/action/item_action/weapon_scope)
 
 /obj/item/shiptest_accessory/scope/detached()
 	if(QDELETED(scope_component))
 		return
-	if(scope_component.tracker)
-		scope_component.stop_zooming(scope_component.tracker.owner)
-	scope_component.range_modifier = original_range
+	scope_component.stop_zooming()
+	scope_component.offset_tiles = original_range
+	if(!QDELETED(host_weapon))
+		scope_component.set_action(scope_component.item_action_type)
 	scope_component = null
-
-/obj/item/shiptest_accessory/scope/operate(mob/user)
-	if(scope_component.tracker)
-		scope_component.stop_zooming(user)
-	else
-		scope_component.zoom(user)
-	return TRUE
 
 /obj/item/shiptest_accessory/long_scope
 	parent_type =/obj/item/shiptest_accessory/scope

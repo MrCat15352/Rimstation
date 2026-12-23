@@ -277,6 +277,7 @@
 	shiptest_grip_slowdown = 0.55
 	shiptest_wield_delay = 1 SECONDS
 	shiptest_zoom = 6
+	shiptest_integrated_scope = TRUE
 
 /obj/item/gun/energy/shiptest/patriot
 	name = "SL X-10 'Patriot' Energy Carbine"

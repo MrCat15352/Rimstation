@@ -19,6 +19,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	weapon_weight = WEAPON_MEDIUM
 	aim_zoom_tiles = 10
+	shiptest_integrated_scope = TRUE
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 	can_suppress = FALSE
 	wear_minor_threshold = 300
@@ -63,6 +64,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	weapon_weight = WEAPON_MEDIUM
 	aim_zoom_tiles = 6
+	shiptest_integrated_scope = TRUE
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 	can_suppress = FALSE
 	wear_minor_threshold = 300
@@ -107,6 +109,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	weapon_weight = WEAPON_MEDIUM
 	aim_zoom_tiles = 10
+	shiptest_integrated_scope = TRUE
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 	can_suppress = FALSE
 	wear_minor_threshold = 300
@@ -146,6 +149,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 	weapon_weight = WEAPON_MEDIUM
 	aim_zoom_tiles = 10
+	shiptest_integrated_scope = TRUE
 	slot_flags = ITEM_SLOT_BACK | ITEM_SLOT_SUITSTORE
 	can_suppress = FALSE
 	wear_minor_threshold = 300

@@ -210,6 +210,7 @@
 	shiptest_grip_slowdown = 0.9
 	shiptest_wield_delay = 1.3 SECONDS
 	shiptest_zoom = 10
+	shiptest_integrated_scope = TRUE
 
 /obj/item/gun/energy/shiptest/surge
 	name = "SL L201 “Surge” Marksman Plasma Rifle"
@@ -237,6 +238,7 @@
 	shiptest_grip_slowdown = 0.6
 	shiptest_wield_delay = 1 SECONDS
 	shiptest_zoom = 6
+	shiptest_integrated_scope = TRUE
 
 /obj/item/gun/energy/shiptest/resistor
 	name = "SL L204 “Resistor” Plasma Rifle"

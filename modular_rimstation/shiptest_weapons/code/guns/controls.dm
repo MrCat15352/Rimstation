@@ -1,6 +1,12 @@
 // Keep the normal item action lifecycle, including the owner's incapacitation checks.
 /obj/item/gun
 	var/shiptest_controls = FALSE
+	/// Models with an integral optic. Iron sights keep their existing short Aim action.
+	var/shiptest_integrated_scope = FALSE
+
+/obj/item/gun/proc/install_shiptest_sight(component_type, tiles)
+	var/action_type = shiptest_integrated_scope ? /datum/action/item_action/weapon_scope : /datum/action/item_action/shiptest_pistol_aim
+	AddComponent(component_type, offset_tiles = tiles, zoom_method = ZOOM_METHOD_ITEM_ACTION, item_action_type = action_type)
 
 /obj/item/gun/proc/setup_shiptest_controls()
 	action_slots = ITEM_SLOT_HANDS
@@ -31,6 +37,8 @@
 	if(src != current && src != previous)
 		return
 	for(var/datum/action/action as anything in actions)
+		if(istype(action, /datum/action/item_action/weapon_sight))
+			continue // The scope handles hand changes for all gun families.
 		give_item_action(action, user, ITEM_SLOT_HANDS)
 
 /obj/item/gun/proc/check_shiptest_action(datum/source, mob/user, datum/action/action, slot)
