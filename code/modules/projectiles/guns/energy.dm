@@ -106,6 +106,9 @@
 	cell.resistance_flags |= BOMB_PROOF
 	cell.custom_materials = null //do not give printed energy guns more mats than they already have.
 	update_ammo_types()
+	if(shiptest_controls && can_select && length(ammo_type) > 1)
+		var/datum/action/item_action/shiptest_energy_ammunition/selector = add_item_action(/datum/action/item_action/shiptest_energy_ammunition)
+		selector.refresh_mode()
 	recharge_newshot(TRUE)
 	if(selfcharge)
 		START_PROCESSING(SSobj, src)
@@ -250,6 +253,9 @@
 	chambered = null
 	recharge_newshot(TRUE)
 	update_appearance()
+	if(shiptest_controls)
+		var/datum/action/item_action/shiptest_energy_ammunition/selector = locate() in actions
+		selector?.refresh_mode()
 	if(fire_mode_switch_sound)
 		playsound(src, fire_mode_switch_sound, 50, TRUE)
 

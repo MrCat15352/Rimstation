@@ -17,7 +17,8 @@
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
 	stamina = 0
-	speed = 0.4
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.4
 
 /obj/item/ammo_box/magazine/shiptest_stack/a357
 	name = "handful of .357 rounds"
@@ -45,7 +46,7 @@
 	ricochets_max = 5
 	ricochet_chance = 0
 	ricochet_decay_damage = 0.5
-	speed = 0.45
+	speed = 1 / 0.45
 
 /obj/item/ammo_box/magazine/shiptest_stack/a357/hp
 	name = "handful of .357 hollow point rounds"
@@ -75,7 +76,7 @@
 	ricochet_auto_aim_angle = 50
 	ricochet_incidence_leeway = 80
 	ricochet_decay_damage = 0.5
-	speed = 0.35
+	speed = 1 / 0.35
 
 /obj/item/ammo_box/magazine/shiptest_stack/a357/match
 	name = "handful of .357 match rounds"

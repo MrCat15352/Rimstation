@@ -1,4 +1,5 @@
 /obj/item/gun/ballistic/automatic/shiptest_smg
+	shiptest_controls = TRUE
 	abstract_type = /obj/item/gun/ballistic/automatic/shiptest_smg
 	desc_controls = "Use in hand to grip with two hands. Right-click in hand to cycle the bolt."
 	w_class = WEIGHT_CLASS_BULKY
@@ -82,6 +83,7 @@
 		autofire = AddComponent(/datum/component/automatic_fire, autofire_shot_delay = fire_delay)
 	else
 		QDEL_NULL(autofire)
+	refresh_shiptest_rate()
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/attack_self(mob/living/user)
 	return SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_SELF, user) & COMPONENT_CANCEL_ATTACK_CHAIN
@@ -199,14 +201,13 @@
 	return ..()
 
 /datum/action/item_action/shiptest_toggle_automatic
+	parent_type = /datum/action/item_action/shiptest_rate
 	name = "Toggle Fire Mode"
 	desc = "Switch between single shots and automatic fire."
-	button_icon = 'modular_skyrat/master_files/icons/mob/actions/actions_items.dmi'
-	button_icon_state = "fireselect_no"
 
 /datum/action/item_action/shiptest_toggle_automatic/do_effect(trigger_flags)
 	var/obj/item/gun/ballistic/automatic/shiptest_smg/smg = target
-	if(!owner.is_holding(smg))
+	if(owner.get_active_held_item() != smg || smg.firing_burst)
 		return FALSE
 	smg.set_automatic(!smg.autofire)
 	smg.balloon_alert(owner, smg.autofire ? "switched to automatic" : "switched to semi-automatic")

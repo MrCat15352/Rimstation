@@ -8,7 +8,6 @@
 	inhand_icon_state = "ashhand"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/cylinder_rev4570
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -45,7 +44,6 @@
 	inhand_icon_state = "hp_generic"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/cylinder_rev38
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -84,7 +82,6 @@
 	inhand_icon_state = "hp_generic_fresh"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/cylinder_pepperbox
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -124,7 +121,6 @@
 	inhand_icon_state = "gun"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/cylinder
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -160,7 +156,6 @@
 	inhand_icon_state = "gun"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/grenadelauncher
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -199,7 +194,6 @@
 	inhand_icon_state = "gun"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/cylinder
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -239,7 +233,6 @@
 	inhand_icon_state = "hp_generic"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/cylinder_rev44_montagne
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -278,7 +271,6 @@
 	inhand_icon_state = "warra_generic"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/cylinder
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -315,7 +307,6 @@
 	inhand_icon_state = "shadow"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/cylinder_rev44
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -354,7 +345,6 @@
 	inhand_icon_state = "sa_generic"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/cylinder
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -397,7 +387,6 @@
 	inhand_icon_state = "viper23"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/cylinder
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -437,7 +426,6 @@
 	inhand_icon_state = "hp_generic"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/derr38
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -469,7 +457,6 @@
 	inhand_icon_state = "hp_generic"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/derr357
 	internal_magazine = TRUE
 	tac_reloads = FALSE
@@ -498,7 +485,6 @@
 	inhand_icon_state = "sa_generic"
 	inhand_x_dimension = 32
 	inhand_y_dimension = 32
-	worn_icon_state = null
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest/derr357
 	internal_magazine = TRUE
 	tac_reloads = FALSE

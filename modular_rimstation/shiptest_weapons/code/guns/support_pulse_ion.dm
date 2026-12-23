@@ -108,7 +108,7 @@
 	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/support_left_32_32.dmi'
 	righthand_file = 'modular_rimstation/shiptest_weapons/icons/support_right_32_32.dmi'
 	inhand_icon_state = "ionrifle0"
-	worn_icon_state = "gun"
+	worn_icon_state = "ionrifle"
 	ammo_type = list(/obj/item/ammo_casing/energy/shiptest/support/ion)
 	cell_type = /obj/item/stock_parts/power_store/cell/shiptest/standard
 	shiptest_compatible_cells = list(/obj/item/stock_parts/power_store/cell/shiptest/standard, /obj/item/stock_parts/power_store/cell/shiptest/upgraded, /obj/item/stock_parts/power_store/cell/shiptest/standard/empty, /obj/item/stock_parts/power_store/cell/shiptest/upgraded/empty)

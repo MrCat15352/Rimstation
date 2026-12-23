@@ -20,6 +20,7 @@
 		QDEL_NULL(automatic_mode)
 	else
 		automatic_mode = AddComponent(/datum/component/automatic_fire, autofire_shot_delay = fire_delay)
+	refresh_shiptest_rate()
 	playsound(src, SFX_FIRE_MODE_SWITCH, 50, TRUE)
 	balloon_alert(user, automatic_mode ? "automatic" : "single shot")
 	return TRUE
@@ -31,6 +32,7 @@
 		. += "mako_mag"
 
 /datum/action/item_action/shiptest_mako_firemode
+	parent_type = /datum/action/item_action/shiptest_rate
 	name = "Switch Mako Firing Mode"
 	desc = "Switch between single shots and automatic fire."
 
@@ -80,3 +82,15 @@
 /datum/embedding/throwing_star/shiptest_magnetic_spear
 	pain_mult = 8
 	impact_pain_mult = 15
+
+/obj/item/gun/ballistic/rocketlauncher/shiptest_pm9/update_overlays()
+	. = ..()
+	. -= "rocketlauncher_loaded"
+
+/obj/item/gun/ballistic/rocketlauncher/shiptest_pm9/update_icon_state()
+	. = ..()
+	icon_state = get_ammo() ? "rocketlauncher" : "rocketlauncher_empty"
+
+/obj/item/gun/ballistic/rocketlauncher/shiptest_hammer/update_overlays()
+	. = ..()
+	. -= "rocketlauncher_loaded"

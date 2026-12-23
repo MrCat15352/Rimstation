@@ -24,13 +24,14 @@
 /obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm
 	parent_type = /obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/production
 	abstract_type = /obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm
+	mag_display = FALSE
 	icon = 'modular_rimstation/shiptest_weapons/icons/9mm_weapons.dmi'
 	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/9mm_left.dmi'
 	righthand_file = 'modular_rimstation/shiptest_weapons/icons/9mm_right.dmi'
 
 /obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/burst_pistol
 	abstract_type = /obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/nine_mm/burst_pistol
-	actions_types = list(/datum/action/item_action/toggle_firemode)
+	actions_types = list(/datum/action/item_action/toggle_firemode/shiptest)
 	burst_size = 3
 	burst_delay = 0.1 SECONDS
 	// The native cooldown starts at the beginning of the burst.

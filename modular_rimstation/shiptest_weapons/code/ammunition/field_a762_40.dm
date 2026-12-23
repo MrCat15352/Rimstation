@@ -17,7 +17,8 @@
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
 	stamina = 0
-	speed = 0.3
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.3
 
 /obj/item/ammo_box/magazine/shiptest_stack/a762_40
 	name = "handful of 7.62x40mm CLIP rounds"
@@ -45,7 +46,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.25
+	speed = 1 / 0.25
 
 /obj/item/ammo_box/magazine/shiptest_stack/a762_40/ap
 	name = "handful of 7.62x40mm CLIP AP rounds"
@@ -73,7 +74,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.35
+	speed = 1 / 0.35
 
 /obj/item/ammo_box/magazine/shiptest_stack/a762_40/hp
 	name = "handful of 7.62x40mm CLIP HP rounds"
@@ -102,7 +103,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	speed = 1 / 0.4
 
 /obj/item/ammo_box/magazine/shiptest_stack/a762_40/rubber
 	name = "handful of 7.62x40mm CLIP rubber rounds"

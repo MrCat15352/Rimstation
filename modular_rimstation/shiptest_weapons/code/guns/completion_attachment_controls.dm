@@ -32,14 +32,19 @@
 	var/obj/item/gun/rifle = receiver
 	if(!is_type_in_typecache(rifle, allowed_rifles) || rifle.w_class < WEIGHT_CLASS_BULKY)
 		return NONE
-	if(mounted_rifle || rifle.GetComponent(/datum/component/shiptest_underbarrel_rail))
+	var/obj/item/gun/ballistic/automatic/shiptest_hydra/hydra = rifle
+	var/datum/component/seclite_attachable/rail_light = rifle.GetComponent(/datum/component/seclite_attachable)
+	if(mounted_rifle || rifle.GetComponent(/datum/component/shiptest_underbarrel_rail) || (istype(hydra) && (hydra.rail_launcher || rail_light?.light)))
 		balloon_alert(user, "rail occupied!")
 		return ITEM_INTERACT_BLOCKING
 	if(!user.is_holding(rifle) || !user.transferItemToLoc(src, rifle))
 		return ITEM_INTERACT_BLOCKING
 	mounted_rifle = rifle
 	update_socket_owner()
-	rifle.AddComponent(/datum/component/shiptest_underbarrel_rail, src)
+	var/datum/component/shiptest_underbarrel_rail/rail = rifle.AddComponent(/datum/component/shiptest_underbarrel_rail, src)
+	// Slot filtering can resolve the rail only after AddComponent has returned.
+	if(rail.cell_action)
+		rifle.grant_action_to_bearer(rail.cell_action)
 	rifle.update_appearance(UPDATE_OVERLAYS)
 	balloon_alert(user, "module mounted")
 	return ITEM_INTERACT_SUCCESS
@@ -100,19 +105,23 @@
 		return COMPONENT_INCOMPATIBLE
 	attachment = installed
 	var/obj/item/gun/rifle = parent
-	module_action = rifle.add_item_action(/datum/action/item_action/shiptest_underbarrel_control)
+	var/obj/item/gun/energy/beam = installed.module_weapon
+	if(!istype(beam) || length(beam.ammo_type) > 1)
+		module_action = rifle.add_item_action(/datum/action/item_action/shiptest_underbarrel_control)
 	detach_action = rifle.add_item_action(/datum/action/item_action/shiptest_underbarrel_detach)
 	if(istype(installed.module_weapon, /obj/item/gun/energy))
 		cell_action = rifle.add_item_action(/datum/action/item_action/shiptest_underbarrel_cell)
 	RegisterSignal(rifle, COMSIG_ATOM_EXITED, PROC_REF(on_attachment_exit))
 	RegisterSignal(rifle, COMSIG_ATOM_ITEM_INTERACTION_SECONDARY, PROC_REF(load_module))
-	RegisterSignal(rifle, list(COMSIG_ITEM_INTERACTING_WITH_ATOM_SECONDARY, COMSIG_RANGED_ITEM_INTERACTING_WITH_ATOM_SECONDARY), PROC_REF(on_secondary_fire))
+	RegisterSignals(rifle, list(COMSIG_ITEM_INTERACTING_WITH_ATOM_SECONDARY, COMSIG_RANGED_ITEM_INTERACTING_WITH_ATOM_SECONDARY), PROC_REF(on_secondary_fire))
 	RegisterSignal(rifle, COMSIG_ATOM_UPDATE_OVERLAYS, PROC_REF(add_module_overlay))
 
 /datum/component/shiptest_underbarrel_rail/Destroy()
 	var/obj/item/gun/rifle = parent
 	if(!QDELETED(rifle))
-		rifle.remove_item_action(module_action)
+		UnregisterSignal(rifle, COMSIG_ATOM_UPDATE_OVERLAYS)
+		if(module_action)
+			rifle.remove_item_action(module_action)
 		rifle.remove_item_action(detach_action)
 		if(cell_action)
 			rifle.remove_item_action(cell_action)
@@ -140,8 +149,8 @@
 	if(!icon_exists(attachment.icon, state))
 		state = attachment.icon_state
 	var/mutable_appearance/module_icon = mutable_appearance(attachment.icon, state)
-	module_icon.pixel_w = 12
-	module_icon.pixel_z = -4
+	var/obj/item/gun/rifle = parent
+	rifle.position_shiptest_module(module_icon, "rail", 1, 4)
 	overlays += module_icon
 
 /datum/component/shiptest_underbarrel_rail/proc/on_secondary_fire(datum/source, mob/living/user, atom/target, list/modifiers)
@@ -158,6 +167,8 @@
 	return ITEM_INTERACT_BLOCKING
 
 /datum/action/item_action/shiptest_underbarrel_control
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+	button_icon_state = "mod"
 	name = "Operate Underbarrel Module"
 	desc = "Cycle a ballistic module, unload a grenade or flare, change the energy mode, or drain its fuel tank."
 
@@ -166,6 +177,8 @@
 	return owner.is_holding(target) && rail?.attachment.secondary_action(owner)
 
 /datum/action/item_action/shiptest_underbarrel_cell
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+	button_icon_state = "cell"
 	name = "Remove Underbarrel Cell"
 	desc = "Eject the module's installed power cell."
 
@@ -174,6 +187,8 @@
 	return owner.is_holding(target) && rail?.attachment.remove_cell(owner)
 
 /datum/action/item_action/shiptest_underbarrel_detach
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+	button_icon_state = "detach"
 	name = "Detach Underbarrel Module"
 	desc = "Unclip the module from the weapon."
 
@@ -183,8 +198,10 @@
 		return FALSE
 	var/obj/item/shiptest_underbarrel/removing = rail.attachment
 	var/obj/item/gun/rifle = target
+	// Exited deletes this action and clears its owner synchronously.
+	var/mob/holder = owner
 	removing.forceMove(rifle.drop_location())
-	owner.put_in_hands(removing)
+	holder.put_in_hands(removing)
 	return TRUE
 
 /obj/item/shiptest_underbarrel/flare

@@ -1,3 +1,10 @@
+// The host checks its safety before firing. The embedded gun has no usable HUD.
+/obj/item/gun/energy/shiptest/support/underbarrel_egun/give_gun_safeties()
+	return
+
+/obj/item/gun/energy/shiptest/support/underbarrel_e50/give_gun_safeties()
+	return
+
 /obj/item/gun/energy/shiptest/support/underbarrel_egun
 	cell_type = /obj/item/stock_parts/power_store/cell/shiptest/standard
 	shiptest_compatible_cells = list(/obj/item/stock_parts/power_store/cell/shiptest/standard, /obj/item/stock_parts/power_store/cell/shiptest/upgraded)

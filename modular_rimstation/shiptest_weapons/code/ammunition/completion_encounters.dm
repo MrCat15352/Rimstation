@@ -4,7 +4,8 @@
 	icon_state = "ka_tracer"
 	damage = 15
 	damage_type = BRUTE
-	speed = 0.9
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.9
 	armour_penetration = 0
 	jitter = 0
 	eyeblur = 0
@@ -15,7 +16,7 @@
 	icon_state = "ice_2"
 	damage = 0
 	damage_type = BURN
-	speed = 0.8
+	speed = 1 / 0.8
 	range = 50
 	armour_penetration = 0
 	jitter = 0
@@ -28,7 +29,7 @@
 	icon_state = "chronobolt"
 	damage = 40
 	damage_type = BRUTE
-	speed = 0.8
+	speed = 1 / 0.8
 	range = 50
 	armour_penetration = 0
 	jitter = 0
@@ -41,7 +42,7 @@
 	icon_state = "ice_2"
 	damage = 10
 	damage_type = BURN
-	speed = 0.8
+	speed = 1 / 0.8
 	range = 50
 	armour_penetration = 0
 	jitter = 0
@@ -54,7 +55,7 @@
 	icon_state = "ice_2"
 	damage = 5
 	damage_type = BURN
-	speed = 0.8
+	speed = 1 / 0.8
 	range = 50
 	armour_penetration = 0
 	jitter = 0
@@ -67,7 +68,7 @@
 	icon_state = "toxin"
 	damage = 30
 	damage_type = BRUTE
-	speed = 0.8
+	speed = 1 / 0.8
 	range = 50
 	armour_penetration = 0
 	jitter = 5
@@ -79,7 +80,7 @@
 	icon_state = "crystal_shard"
 	damage = 15
 	damage_type = BRUTE
-	speed = 4
+	speed = 1 / 4
 	range = 50
 	armour_penetration = 25
 	jitter = 0
@@ -91,7 +92,7 @@
 	icon_state = "crystal_shard"
 	damage = 25
 	damage_type = BRUTE
-	speed = 3
+	speed = 1 / 3
 	range = 14
 	armour_penetration = 0
 	jitter = 0
@@ -103,7 +104,7 @@
 	icon_state = "crystal_shard"
 	damage = 6
 	damage_type = BRUTE
-	speed = 3
+	speed = 1 / 3
 	range = 2
 	armour_penetration = 0
 	jitter = 0
@@ -115,7 +116,7 @@
 	icon_state = "crystal_shard"
 	damage = 25
 	damage_type = BRUTE
-	speed = 3
+	speed = 1 / 3
 	range = 50
 	armour_penetration = 0
 	jitter = 0
@@ -126,7 +127,7 @@
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_encounters_32_32.dmi'
 	icon_state = "goo_proj"
 	damage = 15
-	speed = 0.8
+	speed = 1 / 0.8
 	range = 50
 	armour_penetration = 0
 	jitter = 0
@@ -180,7 +181,7 @@
 	icon_state = "sharplite_laser_heavy"
 	damage = 25
 	damage_type = BURN
-	speed = 0.8
+	speed = 1 / 0.8
 	range = 50
 	armour_penetration = 20
 	jitter = 0
@@ -192,7 +193,7 @@
 	icon_state = "sl_laser_heavy"
 	damage = 25
 	damage_type = BURN
-	speed = 0.8
+	speed = 1 / 0.8
 	range = 50
 	armour_penetration = 20
 	jitter = 0
@@ -204,7 +205,7 @@
 	icon_state = "sl_laser_heavy"
 	damage = 25
 	damage_type = BURN
-	speed = 0.8
+	speed = 1 / 0.8
 	range = 50
 	armour_penetration = 20
 	jitter = 0
@@ -280,4 +281,5 @@
 
 /obj/item/mod/module/shiptest_mining_bomb
 	name = "MOD mining bomb module"
-	icon_state = "mine_bomb"
+	icon = 'modular_rimstation/shiptest_weapons/icons/completion_encounters_32_32.dmi'
+	icon_state = "mine_bomb_module"

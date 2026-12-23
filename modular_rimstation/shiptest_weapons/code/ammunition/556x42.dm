@@ -74,23 +74,24 @@
 	damage = 25
 	armour_penetration = 20
 	wound_bonus = -40
-	speed = 0.3
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.3
 
 /obj/projectile/bullet/shiptest/a556_42/hp
 	name = "5.56x42mm CLIP hollow point bullet"
 	damage = 35
 	armour_penetration = 10
-	speed = 0.35
+	speed = 1 / 0.35
 
 /obj/projectile/bullet/shiptest/a556_42/ap
 	name = "5.56x42mm CLIP AP bullet"
 	damage = 22
 	armour_penetration = 40
-	speed = 0.25
+	speed = 1 / 0.25
 
 /obj/projectile/bullet/shiptest/a556_42/rubber
 	name = "5.56x42mm CLIP rubber bullet"
 	damage = 5
 	stamina = 25
 	armour_penetration = 0
-	speed = 0.4
+	speed = 1 / 0.4

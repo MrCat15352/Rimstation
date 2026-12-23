@@ -1,4 +1,5 @@
 /obj/item/gun/energy/shiptest/support/alien
+	shiptest_controls = TRUE
 	name = "alien pistol"
 	desc = "A complicated gun that fires bursts of high-intensity radiation."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -24,7 +25,7 @@
 	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/support_left_32_32.dmi'
 	righthand_file = 'modular_rimstation/shiptest_weapons/icons/support_right_32_32.dmi'
 	inhand_icon_state = "esniper"
-	worn_icon_state = "gun"
+	worn_icon_state = "esniper"
 	ammo_type = list(/obj/item/ammo_casing/energy/shiptest/support/beam_rifle/hitscan)
 	cell_type = /obj/item/stock_parts/power_store/cell/shiptest/large
 	shiptest_compatible_cells = list(/obj/item/stock_parts/power_store/cell/shiptest/large, /obj/item/stock_parts/power_store/cell/shiptest/large/empty)
@@ -61,9 +62,10 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/dueling
+	shiptest_controls = TRUE
 	name = "dueling pistol"
 	desc = "High-tech dueling pistol. Launches chaff and projectile according to preset settings."
-	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
+	icon = 'icons/obj/weapons/guns/energy.dmi'
 	icon_state = "dueling_pistol"
 	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/support_left_32_32_weapons.dmi'
 	righthand_file = 'modular_rimstation/shiptest_weapons/icons/support_right_32_32_weapons.dmi'
@@ -78,6 +80,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/dragnet
+	shiptest_controls = TRUE
 	name = "\improper DRAGnet"
 	desc = "The \"Dynamic Rapid-Apprehension of the Guilty\" net is a revolution in law enforcement technology."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_48_32.dmi'
@@ -94,6 +97,7 @@
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
 	force = 10
 	throwforce = 5
+	shot_type_fluff_overlay = FALSE
 
 /obj/item/gun/energy/shiptest/support/snare_launcher
 	name = "Energy Snare Launcher"
@@ -116,6 +120,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/floral
+	shiptest_controls = TRUE
 	name = "floral somatoray"
 	desc = "A tool that discharges controlled radiation which induces mutation in plant cells."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -127,13 +132,26 @@
 	parent_type = /obj/item/gun/energy/floragun
 	ammo_x_offset = 1
 	modifystate = TRUE
-	shaded_charge = TRUE
+	shaded_charge = FALSE
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
 	force = 10
 	throwforce = 5
+	automatic_charge_overlays = FALSE
+	charge_sections = 6
+
+// The Shiptest sprites encode both the mode and the six charge levels.
+/obj/item/gun/energy/shiptest/support/floral/update_overlays()
+	. = ..()
+	if(!cell)
+		return
+	var/obj/item/ammo_casing/energy/shot = ammo_type[select]
+	var/ratio = get_charge_ratio()
+	. += "flora_[shot.select_name]"
+	. += ratio ? "flora_charge[ratio]_[shot.select_name]" : "flora_empty"
 
 /obj/item/gun/energy/shiptest/support/gravity
+	shiptest_controls = TRUE
 	name = "one-point gravitational manipulator"
 	desc = "An experimental, multi-mode device that fires bolts of Zero-Point Energy, causing local distortions in gravity. Requires an anomaly core to function."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -151,6 +169,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/mini_crossbow
+	shiptest_controls = TRUE
 	name = "mini energy crossbow"
 	desc = "A weapon favored by syndicate stealth specialists."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -167,6 +186,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/crossbow
+	shiptest_controls = TRUE
 	name = "energy crossbow"
 	desc = "A reverse engineered weapon using syndicate technology."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -183,6 +203,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/kinetic
+	shiptest_controls = TRUE
 	name = "kinetic accelerator"
 	desc = "A self recharging, ranged self-defense and rock pulverizing tool that does increased damage in low pressure. EXOCOM does not condone use of this weapon against other sentient life."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -199,6 +220,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/proto_kinetic
+	shiptest_controls = TRUE
 	recharge_time = 1 SECONDS
 	name = "proto-kinetic accelerator"
 	desc = "A self-recharging concussive blast mining tool, heavily used by N+S Logistics's Mining Corps both for extracting minerals and dealing with unruly locals. Makosso Technologies's prototype line was produced with top-of-the-line cooling mechanisms. "
@@ -216,6 +238,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/laser_gatling
+	shiptest_controls = TRUE
 	name = "laser gatling gun"
 	desc = "An advanced laser cannon with an incredible rate of fire. Requires a bulky backpack power source to use."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -297,6 +320,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/plasma_cutter
+	shiptest_controls = TRUE
 	name = "plasma cutter"
 	desc = "An engineering tool capable of expelling concentrated plasma bursts. You could use it to cut limbs off xenos! Or, you know, cut through walls."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -313,6 +337,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/plasma_cutter_advanced
+	shiptest_controls = TRUE
 	name = "advanced plasma cutter"
 	desc = "An engineering tool capable of expelling concentrated plasma bursts. You could use it to cut limbs off xenos! Or, you know, cut through walls."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -354,6 +379,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/temperature
+	shiptest_controls = TRUE
 	name = "temperature gun"
 	desc = "A gun that changes temperatures."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -370,6 +396,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/temperature_security
+	shiptest_controls = TRUE
 	name = "security temperature gun"
 	desc = "A weapon that can only be used to its full potential by the truly robust."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -386,6 +413,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/tesla_cannon
+	shiptest_controls = TRUE
 	name = "tesla cannon"
 	desc = "A gun that shoots balls of \"tesla\", whatever that is."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -404,6 +432,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/wormhole
+	shiptest_controls = TRUE
 	name = "bluespace wormhole projector"
 	desc = "A projector that emits high density quantum-coupled bluespace beams."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -421,6 +450,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/redtag
+	shiptest_controls = TRUE
 	name = "laser tag gun"
 	desc = "A retro laser gun modified to fire harmless beams red of light. Sound effects included!"
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -439,6 +469,7 @@
 	throwforce = 5
 
 /obj/item/gun/energy/shiptest/support/bluetag
+	shiptest_controls = TRUE
 	name = "laser tag gun"
 	desc = "A retro laser gun modified to fire harmless blue beams of light. Sound effects included!"
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'

@@ -1,4 +1,5 @@
 /obj/item/gun/ballistic/automatic/shiptest_sporter
+	shiptest_controls = TRUE
 	name = "Model 12 \"Sporter\""
 	desc = "An extremely popular target shooting rifle produced by Serene Outdoors. Inexpensive, widely available, and produced in massive numbers, the Sporter is also popular for hunting small game and ground birds. Chambered in .22 LR."
 	desc_controls = "Use in hand to grip with two hands. Right-click in hand to cycle the bolt. Use Aim while gripping with both hands."
@@ -154,7 +155,7 @@
 	icon_state = "larker"
 	inhand_icon_state = "larker"
 	worn_icon_state = "larker"
-	actions_types = list(/datum/action/item_action/toggle_firemode)
+	actions_types = list(/datum/action/item_action/toggle_firemode/shiptest)
 	burst_fire_selection = TRUE
 	burst_size = 3
 	burst_delay = 0.6
@@ -165,6 +166,8 @@
 	wear_maximum = 1200
 
 /obj/item/gun/ballistic/automatic/shiptest_sporter/larker/burst_select()
+	if(firing_burst)
+		return
 	. = ..()
 	if(!burst_fire_selection)
 		fire_delay = 0.4 SECONDS

@@ -88,6 +88,12 @@
 	if(!toggle_safety_action)
 		return
 
+	var/obj/item/gun/gun = parent
+	if(gun.shiptest_controls)
+		toggle_safety_action.button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+		toggle_safety_action.button_icon_state = safety_currently_on ? "safe" : "live"
+		toggle_safety_action.build_all_button_icons(UPDATE_BUTTON_ICON)
+		return
 	toggle_safety_action.button_icon_state = "safety_[safety_currently_on ? "on" : "off"]"
 	toggle_safety_action.build_all_button_icons()
 

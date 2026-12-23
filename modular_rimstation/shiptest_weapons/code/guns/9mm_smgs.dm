@@ -32,10 +32,11 @@
 	desc = "An outdated police carbine based on an old design originating from earth, Solar Federation. Modified by early Nanotrasen and used as an uncommon security SMG. It's also popular among pirates. Chambered in 9x18mm."
 	icon_state = "vector"
 	inhand_icon_state = "vector"
-	worn_icon = null
+	worn_icon = 'modular_rimstation/shiptest_weapons/icons/carried_back.dmi'
 	accepted_magazine_type = /obj/item/ammo_box/magazine/shiptest_c9mm/expedition
 	fire_sound = 'modular_rimstation/shiptest_weapons/sound/vector_fire.ogg'
 	empty_indicator = TRUE
+	worn_icon_state = "vector"
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/vector/no_mag
 	spawnwithmagazine = FALSE
@@ -79,7 +80,9 @@
 	bolt_type = BOLT_TYPE_OPEN
 	w_class = WEIGHT_CLASS_NORMAL
 	slot_flags = ITEM_SLOT_BELT
-	actions_types = list(/datum/action/item_action/shiptest_spitter_stock)
+	stock_art = "spitter_stock"
+	stock_icon_override = 'modular_rimstation/shiptest_weapons/icons/frontier_automatic.dmi'
+	stock_x = -22
 	starts_automatic = TRUE
 	fire_delay = 0.1 SECONDS
 	spread = 35
@@ -100,36 +103,3 @@
 	eject_sound = 'modular_rimstation/shiptest_weapons/sound/spitter_unload.ogg'
 	eject_empty_sound = 'modular_rimstation/shiptest_weapons/sound/spitter_unload.ogg'
 	eject_sound_vary = FALSE
-
-/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/spitter/update_overlays()
-	. = ..()
-	var/mutable_appearance/stock = mutable_appearance(icon, stock_extended ? "spitter_stock-on-attached" : "spitter_stock-attached")
-	stock.pixel_w = -22
-	stock.pixel_z = 18
-	. += stock
-
-/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/spitter/proc/toggle_stock(mob/user)
-	if(!user.is_holding(src))
-		return FALSE
-	stock_extended = !stock_extended
-	update_weight_class(initial(w_class) + stock_extended)
-	wielded_spread = initial(wielded_spread) - (stock_extended ? 5 : 0)
-	wielded_recoil = initial(wielded_recoil) - (stock_extended ? 2 : 0)
-	wield_delay = max(0, initial(wield_delay) - (stock_extended ? 0.4 SECONDS : 0))
-	grip_slowdown = initial(grip_slowdown) + (stock_extended ? 0.1 : 0)
-	if(HAS_TRAIT(src, TRAIT_WIELDED))
-		if(wield_timer)
-			deltimer(wield_timer)
-		start_grip(src, user)
-	balloon_alert(user, stock_extended ? "stock unfolded" : "stock folded")
-	playsound(src, 'sound/items/weapons/empty.ogg', 100, TRUE)
-	update_appearance()
-	return TRUE
-
-/datum/action/item_action/shiptest_spitter_stock
-	name = "Toggle Stock"
-	desc = "Fold or unfold the Spitter's stock."
-
-/datum/action/item_action/shiptest_spitter_stock/do_effect(trigger_flags)
-	var/obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/spitter/spitter = target
-	return spitter.toggle_stock(owner)

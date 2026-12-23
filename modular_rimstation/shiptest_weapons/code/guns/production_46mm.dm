@@ -71,8 +71,6 @@
 	fire_delay = 0.13 SECONDS
 	wielded_spread = 8
 	stock_art = "resolution_stock"
-	stock_x = 0
-	stock_y = 18
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/resolution/no_mag
 	spawnwithmagazine = FALSE
@@ -158,7 +156,7 @@
 	wear_rate = 1.6
 	stock_art = "skm-carbine-stock"
 	stock_x = -6
-	stock_y = 20
+	stock_y = 2
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/skm24v/no_mag
 	spawnwithmagazine = FALSE

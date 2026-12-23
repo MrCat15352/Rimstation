@@ -52,6 +52,14 @@
 		energy_gun.cell = battery
 		energy_gun.chambered = null
 		energy_gun.recharge_newshot(TRUE)
+	var/datum/action/item_action/shiptest_remove_cell/action = locate() in gun.actions
+	if(action)
+		gun.grant_action_to_bearer(action)
+	if(isgun(handling_gun) && !QDELETED(handling_gun))
+		var/obj/item/gun/host = handling_gun
+		for(var/datum/action/item_action/control in host.actions)
+			if(istype(control, /datum/action/item_action/shiptest_underbarrel_cell) || istype(control, /datum/action/item_action/shiptest_e40_cell))
+				host.grant_action_to_bearer(control)
 	gun.update_appearance()
 
 /datum/component/shiptest_cell_socket/proc/check_battery_location()
@@ -97,6 +105,8 @@
 	return ITEM_INTERACT_SUCCESS
 
 /datum/action/item_action/shiptest_remove_cell
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+	button_icon_state = "cell"
 	name = "Remove Power Cell"
 	desc = "Eject the installed weapon cell."
 

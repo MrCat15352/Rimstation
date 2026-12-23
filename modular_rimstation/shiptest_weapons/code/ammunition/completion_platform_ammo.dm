@@ -5,7 +5,8 @@
 	damage = 15
 	armour_penetration = -20
 	range = 50
-	speed = 0.8
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.8
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -28,7 +29,7 @@
 	damage = 15
 	armour_penetration = -5
 	range = 50
-	speed = 0.8
+	speed = 1 / 0.8
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -51,7 +52,7 @@
 	damage = 40
 	armour_penetration = -5
 	range = 50
-	speed = 0.8
+	speed = 1 / 0.8
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -74,7 +75,7 @@
 	damage = 5
 	armour_penetration = 0
 	range = 50
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -95,7 +96,7 @@
 	damage = 60
 	armour_penetration = 0
 	range = 50
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -116,7 +117,7 @@
 	damage = 15
 	armour_penetration = 50
 	range = 50
-	speed = 0.8
+	speed = 1 / 0.8
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -139,7 +140,7 @@
 	damage = 20
 	armour_penetration = 0
 	range = 50
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -160,7 +161,7 @@
 	damage = 60
 	armour_penetration = 0
 	range = 50
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -181,7 +182,7 @@
 	damage = 20
 	armour_penetration = 0
 	range = 50
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -202,7 +203,7 @@
 	damage = 40
 	armour_penetration = -5
 	range = 50
-	speed = 0.4
+	speed = 1 / 0.4
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -225,7 +226,7 @@
 	damage = 10
 	armour_penetration = 50
 	range = 50
-	speed = 0.2
+	speed = 1 / 0.2
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -247,7 +248,7 @@
 	damage = 40
 	armour_penetration = -5
 	range = 50
-	speed = 0.4
+	speed = 1 / 0.4
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -270,7 +271,7 @@
 	damage = 15
 	armour_penetration = -20
 	range = 50
-	speed = 0.4
+	speed = 1 / 0.4
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -293,7 +294,7 @@
 	damage = 15
 	armour_penetration = -5
 	range = 50
-	speed = 0.4
+	speed = 1 / 0.4
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -316,7 +317,7 @@
 	damage = 40
 	armour_penetration = 20
 	range = 50
-	speed = 0.8
+	speed = 1 / 0.8
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -339,7 +340,7 @@
 	damage = 40
 	armour_penetration = -5
 	range = 50
-	speed = 0.4
+	speed = 1 / 0.4
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -458,7 +459,7 @@
 	damage = 25
 	armour_penetration = 0
 	range = 50
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -479,7 +480,7 @@
 	damage = 25
 	armour_penetration = 40
 	range = 50
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -500,7 +501,7 @@
 	damage = 24
 	armour_penetration = -20
 	range = 50
-	speed = 0.5
+	speed = 1 / 0.5
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -521,7 +522,7 @@
 	damage = 40
 	armour_penetration = 0
 	range = 50
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -540,7 +541,7 @@
 	damage = 20
 	armour_penetration = 0
 	range = 5
-	speed = 0.8
+	speed = 1 / 0.8
 	ricochets_max = 0
 	ricochet_chance = 0
 	stamina = 0
@@ -560,7 +561,7 @@
 	damage = 10
 	armour_penetration = 0
 	range = 9
-	speed = 0.8
+	speed = 1 / 0.8
 	ricochets_max = 0
 	ricochet_chance = 0
 	stamina = 0
@@ -580,7 +581,7 @@
 	damage = 40
 	armour_penetration = -5
 	range = 50
-	speed = 0.8
+	speed = 1 / 0.8
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -603,7 +604,7 @@
 	damage = 15
 	armour_penetration = 0
 	range = 50
-	speed = 0.8
+	speed = 1 / 0.8
 	ricochets_max = 0
 	ricochet_chance = 0
 	stamina = 0

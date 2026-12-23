@@ -76,8 +76,6 @@
 	empty_indicator = FALSE
 	stock_icon_override = 'modular_rimstation/shiptest_weapons/icons/field_stock.dmi'
 	stock_art = "sidewinder_stock"
-	stock_x = -6
-	stock_y = 20
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/sidewinder/no_mag
 	spawnwithmagazine = FALSE

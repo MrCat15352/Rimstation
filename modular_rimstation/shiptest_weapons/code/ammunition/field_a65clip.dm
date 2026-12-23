@@ -17,7 +17,8 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.2
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.2
 
 /obj/item/ammo_box/magazine/shiptest_stack/a65clip
 	name = "handful of 6.5mm CLIP rounds"
@@ -48,7 +49,7 @@
 	ricochet_decay_damage = 0.5
 	shrapnel_type = /obj/item/shrapnel/bullet/shiptest_tracker/a65clip
 	embed_type = /datum/embedding/bullet/shiptest_tracker
-	speed = 0.2
+	speed = 1 / 0.2
 
 /obj/item/ammo_box/magazine/shiptest_stack/a65clip/trac
 	name = "handful of 6.5mm CLIP tracker"

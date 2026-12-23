@@ -29,7 +29,8 @@
 /obj/projectile/bullet/shiptest_cy_sweet
 	name = "CY-SWEET disruptor round"
 	damage = 5
-	speed = 1.2
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 1.2
 
 /obj/projectile/bullet/shiptest_cy_sweet/on_hit(atom/target, blocked, pierce_hit)
 	. = ..()
@@ -181,6 +182,7 @@
 		current_location.hotspot_expose(850, CELL_VOLUME)
 
 /obj/projectile/hallucination/shiptest_taser
+	parent_type = /obj/projectile/hallucination/disabler
 	name = "electrode"
 	icon_state = "spark"
 
@@ -266,25 +268,34 @@
 	var/aim_ready = FALSE
 	var/aimed_release = FALSE
 
-/obj/item/gun/energy/shiptest/support/particle_rifle/Initialize(mapload, spawn_without_cell = FALSE)
+/obj/item/gun/energy/shiptest/support/particle_rifle/on_shiptest_drop(datum/source, mob/user)
+	SIGNAL_HANDLER
 	. = ..()
-	RegisterSignal(src, COMSIG_ITEM_EQUIPPED, PROC_REF(watch_aiming_input))
-	RegisterSignal(src, COMSIG_ITEM_DROPPED, PROC_REF(stop_aiming_input))
+	stop_aiming_input()
 
 /obj/item/gun/energy/shiptest/support/particle_rifle/Destroy()
 	stop_aiming_input()
 	return ..()
 
-/obj/item/gun/energy/shiptest/support/particle_rifle/proc/watch_aiming_input(datum/source, mob/user, slot)
+/obj/item/gun/energy/shiptest/support/particle_rifle/on_shiptest_equip(datum/source, mob/user, slot)
 	SIGNAL_HANDLER
+	. = ..()
+	if(!(slot & ITEM_SLOT_HANDS))
+		stop_aiming_input()
+		return
 	if(!user.is_holding(src) || !user.client || user.client == aiming_client)
 		return
 	stop_aiming_input()
 	aiming_client = user.client
 	aiming_user = user
 	RegisterSignal(aiming_client, COMSIG_CLIENT_MOUSEDOWN, PROC_REF(on_aim_pressed))
-	RegisterSignal(user, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_SWAP_HANDS), PROC_REF(cancel_aim))
+	RegisterSignal(user, COMSIG_MOVABLE_MOVED, PROC_REF(cancel_aim))
 	RegisterSignal(user, COMSIG_MOB_LOGOUT, PROC_REF(stop_aiming_input))
+
+/obj/item/gun/energy/shiptest/support/particle_rifle/on_shiptest_swap(mob/user, obj/item/current, obj/item/previous)
+	SIGNAL_HANDLER
+	cancel_aim()
+	return ..()
 
 /obj/item/gun/energy/shiptest/support/particle_rifle/proc/stop_aiming_input()
 	SIGNAL_HANDLER
@@ -292,7 +303,7 @@
 	if(aiming_client)
 		UnregisterSignal(aiming_client, COMSIG_CLIENT_MOUSEDOWN)
 	if(aiming_user)
-		UnregisterSignal(aiming_user, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_SWAP_HANDS, COMSIG_MOB_LOGOUT))
+		UnregisterSignal(aiming_user, list(COMSIG_MOVABLE_MOVED, COMSIG_MOB_LOGOUT))
 	aiming_client = null
 	aiming_user = null
 

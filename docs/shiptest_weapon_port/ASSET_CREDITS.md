@@ -92,7 +92,7 @@
 
 Аудиофайлы сверены побайтно.
 
-- `mod_celadon/_storage_sounds/sound/gun/` — `g36.ogg`, `g36sh.ogg`, `morita1.ogg`, `shot_hozizonx.ogg`
+- `mod_celadon/_storage_sounds/sound/gun/` — `g36.ogg` (в модуле `g36.wav`, исходный PCM RIFF без перекодирования), `g36sh.ogg`, `morita1.ogg`, `shot_hozizonx.ogg`
 - `sound/weapons/` — `resonator_blast.ogg`
 - `sound/weapons/gun/general/` — `bolt_drop.ogg`, `grenade_launch.ogg`, `heavy_shot_suppressed.ogg`, `rocket_launch.ogg`, `rocket_load.ogg`
 - `sound/weapons/gun/hmg/` — `shredder.ogg`, `shredder_cocked_alt.ogg`, `shredder_reload.ogg`, `shredder_unload.ogg`
@@ -269,3 +269,18 @@
 - `sound/turret9mm.ogg` — `mod_celadon/_storage_sounds/sound/gun/turret9mm.ogg`
 - `sound/uzi.ogg` — `sound/weapons/gun/smg/uzi.ogg`
 - `sound/vector_fire.ogg` — `sound/weapons/gun/smg/vector_fire.ogg`
+
+## Восстановленные состояния и интерфейс
+
+Кадры ниже взяты из той же ревизии `e0075656113f28277bfbbfde2da60f78311757f6`. У существующих состояний сохранены пиксели, направления, порядок и задержки. Путь донора указан относительно `icons/`.
+
+| DMI модуля | Исходный файл | Добавленные состояния |
+|---|---|---|
+| `completion_left_32_32`, `completion_right_32_32` | `obj/guns/manufacturer/scarborough/lefthand.dmi`, `righthand.dmi` | `mako` |
+| `completion_left_32_32`, `completion_right_32_32` | `mob/inhands/weapons/guns_lefthand.dmi`, `guns_righthand.dmi` | `buster`, `speargun`, `riotgun` |
+| `completion_worn_32_32` | `obj/guns/manufacturer/scarborough/onmob.dmi` | `mako` |
+| `completion_remaining_loaders_32_32` | `obj/ammunition/ammo.dmi` | `300m-0`–`300m-4`, `claris-sl-0` |
+| `completion_platform_projectiles_32_32` | `obj/projectiles.dmi` | `sharplite_laser_light`, `pulse1_bl`, `cursehand1` |
+| `completion_encounters_32_32` | `obj/clothing/modsuit/mod_modules.dmi` | `mine_bomb` под именем `mine_bomb_module`, чтобы сохранить одноимённый снаряд |
+| `carried_back` | Адаптация спрайтов из `9mm_weapons.dmi`, `ballistic_models_small.dmi`, `ballistic_models.dmi`, `electromagnetic_weapons_48_32.dmi` модуля с дорисованными боковыми видами | `vector`, `saber`, `brazilpistol`, `gauss` |
+| `weapon_actions` | Оригинальная пиксельная графика для интерфейса Rimstation | 21 состояние, перечень в [отчёте](../../WEAPON_AUDIT.md) |

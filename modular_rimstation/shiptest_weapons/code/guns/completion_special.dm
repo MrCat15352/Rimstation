@@ -22,10 +22,13 @@
 	name = "Energy Cannon"
 
 /obj/item/gun/blastcannon/shiptest_debug
+	shiptest_controls = TRUE
+	inhand_y_dimension = 64
 	debug_power = 80
 	bombcheck = FALSE
 
 /obj/item/gun/energy/laser/instakill/shiptest
+	shiptest_controls = TRUE
 	name = "instakill rifle"
 	desc = "A specialized ASMD laser-rifle, capable of flat-out disintegrating most targets in a single hit."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_special_weapons_32_32.dmi'
@@ -79,6 +82,9 @@
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_mecha_railgun_32_32.dmi'
 
 /obj/item/gun/ballistic/shotgun/shiptest_blasting_hammer
+	shiptest_controls = TRUE
+	inhand_x_dimension = 32
+	inhand_y_dimension = 32
 	name = "blasting hammer"
 	desc = "A heavily modified breaching hammer with what appears to be some kind of makeshift loading mechanism bolted on. A brutishly powerful tool for breaking both hull and heads. Loads 12g blanks as propellent to increase it's already impressive destructive power."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_special_weapons_32_32.dmi'
@@ -119,6 +125,7 @@
 	fire_sound = 'modular_rimstation/shiptest_weapons/sound/brimstone.ogg'
 
 /obj/item/gun/energy/shiptest_chrono
+	shiptest_controls = TRUE
 	name = "T.E.D. Projection Apparatus"
 	desc = "It's as if they never existed in the first place."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_special_weapons_32_32.dmi'

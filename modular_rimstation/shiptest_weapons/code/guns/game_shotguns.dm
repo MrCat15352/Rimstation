@@ -181,6 +181,7 @@
 	spawnwithmagazine = FALSE
 
 /obj/item/gun/ballistic/rocketlauncher/shiptest_hammer
+	shiptest_controls = TRUE
 	name = "\improper Hammer"
 	desc = "A disposable rocket-propelled grenade launcher loaded with a standard HE shell."
 	icon = 'modular_rimstation/shiptest_weapons/icons/game_weapons_48_32.dmi'
@@ -835,7 +836,7 @@
 	name = "improvised shotgun"
 	desc = "A length of pipe and miscellaneous bits of scrap fashioned into a rudimentary single-shot shotgun."
 	icon = 'modular_rimstation/shiptest_weapons/icons/game_weapons_48_32.dmi'
-	icon_state = "ishotgun_sawn"
+	icon_state = "ishotgun"
 	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/game_left_32_32.dmi'
 	righthand_file = 'modular_rimstation/shiptest_weapons/icons/game_right_32_32.dmi'
 	inhand_icon_state = "ishotgun_sawn"
@@ -955,7 +956,7 @@
 	load_sound = 'modular_rimstation/shiptest_weapons/sound/insert_shell.ogg'
 	bolt_drop_sound = 'modular_rimstation/shiptest_weapons/sound/dbshotgun_close.ogg'
 	bolt_type = BOLT_TYPE_NO_BOLT
-	actions_types = list(/datum/action/item_action/toggle_firemode)
+	actions_types = list(/datum/action/item_action/toggle_firemode/shiptest)
 	burst_size = 1
 	burst_fire_selection = FALSE
 	burst_delay = 0.05 SECONDS

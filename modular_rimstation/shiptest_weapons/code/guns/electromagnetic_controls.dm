@@ -43,7 +43,7 @@
 /obj/item/gun/energy/shiptest/wasp/update_overlays()
 	. = ..()
 	var/mutable_appearance/stock = mutable_appearance('modular_rimstation/shiptest_weapons/icons/electromagnetic_wasp_stock.dmi', wasp_stock_deployed ? "wasp_stock-on-attached" : "wasp_stock-attached")
-	stock.pixel_w = wasp_stock_deployed ? 7 : -9
+	stock.pixel_w = wasp_stock_deployed ? -32 : -16
 	. += stock
 
 /obj/item/gun/energy/shiptest/wasp/proc/toggle_wasp_stock(mob/user)
@@ -62,6 +62,8 @@
 	return TRUE
 
 /datum/action/item_action/shiptest_wasp_stock
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+	button_icon_state = "stock"
 	name = "Toggle Stock"
 	desc = "Fold or unfold the Wasp's stock."
 

@@ -112,6 +112,10 @@
 
 /obj/item/gun/energy/minigun/Destroy()
 	if(!QDELETED(ammo_pack))
+		// A holstered gun is also in the pack's contents. Don't let its
+		// /atom/movable/Destroy() try to delete this gun a second time.
+		if(loc == ammo_pack)
+			moveToNullspace()
 		qdel(ammo_pack)
 	ammo_pack = null
 	return ..()
@@ -121,6 +125,8 @@
 
 /obj/item/gun/energy/minigun/dropped(mob/user)
 	SHOULD_CALL_PARENT(FALSE)
+	if(shiptest_controls)
+		..() // Clear the held gun's actions and hand swap handler before holstering.
 	if(ammo_pack)
 		ammo_pack.attach_gun(user)
 	else

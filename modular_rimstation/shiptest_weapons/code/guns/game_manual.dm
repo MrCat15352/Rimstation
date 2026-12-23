@@ -98,7 +98,7 @@
 		var/state = "[gun.icon_state]_mag_[gun.magazine.base_icon_state]"
 		if(icon_exists(gun.icon, state))
 			new_overlays += state
-	if(gun.shiptest_manual_bolt_overlay && gun.bolt_locked)
+	if(gun.shiptest_manual_bolt_overlay && gun.bolt_locked && icon_exists(gun.icon, "[gun.icon_state]_bolt"))
 		new_overlays += "[gun.icon_state]_bolt"
 
 /datum/movespeed_modifier/shiptest_manual_grip
@@ -114,6 +114,7 @@
 	return user.get_active_held_item() == gun && HAS_TRAIT(gun, TRAIT_WIELDED) && !grip?.grip_timer
 
 /obj/item/gun/ballistic/revolver/shiptest_service
+	shiptest_controls = TRUE
 	abstract_type = /obj/item/gun/ballistic/revolver/shiptest_service
 	semi_auto = TRUE
 	mag_display = FALSE
@@ -121,6 +122,7 @@
 	min_recoil = 0
 	var/shiptest_single_action = FALSE
 	var/shiptest_hammer_cocked = FALSE
+	worn_icon_state = "gun"
 
 /obj/item/gun/ballistic/revolver/shiptest_service/Initialize(mapload, spawn_without_magazine = FALSE)
 	use_shiptest_empty_feed(spawn_without_magazine)
@@ -188,6 +190,7 @@
 	return gun.cock_shiptest_hammer(owner)
 
 /obj/item/gun/ballistic/rifle/shiptest_manual
+	shiptest_controls = TRUE
 	abstract_type = /obj/item/gun/ballistic/rifle/shiptest_manual
 	min_recoil = 0
 	show_bolt_icon = FALSE
@@ -223,6 +226,7 @@
 		icon_state = "[base_icon_state]_sawn"
 
 /obj/item/gun/ballistic/shotgun/shiptest_pump
+	shiptest_controls = TRUE
 	abstract_type = /obj/item/gun/ballistic/shotgun/shiptest_pump
 	min_recoil = 0
 
@@ -266,11 +270,13 @@
 		icon_state = "[base_icon_state]_sawn"
 
 /obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_break
+	shiptest_controls = TRUE
 	abstract_type = /obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_break
 	min_recoil = 0
 	var/shiptest_break_open_art = FALSE
 
 /obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_break/Initialize(mapload, spawn_without_magazine = FALSE)
+	base_icon_state = initial(icon_state)
 	use_shiptest_empty_feed(spawn_without_magazine)
 	. = ..()
 	install_shiptest_manual_handling()

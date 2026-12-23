@@ -17,7 +17,8 @@
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
 	stamina = 0
-	speed = 0.3
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.3
 
 /obj/item/ammo_box/magazine/shiptest_stack/a8_50r
 	name = "handful of 8x50mmR rounds"
@@ -45,7 +46,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.35
+	speed = 1 / 0.35
 
 /obj/item/ammo_box/magazine/shiptest_stack/a8_50r/hp
 	name = "handful of 8x50mmR hollow point rounds"
@@ -75,7 +76,7 @@
 	ricochet_auto_aim_angle = 40
 	ricochet_incidence_leeway = 50
 	ricochet_decay_damage = 1
-	speed = 0.25
+	speed = 1 / 0.25
 
 /obj/item/ammo_box/magazine/shiptest_stack/a8_50r/match
 	name = "handful of 8x50mmR match rounds"
@@ -105,7 +106,7 @@
 	ricochet_decay_damage = 0.5
 	shrapnel_type = /obj/item/shrapnel/bullet/shiptest_tracker/a8_50r
 	embed_type = /datum/embedding/bullet/shiptest_tracker
-	speed = 0.3
+	speed = 1 / 0.3
 
 /obj/item/ammo_box/magazine/shiptest_stack/a8_50r/trac
 	name = "handful of 8x50mmR tracker casing"

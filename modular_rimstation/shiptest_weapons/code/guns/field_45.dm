@@ -156,7 +156,7 @@
 	bolt_type = BOLT_TYPE_STANDARD
 	manual_bolt_hold_open = FALSE
 	starts_automatic = FALSE
-	actions_types = list(/datum/action/item_action/toggle_firemode)
+	actions_types = list(/datum/action/item_action/toggle_firemode/shiptest)
 	burst_size = 4
 	burst_delay = 0.8
 	fire_sound = 'modular_rimstation/shiptest_weapons/sound/cobra.ogg'

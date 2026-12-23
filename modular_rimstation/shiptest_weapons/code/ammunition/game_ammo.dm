@@ -23,7 +23,8 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.4
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c38
@@ -55,7 +56,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.45
+	speed = 1 / 0.45
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c38/surplus
@@ -89,7 +90,7 @@
 	ricochet_auto_aim_angle = 40
 	ricochet_incidence_leeway = 50
 	ricochet_decay_damage = 1
-	speed = 0.35
+	speed = 1 / 0.35
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c38/match
@@ -123,7 +124,7 @@
 	ricochet_chance = 130
 	ricochet_incidence_leeway = 70
 	ricochet_decay_damage = 0.8
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c38/match/bouncy
@@ -156,7 +157,7 @@
 	ricochets_max = 0
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	speed = 1 / 0.4
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c38/dumdum
@@ -188,7 +189,7 @@
 	ricochets_max = 0
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	speed = 1 / 0.4
 	shrapnel_type = /obj/item/shrapnel/bullet/shiptest_tracker/c38
 	embed_type = /datum/embedding/bullet/shiptest_tracker
 	damage_type = BRUTE
@@ -223,7 +224,7 @@
 	ricochets_max = 0
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	speed = 1 / 0.4
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c38/hotshot
@@ -256,7 +257,7 @@
 	ricochets_max = 0
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	speed = 1 / 0.4
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c38/iceblox
@@ -288,7 +289,7 @@
 	ricochets_max = 0
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	speed = 1 / 0.4
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c38/ashwine
@@ -320,7 +321,7 @@
 	ricochets_max = 0
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	speed = 1 / 0.4
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c38/shock
@@ -352,7 +353,7 @@
 	ricochets_max = 0
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	speed = 1 / 0.4
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c38/force
@@ -388,7 +389,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	speed = 1 / 0.4
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a4570
@@ -422,7 +423,7 @@
 	ricochet_auto_aim_angle = 50
 	ricochet_incidence_leeway = 0
 	ricochet_decay_damage = 0.5
-	speed = 0.35
+	speed = 1 / 0.35
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a4570/match
@@ -454,7 +455,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.45
+	speed = 1 / 0.45
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a4570/hp
@@ -486,7 +487,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	speed = 1 / 0.4
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a4570/explosive
@@ -523,7 +524,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.3
+	speed = 1 / 0.3
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a300
@@ -556,7 +557,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.3
+	speed = 1 / 0.3
 	shrapnel_type = /obj/item/shrapnel/bullet/shiptest_tracker/a300
 	embed_type = /datum/embedding/bullet/shiptest_tracker
 	damage_type = BRUTE
@@ -595,7 +596,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.2
+	speed = 1 / 0.2
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a858
@@ -628,7 +629,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.2
+	speed = 1 / 0.2
 	shrapnel_type = /obj/item/shrapnel/bullet/shiptest_tracker/a858
 	embed_type = /datum/embedding/bullet/shiptest_tracker
 	damage_type = BRUTE
@@ -668,7 +669,7 @@
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
 	knockdown = 50
-	speed = 0.2
+	speed = 1 / 0.2
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/p50
@@ -702,7 +703,7 @@
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
 	knockdown = 0
-	speed = 0.2
+	speed = 1 / 0.2
 	dismemberment = 0
 	damage_type = BRUTE
 
@@ -736,7 +737,7 @@
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
 	knockdown = 0
-	speed = 0.2
+	speed = 1 / 0.2
 	shrapnel_type = null
 	embed_type = null
 	damage_type = BRUTE
@@ -774,7 +775,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.3
+	speed = 1 / 0.3
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a556_45
@@ -806,7 +807,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.3
+	speed = 1 / 0.3
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a556_45/a856
@@ -838,7 +839,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.3
+	speed = 1 / 0.3
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a556_45/m903
@@ -870,7 +871,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.3
+	speed = 1 / 0.3
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a556_45/surplus
@@ -906,7 +907,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a410
@@ -938,7 +939,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a410/a410_slug
@@ -971,7 +972,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/a410/a410_flechette
@@ -1006,7 +1007,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.3
+	speed = 1 / 0.3
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c556mm
@@ -1037,7 +1038,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.35
+	speed = 1 / 0.35
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c556mm/surplus
@@ -1069,7 +1070,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.25
+	speed = 1 / 0.25
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c556mm/ap
@@ -1101,7 +1102,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.35
+	speed = 1 / 0.35
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c556mm/hp
@@ -1134,7 +1135,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	speed = 1 / 0.4
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c556mm/rubbershot
@@ -1170,7 +1171,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.3
+	speed = 1 / 0.3
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/c47x33mm
@@ -1206,7 +1207,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun
@@ -1238,7 +1239,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/buckshot
@@ -1272,7 +1273,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/beanbag
@@ -1306,7 +1307,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/rubbershot
@@ -1339,7 +1340,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/incendiary
@@ -1372,7 +1373,7 @@
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
 	range = 1
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 	stamina = 0
 	shrapnel_type = null
@@ -1407,7 +1408,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/improvised
@@ -1439,7 +1440,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/incapacitate
@@ -1473,7 +1474,7 @@
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
 	range = 7
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/stunslug
@@ -1506,7 +1507,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/dragonsbreath
@@ -1540,7 +1541,7 @@
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
 	knockdown = 80
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/meteorslug
@@ -1573,7 +1574,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/frag12
@@ -1629,7 +1630,7 @@
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
-	speed = 0.3
+	speed = 1 / 0.3
 	damage_type = BURN
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/laserscatter
@@ -1691,7 +1692,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/buckshot/twobore
@@ -1723,7 +1724,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BRUTE
 
 /obj/item/ammo_box/magazine/shiptest_stack/shotgun/bof

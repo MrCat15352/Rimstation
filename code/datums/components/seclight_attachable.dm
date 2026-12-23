@@ -133,7 +133,9 @@
 
 	// Make a new toggle light item action for our parent
 	var/obj/item/item_parent = parent
-	var/datum/action/item_action/toggle_seclight/toggle_action = item_parent.add_item_action(/datum/action/item_action/toggle_seclight)
+	var/obj/item/gun/gun = item_parent
+	var/action_path = istype(gun) && gun.shiptest_controls ? /datum/action/item_action/toggle_seclight/shiptest : /datum/action/item_action/toggle_seclight
+	var/datum/action/item_action/toggle_seclight/toggle_action = item_parent.add_item_action(action_path)
 	toggle_action_ref = WEAKREF(toggle_action)
 
 	update_light()
@@ -170,6 +172,9 @@
 /datum/component/seclite_attachable/proc/update_light()
 	var/obj/item/item_parent = parent
 	item_parent.update_appearance()
+	var/datum/action/item_action/toggle_seclight/shiptest/action = toggle_action_ref?.resolve()
+	if(istype(action))
+		action.button_icon_state = light?.light_on ? "lit" : "light"
 	item_parent.update_item_action_buttons()
 
 /// Signal proc for [COMSIG_ATOM_EXITED] that handles our light being removed or deleted from our parent.

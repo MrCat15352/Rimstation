@@ -109,8 +109,8 @@
 	lefthand_file = 'icons/mob/inhands/weapons/guns_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/guns_righthand.dmi'
 	inhand_icon_state = "gun"
-	worn_icon = null
-	worn_icon_state = "gun"
+	worn_icon = 'modular_rimstation/shiptest_weapons/icons/carried_back.dmi'
+	worn_icon_state = "saber"
 	accepted_magazine_type = /obj/item/ammo_box/magazine/shiptest_c9mm/expedition
 	show_bolt_icon = FALSE
 	mag_display = FALSE
@@ -127,7 +127,7 @@
 	wielded_spread = 7
 	stock_art = "skm-carbine-stock"
 	stock_x = -6
-	stock_y = 20
+	stock_y = 2
 	starts_automatic = TRUE
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/nine_mm/saber/no_mag
@@ -162,8 +162,8 @@
 	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/ballistic_models_left.dmi'
 	righthand_file = 'modular_rimstation/shiptest_weapons/icons/ballistic_models_right.dmi'
 	inhand_icon_state = "brazilpistol"
-	worn_icon = null
-	worn_icon_state = "gun"
+	worn_icon = 'modular_rimstation/shiptest_weapons/icons/carried_back.dmi'
+	worn_icon_state = "brazilpistol"
 	accepted_magazine_type = /obj/item/ammo_box/magazine/shiptest_c9mm/zip
 	show_bolt_icon = FALSE
 	mag_display = TRUE

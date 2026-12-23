@@ -122,6 +122,7 @@
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/ammo_box/magazine/shiptest_field/skm_762_40/drum
+	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT + 75 * 2 * SMALL_MATERIAL_AMOUNT)
 	name = "assault rifle drum (7.62x40mm CLIP)"
 	desc = "A 75-round drum for the 7.62x40mm CLIP variants of the SKM assault rifle family. These rounds do good damage with good armor penetration."
 	icon = 'modular_rimstation/shiptest_weapons/icons/field_magazines.dmi'
@@ -155,6 +156,7 @@
 	start_empty = TRUE
 
 /obj/item/ammo_box/magazine/shiptest_field/cm40_762_40_box
+	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT + 80 * 2 * SMALL_MATERIAL_AMOUNT)
 	name = "CM-40 box magazine (7.62x40mm CLIP)"
 	desc = "An 80 round box magazine for CM-40 light machine gun. These rounds do good damage with good armor penetration."
 	icon = 'modular_rimstation/shiptest_weapons/icons/field_magazines.dmi'

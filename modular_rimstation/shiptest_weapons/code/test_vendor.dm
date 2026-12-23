@@ -1,3 +1,19 @@
+// A mapped human/dummy initializes immediately, before config and chemistry are ready.
+/obj/effect/shiptest_range_dummy
+	name = "Shiptest range dummy"
+	invisibility = INVISIBILITY_ABSTRACT
+	anchored = TRUE
+
+/obj/effect/shiptest_range_dummy/Initialize(mapload)
+	. = ..()
+	return INITIALIZE_HINT_LATELOAD
+
+/obj/effect/shiptest_range_dummy/LateInitialize()
+	var/mob/living/carbon/human/dummy/target = new(get_turf(src))
+	target.pixel_x = pixel_x
+	target.pixel_y = pixel_y
+	qdel(src)
+
 /obj/machinery/vending/shiptest_weapon_test
 	name = "\improper Shiptest Weapons Test Vendor"
 	desc = "A free dispenser stocked with Shiptest weapons and ammunition for testing."

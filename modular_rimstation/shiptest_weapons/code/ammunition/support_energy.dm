@@ -126,7 +126,8 @@
 	name = "practice laser"
 	damage = 0
 	armour_penetration = -5
-	speed = 0.25
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.25
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -383,7 +384,7 @@
 	name = "sparkling repulsor"
 	damage = 30
 	range = 20
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -405,7 +406,7 @@
 	name = ".299 Eoehoma caseless bullet"
 	damage = 20
 	armour_penetration = 10
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30

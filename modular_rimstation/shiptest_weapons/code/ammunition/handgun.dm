@@ -4,6 +4,12 @@
 	var/stack_type
 	var/wear_modifier = 1
 
+// Shiptest depicts a live round without Rimstation's "-live" suffix.
+/obj/item/ammo_casing/shiptest/update_icon_state()
+	. = ..()
+	if(loaded_projectile && !icon_exists(icon, icon_state))
+		icon_state = initial(icon_state)
+
 /obj/item/ammo_casing/shiptest_c22lr
 	parent_type = /obj/item/ammo_casing/shiptest
 	name = ".22 LR bullet casing"

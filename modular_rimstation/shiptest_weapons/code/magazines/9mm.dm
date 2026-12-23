@@ -12,7 +12,9 @@
 	var/display_count = !!rounds
 	if(counter_step && rounds)
 		display_count = rounds >= counter_step ? round(rounds, counter_step) : counter_nonzero_floor
-	icon_state = "[base_icon_state][counter_separator][display_count]"
+	// A shared atlas may stop at a lower count than this feed's physical capacity.
+	var/state = "[base_icon_state][counter_separator][display_count]"
+	icon_state = icon_exists(icon, state) ? state : initial(icon_state)
 
 /obj/item/ammo_box/magazine/shiptest_c9mm
 	parent_type = /obj/item/ammo_box/magazine/shiptest_counter

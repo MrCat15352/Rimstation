@@ -83,7 +83,7 @@
 /obj/item/gun/ballistic/automatic/shiptest_hydra/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(istype(tool, /obj/item/shiptest_hydra_launcher))
 		var/datum/component/seclite_attachable/rail_light = GetComponent(/datum/component/seclite_attachable)
-		if(rail_launcher || rail_light?.light)
+		if(rail_launcher || rail_light?.light || GetComponent(/datum/component/shiptest_underbarrel_rail))
 			balloon_alert(user, "rail occupied!")
 			return ITEM_INTERACT_BLOCKING
 		if(!user.transferItemToLoc(tool, src))
@@ -92,10 +92,10 @@
 		update_launcher_appearance()
 		balloon_alert(user, "launcher mounted")
 		return ITEM_INTERACT_SUCCESS
+	if(istype(tool, /obj/item/flashlight/seclite) && (rail_launcher || GetComponent(/datum/component/shiptest_underbarrel_rail)))
+		balloon_alert(user, "rail occupied!")
+		return ITEM_INTERACT_BLOCKING
 	if(rail_launcher)
-		if(istype(tool, /obj/item/flashlight/seclite))
-			balloon_alert(user, "rail occupied!")
-			return ITEM_INTERACT_BLOCKING
 		if(istype(tool, /obj/item/ammo_casing/a40mm) || istype(tool, /obj/item/ammo_box/a40mm))
 			return rail_launcher.item_interaction(user, tool, modifiers)
 	return ..()

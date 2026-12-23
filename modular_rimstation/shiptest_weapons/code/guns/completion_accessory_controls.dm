@@ -34,10 +34,11 @@
 	if(!user.transferItemToLoc(src, gun))
 		return ITEM_INTERACT_BLOCKING
 	host_weapon = gun
-	var/datum/action/item_action/shiptest_accessory_action/control = new(gun)
-	control.name = "Operate [name]"
-	control.accessory = src
-	toggle_action = gun.add_item_action(control)
+	if(needs_control(gun))
+		var/datum/action/item_action/shiptest_accessory_action/control = new(gun)
+		control.name = "Operate [name]"
+		control.accessory = src
+		toggle_action = gun.add_item_action(control)
 	var/datum/action/item_action/shiptest_accessory_detach/removal = new(gun)
 	removal.name = "Remove [name]"
 	removal.accessory = src
@@ -62,7 +63,8 @@
 	host_weapon = null
 	if(QDELETED(old_host))
 		return
-	old_host.remove_item_action(toggle_action)
+	if(toggle_action)
+		old_host.remove_item_action(toggle_action)
 	old_host.remove_item_action(removal_action)
 	old_host.update_appearance(UPDATE_OVERLAYS)
 	toggle_action = null
@@ -70,11 +72,28 @@
 
 /obj/item/shiptest_accessory/proc/on_weapon_overlay(datum/source, list/overlays)
 	SIGNAL_HANDLER
-	var/state = "[icon_state]-attached"
+	var/state = attached_state()
 	var/mutable_appearance/accessory_icon = mutable_appearance(icon, icon_exists(icon, state) ? state : icon_state)
-	accessory_icon.pixel_w = slot_category == "stock" ? -12 : 4
-	accessory_icon.pixel_z = slot_category == "optic" ? 6 : 0
+	switch(slot_category)
+		if("optic", "rail")
+			if(istype(src, /obj/item/shiptest_accessory/ammo_counter))
+				host_weapon.position_shiptest_module(accessory_icon, slot_category, 0, 0)
+			else
+				host_weapon.position_shiptest_module(accessory_icon, slot_category, 1, 2)
+		if("muzzle")
+			host_weapon.position_shiptest_module(accessory_icon, slot_category, 1, 4)
+		if("feed")
+			host_weapon.position_shiptest_module(accessory_icon, slot_category, 10, 0)
 	overlays += accessory_icon
+
+/obj/item/shiptest_accessory/proc/attached_state()
+	return "[icon_state]-attached"
+
+/obj/item/shiptest_accessory/ammo_counter/attached_state()
+	return alarm_enabled ? "ammo_counter-on-attached" : ..()
+
+/obj/item/shiptest_accessory/proc/needs_control(obj/item/gun/gun)
+	return TRUE
 
 /obj/item/shiptest_accessory/proc/attached(mob/living/user)
 	return
@@ -86,6 +105,8 @@
 	return FALSE
 
 /datum/action/item_action/shiptest_accessory_action
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+	button_icon_state = "mod"
 	name = "Operate Weapon Accessory"
 	var/obj/item/shiptest_accessory/accessory
 
@@ -93,6 +114,8 @@
 	return owner.is_holding(target) && accessory?.operate(owner)
 
 /datum/action/item_action/shiptest_accessory_detach
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+	button_icon_state = "detach"
 	name = "Remove Weapon Accessory"
 	var/obj/item/shiptest_accessory/accessory
 
@@ -101,14 +124,20 @@
 		return FALSE
 	var/obj/item/gun/gun = target
 	var/obj/item/removing = accessory
+	// Exited deletes this action and clears its owner synchronously.
+	var/mob/holder = owner
 	removing.forceMove(gun.drop_location())
-	owner.put_in_hands(removing)
+	holder.put_in_hands(removing)
 	return TRUE
 
 /obj/item/shiptest_accessory/scope
 	var/scope_range
 	var/original_range
 	var/datum/component/scope/scope_component
+
+/obj/item/shiptest_accessory/scope/needs_control(obj/item/gun/gun)
+	// Keep the existing Aim action and its wield checks.
+	return !(locate(/datum/action/item_action/shiptest_pistol_aim) in gun.actions)
 
 /obj/item/shiptest_accessory/scope/can_mount(obj/item/gun/gun, mob/living/user)
 	return ..() && gun.GetComponent(/datum/component/scope)
@@ -158,14 +187,15 @@
 
 /obj/item/shiptest_accessory/ammo_counter/operate(mob/user)
 	alarm_enabled = !alarm_enabled
+	host_weapon.update_appearance(UPDATE_OVERLAYS)
 	var/obj/item/gun/ballistic/gun = host_weapon
-	balloon_alert(user, "[gun.get_ammo()] rounds, alarm [alarm_enabled ? "on" : "off"]")
+	balloon_alert(user, "[gun.shiptest_live_rounds()] rounds, alarm [alarm_enabled ? "on" : "off"]")
 	return TRUE
 
 /obj/item/shiptest_accessory/ammo_counter/proc/show_count(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
 	var/obj/item/gun/ballistic/gun = source
-	examine_list += span_notice("The counter shows [gun.get_ammo()] rounds.")
+	examine_list += span_notice("The counter shows [gun.shiptest_live_rounds()] rounds.")
 
 /obj/item/shiptest_accessory/ammo_counter/proc/check_remaining_ammo(datum/source, mob/living/user)
 	SIGNAL_HANDLER
@@ -175,7 +205,7 @@
 /obj/item/shiptest_accessory/ammo_counter/proc/sound_alarm_if_empty(datum/weakref/holder)
 	var/obj/item/gun/ballistic/gun = host_weapon
 	var/mob/user = holder.resolve()
-	if(alarm_enabled && gun && user && !gun.get_ammo())
+	if(alarm_enabled && gun && user && !gun.shiptest_live_rounds())
 		playsound(user, 'sound/items/weapons/gun/general/empty_alarm.ogg', 35, TRUE)
 
 /obj/item/shiptest_accessory/folding_stock
@@ -183,17 +213,16 @@
 	var/original_recoil
 	var/original_spread
 	var/original_class
-	var/original_factory_stock
-	var/was_factory_extended
+	var/uses_factory_control = FALSE
+
+/obj/item/shiptest_accessory/folding_stock/needs_control(obj/item/gun/gun)
+	// A matching replacement uses the host's existing stock art and action.
+	uses_factory_control = (locate(/datum/action/item_action/shiptest_fold_stock) in gun.actions) || (locate(/datum/action/item_action/shiptest_wasp_stock) in gun.actions) || (locate(/datum/action/item_action/shiptest_gaboon_stock) in gun.actions)
+	return !uses_factory_control
 
 /obj/item/shiptest_accessory/folding_stock/attached(mob/living/user)
-	if(istype(host_weapon, /obj/item/gun/ballistic/automatic/shiptest_smg))
-		var/obj/item/gun/ballistic/automatic/shiptest_smg/rifle = host_weapon
-		original_factory_stock = rifle.stock_art
-		was_factory_extended = rifle.stock_extended
-		if(was_factory_extended)
-			rifle.toggle_folding_stock(user)
-		rifle.stock_art = null
+	if(uses_factory_control)
+		return
 	original_class = host_weapon.w_class
 	if(istype(host_weapon, /obj/item/gun/energy/shiptest))
 		var/obj/item/gun/energy/shiptest/energy = host_weapon
@@ -211,15 +240,10 @@
 	return TRUE
 
 /obj/item/shiptest_accessory/folding_stock/detached()
-	if(QDELETED(host_weapon))
+	if(QDELETED(host_weapon) || uses_factory_control)
 		return
 	is_extended = FALSE
 	apply_stock_profile()
-	if(istype(host_weapon, /obj/item/gun/ballistic/automatic/shiptest_smg))
-		var/obj/item/gun/ballistic/automatic/shiptest_smg/rifle = host_weapon
-		rifle.stock_art = original_factory_stock
-		if(was_factory_extended && ismob(rifle.loc))
-			rifle.toggle_folding_stock(rifle.loc)
 
 /obj/item/shiptest_accessory/folding_stock/proc/apply_stock_profile()
 	host_weapon.update_weight_class(original_class + is_extended)
@@ -233,11 +257,15 @@
 
 /obj/item/shiptest_accessory/folding_stock/on_weapon_overlay(datum/source, list/overlays)
 	SIGNAL_HANDLER
+	if(uses_factory_control)
+		return
 	var/state = "[icon_state][is_extended ? "-on" : ""]-attached"
 	if(!icon_exists(icon, state))
-		return ..()
+		return // The SKM folded stock is part of the receiver.
 	var/mutable_appearance/stock_icon = mutable_appearance(icon, state)
-	stock_icon.pixel_w = -12
+	if(icon_state == "skm-carbine-stock")
+		stock_icon.pixel_w = -6
+		stock_icon.pixel_z = 2
 	overlays += stock_icon
 
 /obj/item/shiptest_accessory/energy_bayonet
@@ -303,7 +331,7 @@
 	if(!gun || !gun.bolt_locked || !reserve.ammo_count())
 		return FALSE
 	var/obj/item/ammo_casing/cartridge = reserve.get_round()
-	if(!gun.magazine.give_round(cartridge, replace_spent = TRUE))
+	if(!gun.magazine.give_round(cartridge))
 		return FALSE
 	reserve.update_appearance()
 	gun.update_appearance()

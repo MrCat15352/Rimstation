@@ -131,19 +131,19 @@
 	original_configured_default = CONFIG_GET(string/default_storyteller)
 
 	CONFIG_SET(string/default_storyteller, "")
-	var/datum/storyteller/chill = SSgamemode.storytellers[/datum/storyteller/chill]
+	var/datum/storyteller/chill = SSgamemode.storytellers["chill"]
 	TEST_ASSERT_NOTNULL(chill, "The chill storyteller is missing, so the vote assertions cannot run.")
-	TEST_ASSERT_EQUAL(SSgamemode.resolve_storyteller_choice(chill.name), /datum/storyteller/chill, "A winning storyteller name did not resolve to its type.")
-	TEST_ASSERT_EQUAL(SSgamemode.resolve_storyteller_choice(null), /datum/storyteller/default, "An empty vote result did not fall back to the default storyteller.")
-	TEST_ASSERT_EQUAL(SSgamemode.resolve_storyteller_choice("Not A Storyteller"), /datum/storyteller/default, "An unknown vote result did not fall back to the default storyteller.")
+	TEST_ASSERT_EQUAL(SSgamemode.resolve_storyteller_choice(chill.name), "chill", "A winning storyteller name did not resolve to its key.")
+	TEST_ASSERT_EQUAL(SSgamemode.resolve_storyteller_choice(null), "default", "An empty vote result did not fall back to the default storyteller.")
+	TEST_ASSERT_EQUAL(SSgamemode.resolve_storyteller_choice("Not A Storyteller"), "default", "An unknown vote result did not fall back to the default storyteller.")
 
 	// A server that configures a default is deliberately overriding the vote.
 	CONFIG_SET(string/default_storyteller, "/datum/storyteller/extended")
-	TEST_ASSERT_EQUAL(SSgamemode.resolve_storyteller_choice(chill.name), /datum/storyteller/extended, "A configured default storyteller did not override the vote result.")
+	TEST_ASSERT_EQUAL(SSgamemode.resolve_storyteller_choice(chill.name), "extended", "A configured default storyteller did not override the vote result.")
 
 	// A broken config entry must not silently become the round's storyteller.
 	CONFIG_SET(string/default_storyteller, "/datum/storyteller/does_not_exist")
-	TEST_ASSERT_EQUAL(SSgamemode.resolve_storyteller_choice(chill.name), /datum/storyteller/chill, "An invalid configured default was used instead of falling back to the vote.")
+	TEST_ASSERT_EQUAL(SSgamemode.resolve_storyteller_choice(chill.name), "chill", "An invalid configured default was used instead of falling back to the vote.")
 
 /datum/unit_test/rimstation_storyteller_vote/Destroy()
 	CONFIG_SET(string/default_storyteller, original_configured_default)

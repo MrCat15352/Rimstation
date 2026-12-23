@@ -4,6 +4,7 @@
 	desc = "Scarborough Arms' modular assault rifle platform in its lightweight configuration. Chambered in 5.56x42mm CLIP."
 	icon = 'modular_rimstation/shiptest_weapons/icons/hydra.dmi'
 	icon_state = "hydra"
+	mag_display = FALSE // The Hydra builds its own magazine and witness windows.
 	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/hydra_left.dmi'
 	righthand_file = 'modular_rimstation/shiptest_weapons/icons/hydra_right.dmi'
 	inhand_icon_state = "hydra"
@@ -48,8 +49,7 @@
 			. += "[magazine_overlay]_[fill]"
 	if(rail_launcher)
 		var/mutable_appearance/launcher_overlay = mutable_appearance(rail_launcher.icon, "glauncher-attached")
-		launcher_overlay.pixel_w = 29
-		launcher_overlay.pixel_z = 15
+		position_shiptest_module(launcher_overlay, "rail", 1, 4)
 		. += launcher_overlay
 
 /obj/item/gun/ballistic/automatic/shiptest_hydra/add_bayonet_point()
@@ -109,7 +109,7 @@
 	worn_icon_state = "hydra_dmr"
 	spawn_magazine_type = /obj/item/ammo_box/magazine/shiptest_hydra/small
 	allow_large_magazines = FALSE
-	actions_types = list(/datum/action/item_action/toggle_firemode)
+	actions_types = list(/datum/action/item_action/toggle_firemode/shiptest)
 	burst_size = 2
 	burst_delay = 0.1 SECONDS
 	// In Rimstation the cooldown is counted from the first shot of the burst.

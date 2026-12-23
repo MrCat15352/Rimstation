@@ -149,7 +149,7 @@
 	lefthand_file = 'icons/mob/inhands/weapons/guns_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/guns_righthand.dmi'
 	inhand_icon_state = "gun"
-	worn_icon_state = "gun"
+	worn_icon_state = "lasercannon"
 	ammo_type = list(/obj/item/ammo_casing/energy/shiptest/support/laser/accelerator)
 	cell_type = /obj/item/stock_parts/power_store/cell/shiptest/large
 	shiptest_compatible_cells = list(/obj/item/stock_parts/power_store/cell/shiptest/large)
@@ -258,6 +258,7 @@
 	dead_cell = TRUE
 
 /obj/item/gun/energy/shiptest/support/nuclear
+	shiptest_controls = TRUE
 	name = "advanced energy gun"
 	desc = "An energy gun with an experimental miniaturized nuclear reactor that automatically charges the internal power cell."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_48_32.dmi'

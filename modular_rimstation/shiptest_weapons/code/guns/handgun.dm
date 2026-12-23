@@ -1,4 +1,5 @@
 /obj/item/gun/ballistic/automatic/pistol/shiptest
+	shiptest_controls = TRUE
 	abstract_type = /obj/item/gun/ballistic/automatic/pistol/shiptest
 	desc_controls = "Use in hand to grip with two hands. Right-click in hand to cycle the slide. Use Aim while gripping with both hands."
 	vary_fire_sound = FALSE
@@ -30,6 +31,9 @@
 	RegisterSignal(src, COMSIG_TWOHANDED_UNWIELD, PROC_REF(on_shiptest_unwield))
 
 /obj/item/gun/ballistic/automatic/pistol/shiptest/Destroy()
+	if(HAS_TRAIT(src, TRAIT_WIELDED) && ismob(loc))
+		var/mob/holder = loc
+		holder.remove_movespeed_modifier(/datum/movespeed_modifier/shiptest_pistol_grip)
 	if(wield_timer)
 		deltimer(wield_timer)
 	return ..()

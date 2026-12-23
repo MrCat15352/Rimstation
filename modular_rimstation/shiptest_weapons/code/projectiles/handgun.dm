@@ -25,32 +25,33 @@
 	armour_penetration = -40
 	ricochet_incidence_leeway = 20
 	ricochet_chance = 65
-	speed = 0.4
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.4
 
 /obj/projectile/bullet/shiptest/c22lr/surplus
 	name = ".22LR surplus bullet"
-	speed = 0.45
+	speed = 1 / 0.45
 
 /obj/projectile/bullet/shiptest/c22lr/hp
 	name = ".22LR HP bullet"
 	damage = 24
 	armour_penetration = -50
 	ricochet_chance = 0
-	speed = 0.45
+	speed = 1 / 0.45
 
 /obj/projectile/bullet/shiptest/c22lr/ap
 	name = ".22LR armor piercing bullet"
 	damage = 18
 	armour_penetration = -20
 	ricochet_chance = 30
-	speed = 0.35
+	speed = 1 / 0.35
 
 /obj/projectile/bullet/shiptest/c22lr/rubber
 	name = ".22LR rubber bullet"
 	damage = 4
 	stamina = 15
 	armour_penetration = -50
-	speed = 0.3
+	speed = 1 / 0.3
 	ricochets_max = 8
 	ricochet_incidence_leeway = 70
 	ricochet_chance = 130

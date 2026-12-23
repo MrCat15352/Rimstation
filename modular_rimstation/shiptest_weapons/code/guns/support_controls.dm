@@ -8,14 +8,6 @@
 /obj/item/gun/energy/shiptest/support
 	abstract_type = /obj/item/gun/energy/shiptest/support
 
-/obj/item/gun/energy/shiptest/support/Initialize(mapload, spawn_without_cell = FALSE)
-	. = ..()
-	if(!dead_cell || !cell)
-		return
-	cell.use(cell.charge, force = TRUE)
-	chambered = null
-	update_appearance()
-
 /obj/item/gun/energy/shiptest/support/particle_rifle
 	var/shiptest_aim_delay = 2.5 SECONDS
 
@@ -34,7 +26,7 @@
 		armour_penetration = 10
 		range = 10
 		homing = TRUE
-		speed = 0.5
+		speed = 1 / 0.5
 		stamina = 10
 	else if(charge_fraction >= 1 / 3)
 		icon_state = "spur_medium"
@@ -137,6 +129,8 @@
 	autofire.autofire_shot_delay = max(shot_delay, SSprojectiles.wait)
 
 /datum/action/item_action/shiptest_e40_output
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+	button_icon_state = "beam1"
 	name = "Switch E-40 Output"
 	desc = "Switch between the laser and ballistic assemblies."
 
@@ -146,11 +140,15 @@
 		return FALSE
 	rifle.laser_mode = !rifle.laser_mode
 	rifle.apply_output_mode()
+	button_icon_state = rifle.laser_mode ? "beam1" : "ammo"
+	build_all_button_icons(UPDATE_BUTTON_ICON)
 	rifle.balloon_alert(owner, rifle.laser_mode ? "laser output" : "ballistic output")
 	playsound(rifle, SFX_FIRE_MODE_SWITCH, 50, TRUE)
 	return TRUE
 
 /datum/action/item_action/shiptest_e40_cell
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+	button_icon_state = "cell"
 	name = "Remove E-40 Power Cell"
 	desc = "Eject the laser assembly's power cell."
 

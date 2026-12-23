@@ -1,9 +1,16 @@
+/obj/item/ammo_casing/caseless/shiptest_static
+	abstract_type = /obj/item/ammo_casing/caseless/shiptest_static
+
+/obj/item/ammo_casing/caseless/shiptest_static/update_icon_state()
+	. = ..()
+	icon_state = initial(icon_state)
+
 /obj/item/ammo_casing/shiptest/final/caseless_arrow_wood
 	name = "wooden arrow"
 	desc = "An arrow made of wood, typically fired from a bow."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_remaining_ammo_32_32.dmi'
 	icon_state = "arrow"
-	parent_type = /obj/item/ammo_casing/caseless
+	parent_type = /obj/item/ammo_casing/caseless/shiptest_static
 	base_icon_state = "arrow"
 	projectile_type = /obj/projectile/bullet/shiptest_platform_bullet_reusable_arrow_wood
 
@@ -12,7 +19,7 @@
 	desc = "You shouldn't be seeing this."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_remaining_ammo_32_32.dmi'
 	icon_state = "pistol-brass"
-	parent_type = /obj/item/ammo_casing/caseless
+	parent_type = /obj/item/ammo_casing/caseless/shiptest_static
 	base_icon_state = "pistol-brass"
 	projectile_type = /obj/projectile/beam/shiptest_platform_beam
 
@@ -21,7 +28,7 @@
 	desc = "I May Have Overreacted"
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_remaining_ammo_32_32.dmi'
 	icon_state = "pistol-brass"
-	parent_type = /obj/item/ammo_casing/caseless
+	parent_type = /obj/item/ammo_casing/caseless/shiptest_static
 	base_icon_state = "pistol-brass"
 	projectile_type = /obj/projectile/bullet/shrapnel/shiptest_platform_bullet_shrapnel_claymore
 
@@ -30,7 +37,7 @@
 	desc = "Claymores are lethal to armored infantry at point blank range."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_remaining_ammo_32_32.dmi'
 	icon_state = "pistol-brass"
-	parent_type = /obj/item/ammo_casing/caseless
+	parent_type = /obj/item/ammo_casing/caseless/shiptest_static
 	base_icon_state = "pistol-brass"
 	projectile_type = /obj/projectile/bullet/shrapnel/shiptest_platform_bullet_shrapnel_claymore_pointbl
 
@@ -39,7 +46,7 @@
 	desc = "Claymores are lethal to armored infantry at point blank range."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_remaining_ammo_32_32.dmi'
 	icon_state = "pistol-brass"
-	parent_type = /obj/item/ammo_casing/caseless
+	parent_type = /obj/item/ammo_casing/caseless/shiptest_static
 	base_icon_state = "pistol-brass"
 	projectile_type = /obj/projectile/energy/shiptest_platform_energy_plasmabolt_shred
 
@@ -314,6 +321,8 @@
 	desc = "A 5-round stripper clip for makeshift bolt-action rifles. These rounds do good damage with good armor penetration."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_remaining_loaders_32_32.dmi'
 	icon_state = "300m-5"
+	base_icon_state = "300m"
+	multiple_sprite_use_base = TRUE
 	caliber = "Shiptest 7.62x40mm"
 	ammo_type = /obj/item/ammo_casing/shiptest/a762_40
 	max_ammo = 5
@@ -336,6 +345,10 @@
 	caliber = "Shiptest gauss pellet"
 	ammo_type = /obj/item/ammo_casing/shiptest/gauss/pellet
 	max_ammo = 22
+
+/obj/item/ammo_box/speedloader/shiptest/amagpellet_claris/update_icon_state()
+	. = ..()
+	icon_state = "claris-sl-[!!length(stored_ammo)]"
 
 /obj/item/ammo_box/speedloader/shiptest/amagpellet_claris/empty
 	name = "\improper Claris speed loader (ferromagnetic pellet)"

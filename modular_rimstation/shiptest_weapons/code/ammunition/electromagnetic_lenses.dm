@@ -4,7 +4,8 @@
 	damage = 15
 	armour_penetration = -30
 	range = 9
-	speed = 0.3
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -30,7 +31,7 @@
 	name = "laser"
 	damage = 20
 	armour_penetration = -10
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -55,7 +56,7 @@
 	name = "laser"
 	damage = 25
 	armour_penetration = 20
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = 0
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -81,7 +82,7 @@
 	name = "disabler beam"
 	damage = 30
 	armour_penetration = -20
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -107,7 +108,7 @@
 	name = "laser"
 	damage = 25
 	armour_penetration = -5
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -171,7 +172,7 @@
 	name = "laser"
 	damage = 20
 	armour_penetration = -5
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -196,7 +197,7 @@
 	name = "laser"
 	damage = 40
 	armour_penetration = 40
-	speed = 0.2
+	speed = 1 / 0.2
 	wound_bonus = 0
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -221,7 +222,7 @@
 	name = "laser"
 	damage = 35
 	armour_penetration = 30
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -738,7 +739,7 @@
 	damage = 15
 	armour_penetration = -10
 	range = 15
-	speed = 0.5
+	speed = 1 / 0.5
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -767,7 +768,7 @@
 	damage = 15
 	armour_penetration = -10
 	range = 15
-	speed = 0.5
+	speed = 1 / 0.5
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -795,7 +796,7 @@
 	name = "laser"
 	damage = 15
 	armour_penetration = -15
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -823,7 +824,7 @@
 	name = "disabler beam"
 	damage = 18
 	armour_penetration = -10
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -851,7 +852,7 @@
 	name = "laser"
 	damage = 15
 	armour_penetration = 5
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -879,7 +880,7 @@
 	name = "disabler beam"
 	damage = 18
 	armour_penetration = 10
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -907,7 +908,7 @@
 	name = "laser"
 	damage = 25
 	armour_penetration = -5
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -934,7 +935,7 @@
 	name = "laser"
 	damage = 25
 	armour_penetration = 20
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -962,7 +963,7 @@
 	name = "disabler beam"
 	damage = 25
 	armour_penetration = 20
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -1001,7 +1002,7 @@
 	name = "disabler beam"
 	damage = 30
 	armour_penetration = -20
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -1050,7 +1051,7 @@
 	name = "laser"
 	damage = 35
 	armour_penetration = 30
-	speed = 0.2
+	speed = 1 / 0.2
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -1078,7 +1079,7 @@
 	damage = 25
 	armour_penetration = -20
 	range = 10
-	speed = 0.6
+	speed = 1 / 0.6
 	damage_type = STAMINA
 	stamina = 0
 	armor_flag = ENERGY
@@ -1100,7 +1101,7 @@
 	damage = 20
 	armour_penetration = -10
 	range = 10
-	speed = 0.5
+	speed = 1 / 0.5
 	eyeblur = 1
 	damage_type = BURN
 	armor_flag = ENERGY
@@ -1122,7 +1123,7 @@
 	damage = 20
 	armour_penetration = -5
 	range = 10
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BURN
 	armor_flag = ENERGY
 	icon = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_projectiles_32_32.dmi'
@@ -1143,7 +1144,7 @@
 	damage = 30
 	armour_penetration = 0
 	range = 10
-	speed = 0.5
+	speed = 1 / 0.5
 	damage_type = BURN
 	armor_flag = ENERGY
 	icon = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_projectiles_32_32.dmi'
@@ -1163,7 +1164,7 @@
 	name = "laser"
 	damage = 35
 	armour_penetration = 0
-	speed = 0.8
+	speed = 1 / 0.8
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -1188,7 +1189,7 @@
 	name = "laser"
 	damage = 30
 	armour_penetration = 0
-	speed = 0.8
+	speed = 1 / 0.8
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -1213,7 +1214,7 @@
 	name = "laser"
 	damage = 30
 	armour_penetration = 25
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -1279,7 +1280,7 @@
 	name = "laser"
 	damage = 40
 	armour_penetration = 0
-	speed = 1
+	speed = 1 / 1
 	wound_bonus = -20
 	ricochets_max = 50
 	ricochet_chance = 90
@@ -1330,7 +1331,7 @@
 	name = "ferromagnetic pellet"
 	damage = 25
 	range = 35
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -1356,7 +1357,7 @@
 	damage = 15
 	armour_penetration = 60
 	range = 50
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -1374,7 +1375,7 @@
 	damage = 30
 	armour_penetration = 20
 	range = 35
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -1388,7 +1389,7 @@
 	damage = 20
 	armour_penetration = 80
 	range = 50
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -1406,7 +1407,7 @@
 	damage = 50
 	armour_penetration = -60
 	range = 35
-	speed = 0.8
+	speed = 1 / 0.8
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -1420,7 +1421,7 @@
 	damage = 25
 	armour_penetration = 0
 	range = 50
-	speed = 0.8
+	speed = 1 / 0.8
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30
@@ -1438,7 +1439,7 @@
 	damage = 60
 	armour_penetration = 50
 	range = 35
-	speed = 0.3
+	speed = 1 / 0.3
 	wound_bonus = -10
 	ricochets_max = 5
 	ricochet_chance = 30

@@ -122,6 +122,8 @@
 		pin = new pin
 		pin.gun_insert(new_gun = src, starting = TRUE)
 
+	if(shiptest_controls)
+		setup_shiptest_controls()
 	add_seclight_point()
 	give_gun_safeties() // SKYRAT EDIT ADDITION - GUN SAFETIES
 	give_manufacturer_examine() // SKYRAT EDIT ADDITON - MANUFACTURER EXAMINE
@@ -616,7 +618,7 @@
 		fire_cd = TRUE
 		for(var/i = 1 to burst_size)
 			addtimer(CALLBACK(src, PROC_REF(process_burst), user, target, message, params, zone_override, total_random_spread, burst_spread_mult, i), modified_burst_delay * (i - 1))
-			addtimer(CALLBACK(src, PROC_REF(reset_fire_cd)), modified_fire_delay) // for the case of fire delay longer than burst
+		addtimer(CALLBACK(src, PROC_REF(reset_fire_cd)), modified_fire_delay) // One cooldown for the entire burst.
 
 	else
 		if(!chambered)

@@ -43,10 +43,10 @@
 	if(SScampaign.is_campaign_active())
 		stored_research = get_colony_techweb()
 	else
+		// We don't get new designs but can't print stuff if something's not researched, so we use the web that has everything researched
+		stored_research = locate(/datum/techweb/admin) in SSresearch.techwebs
+		stored_research ||= new /datum/techweb/admin
 	// RIMSTATION EDIT END
-	// We don't get new designs but can't print stuff if something's not researched, so we use the web that has everything researched
-	stored_research = locate(/datum/techweb/admin) in SSresearch.techwebs
-	stored_research ||= new /datum/techweb/admin
 	station_research = locate(/datum/techweb/science) in SSresearch.techwebs
 	if(station_research)
 		RegisterSignals(station_research, list(COMSIG_TECHWEB_ADD_DESIGN, COMSIG_TECHWEB_REMOVE_DESIGN), TYPE_PROC_REF(/obj/machinery/rnd/production, on_techweb_update))

@@ -17,7 +17,8 @@
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
 	stamina = 0
-	speed = 0.3
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.3
 
 /obj/item/ammo_box/magazine/shiptest_stack/c57x39mm
 	name = "handful of 5.7x39mm rounds"
@@ -45,7 +46,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.25
+	speed = 1 / 0.25
 
 /obj/item/ammo_box/magazine/shiptest_stack/c57x39mm/ap
 	name = "handful of 5.7x39mm armor piercing rounds"
@@ -73,7 +74,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.35
+	speed = 1 / 0.35
 
 /obj/item/ammo_box/magazine/shiptest_stack/c57x39mm/hp
 	name = "handful of 5.7x39mm hollow point rounds"
@@ -102,7 +103,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.4
+	speed = 1 / 0.4
 
 /obj/item/ammo_box/magazine/shiptest_stack/c57x39mm/rubber
 	name = "handful of 5.7x39mm rubber rounds"

@@ -1,4 +1,5 @@
 /obj/item/gun/ballistic/rocketlauncher/shiptest_pm9
+	shiptest_controls = TRUE
 	name = "\improper PML-9"
 	desc = "A reusable rocket-propelled grenade launcher."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_launchers_32_32.dmi'
@@ -10,6 +11,7 @@
 	fire_sound = 'modular_rimstation/shiptest_weapons/sound/rocket_launch.ogg'
 
 /obj/item/gun/ballistic/rocketlauncher/shiptest_mako
+	shiptest_controls = TRUE
 	name = "RR-86 \"Mako\""
 	desc = "A large, four-tube rocket launcher, the Mako fires (relatively) small rockets filled with incendiary compound, designed to cause fires and deny enemy movement. Capable of causing significant damage to exosuits on impact, as well."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_launchers_48_32.dmi'
@@ -43,6 +45,7 @@
 	fire_sound = 'modular_rimstation/shiptest_weapons/sound/rocket_launch.ogg'
 
 /obj/item/gun/grenadelauncher/shiptest
+	shiptest_controls = TRUE
 	name = "grenade launcher"
 	desc = "A terrible, terrible thing. It's really awful!"
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_launchers_32_32.dmi'

@@ -218,6 +218,8 @@
 			magazine.update_appearance()
 		magazine = null
 		if(!QDELETED(src))
+			if(shiptest_controls)
+				refresh_shiptest_eject()
 			update_appearance()
 
 /obj/item/gun/ballistic/add_weapon_description()
@@ -328,7 +330,7 @@
 		..()
 
 /obj/item/gun/ballistic/proc/burst_select()
-	var/mob/living/carbon/human/user = usr
+	var/mob/user = usr || (ismob(loc) ? loc : null)
 	burst_fire_selection = !burst_fire_selection
 	if(!burst_fire_selection)
 		burst_size = 1
@@ -522,6 +524,8 @@
 		return FALSE
 	if(user.transferItemToLoc(AM, src))
 		magazine = AM
+		if(shiptest_controls)
+			refresh_shiptest_eject()
 		if (display_message)
 			balloon_alert(user, "[magazine_wording] loaded")
 		if (magazine.ammo_count())

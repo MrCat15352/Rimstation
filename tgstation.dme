@@ -7577,6 +7577,8 @@
 #include "modular_rimstation\shiptest_weapons\code\ammunition\completion_payloads.dm"
 #include "modular_rimstation\shiptest_weapons\code\guns\completion_encounter_controls.dm"
 #include "modular_rimstation\shiptest_weapons\code\ammunition\completion_encounters.dm"
+#include "modular_rimstation\shiptest_weapons\code\guns\controls.dm"
+#include "modular_rimstation\shiptest_weapons\code\guns\mount_points.dm"
 #include "modular_rimstation\shiptest_weapons\code\test_vendor.dm"
 #include "modular_skyrat\master_files\code\_globalvars\configuration.dm"
 #include "modular_skyrat\master_files\code\_globalvars\regexes.dm"

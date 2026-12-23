@@ -6,6 +6,9 @@
 /obj/item/gun/ballistic/automatic/shiptest_smg/swiss_cheese
 	var/shiptest_swiss_mode = SWISS_SEMI
 
+/obj/item/gun/ballistic/automatic/shiptest_smg/swiss_cheese/shiptest_rate_state()
+	return shiptest_swiss_mode == SWISS_HYBRID ? "hybrid" : ..()
+
 /obj/item/gun/ballistic/automatic/shiptest_smg/swiss_cheese/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
 	if(shiptest_swiss_mode == SWISS_HYBRID)
 		balloon_alert(user, "DMA unit inoperative!")
@@ -33,6 +36,7 @@
 	return TRUE
 
 /datum/action/item_action/shiptest_swiss_selector
+	parent_type = /datum/action/item_action/shiptest_rate
 	name = "Switch Swiss Cheese Mode"
 	desc = "Cycle through the rifle's matter and hybrid modes."
 
@@ -88,8 +92,7 @@
 /obj/item/gun/ballistic/shotgun/shiptest_pump/gaboon/update_overlays()
 	. = ..()
 	var/mutable_appearance/stock = mutable_appearance('modular_rimstation/shiptest_weapons/icons/game_gaboon_stock.dmi', factory_stock_extended ? "gaboon_stock-on-attached" : "gaboon_stock-attached")
-	stock.pixel_w = -17
-	stock.pixel_z = 18
+	stock.pixel_w = -9
 	. += stock
 
 /obj/item/gun/ballistic/shotgun/shiptest_pump/gaboon/proc/toggle_factory_stock(mob/user)
@@ -109,6 +112,8 @@
 	return TRUE
 
 /datum/action/item_action/shiptest_gaboon_stock
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+	button_icon_state = "stock"
 	name = "Toggle Stock"
 	desc = "Fold or unfold the Gaboon's stock."
 

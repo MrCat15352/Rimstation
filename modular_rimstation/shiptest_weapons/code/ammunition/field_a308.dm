@@ -17,7 +17,8 @@
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
 	stamina = 0
-	speed = 0.3
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.3
 
 /obj/item/ammo_box/magazine/shiptest_stack/a308
 	name = "handful of .308 rounds"
@@ -45,7 +46,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.25
+	speed = 1 / 0.25
 
 /obj/item/ammo_box/magazine/shiptest_stack/a308/ap
 	name = "handful of .308 AP rounds"
@@ -73,7 +74,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.35
+	speed = 1 / 0.35
 
 /obj/item/ammo_box/magazine/shiptest_stack/a308/hp
 	name = "handful of .308 HP rounds"
@@ -102,7 +103,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 
 /obj/item/ammo_box/magazine/shiptest_stack/a308/rubber
 	name = "handful of .308 rubber rounds"
@@ -131,7 +132,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.3
+	speed = 1 / 0.3
 
 /obj/item/ammo_box/magazine/shiptest_stack/a308/surplus
 	name = "handful of .308 surplus rounds"

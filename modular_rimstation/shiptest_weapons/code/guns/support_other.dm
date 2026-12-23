@@ -6,6 +6,7 @@
 	parent_type = /obj/item/ammo_casing/caseless
 
 /obj/item/ammo_box/magazine/shiptest/e40
+	parent_type = /obj/item/ammo_box/magazine/shiptest_counter
 	name = "E-40 magazine (.299 Eoehoma caseless)"
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_feed_32_32.dmi'
 	icon_state = "e40_mag-1"
@@ -13,7 +14,6 @@
 	ammo_type = /obj/item/ammo_casing/shiptest/c299
 	caliber = ".299 caseless"
 	max_ammo = 30
-	multiple_sprites = AMMO_BOX_FULL_EMPTY
 
 /obj/item/ammo_box/magazine/shiptest/e40/empty
 	start_empty = TRUE
@@ -60,6 +60,7 @@
 	fire_sound = 'modular_rimstation/shiptest_weapons/sound/e40_bal.ogg'
 
 /obj/item/gun/ballistic/rocketlauncher/shiptest_panzerfaust
+	shiptest_controls = TRUE
 	name = "Panzerfaust XII"
 	desc = "The standard recoiless rifle of the Solarian Confederation. Barely varies from previous models."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_48_32.dmi'
@@ -73,6 +74,7 @@
 	cartridge_wording = "shell"
 
 /obj/item/gun/medbeam/shiptest
+	shiptest_controls = TRUE
 	name = "Medical Beamgun"
 	desc = "Don't cross the streams!"
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'
@@ -83,6 +85,7 @@
 	worn_icon_state = "gun"
 
 /obj/item/gun/chem/shiptest
+	shiptest_controls = TRUE
 	name = "reagent gun"
 	desc = "A Makosso-Warra syringe gun, modified to automatically synthesise chemical darts, and instead hold reagents."
 	icon = 'modular_rimstation/shiptest_weapons/icons/support_weapons_32_32.dmi'

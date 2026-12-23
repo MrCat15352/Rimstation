@@ -1,3 +1,12 @@
+// A revolver rotates fixed slots, including the empty ones.
+/obj/item/ammo_box/magazine/internal/cylinder/shiptest
+	abstract_type = /obj/item/ammo_box/magazine/internal/cylinder/shiptest
+
+/obj/item/ammo_box/magazine/internal/cylinder/shiptest/Initialize(mapload)
+	. = ..()
+	if(start_empty)
+		stored_ammo.len = max_ammo
+
 /obj/item/ammo_box/magazine/internal/cylinder/shiptest/cylinder_rev4570
 	name = "hunting revolver cylinder"
 	ammo_type = /obj/item/ammo_casing/shiptest/a4570
@@ -225,6 +234,7 @@
 	w_class = WEIGHT_CLASS_SMALL
 
 /obj/item/ammo_box/magazine/shiptest_field/g36/drum
+	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT + 75 * 2 * SMALL_MATERIAL_AMOUNT)
 	name = "\improper G36 drum magazine"
 	desc = "Polymer 75-round assault rifle drum 5.56x45mm."
 	icon = 'modular_rimstation/shiptest_weapons/icons/game_magazines_32_32.dmi'
@@ -477,8 +487,9 @@
 	start_empty = TRUE
 
 /obj/item/ammo_box/magazine/shiptest_field/rifle47x33mm
+	custom_materials = list(/datum/material/iron = SHEET_MATERIAL_AMOUNT + 100 * 2 * SMALL_MATERIAL_AMOUNT)
 	name = "\improper Solarian LMG magazine (4.73x33mm caseless)"
-	desc = "A large, 50-round magazine for the Solar machine gun. These rounds do moderate damage with good armor penetration."
+	desc = "A large, 100-round magazine for the Solar machine gun. These rounds do moderate damage with good armor penetration."
 	icon = 'modular_rimstation/shiptest_weapons/icons/game_magazines_32_32.dmi'
 	icon_state = "47x33mm-50"
 	base_icon_state = "47x33mm"

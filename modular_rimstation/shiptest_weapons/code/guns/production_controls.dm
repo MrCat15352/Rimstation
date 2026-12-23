@@ -20,6 +20,7 @@
 	if(!stock_icon)
 		stock_icon = findtext(stock_art, "resolution") == 1 ? 'modular_rimstation/shiptest_weapons/icons/folding_stocks_wide.dmi' : 'modular_rimstation/shiptest_weapons/icons/folding_stocks.dmi'
 	var/mutable_appearance/stock = mutable_appearance(stock_icon, "[stock_art][stock_extended ? "-on" : ""]-attached")
+	// Offsets are the weapon socket minus the pivot on the stock sprite.
 	stock.pixel_w = stock_x
 	stock.pixel_z = stock_y
 	. += stock
@@ -29,8 +30,8 @@
 		return FALSE
 	stock_extended = !stock_extended
 	update_weight_class(initial(w_class) + stock_extended)
-	wielded_spread = initial(wielded_spread) - (stock_extended ? 5 : 0)
-	wielded_recoil = initial(wielded_recoil) - (stock_extended ? 2 : 0)
+	wielded_spread = max(0, initial(wielded_spread) - (stock_extended ? 5 : 0))
+	wielded_recoil = max(0, initial(wielded_recoil) - (stock_extended ? 2 : 0))
 	wield_delay = max(0, initial(wield_delay) - (stock_extended ? 0.4 SECONDS : 0))
 	grip_slowdown = initial(grip_slowdown) + (stock_extended ? 0.1 : 0)
 	if(HAS_TRAIT(src, TRAIT_WIELDED))
@@ -43,6 +44,8 @@
 	return TRUE
 
 /datum/action/item_action/shiptest_fold_stock
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+	button_icon_state = "stock"
 	name = "Toggle Stock"
 	desc = "Fold or unfold the weapon's stock."
 

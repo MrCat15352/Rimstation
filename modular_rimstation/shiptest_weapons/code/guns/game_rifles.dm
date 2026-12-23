@@ -244,7 +244,7 @@
 	bolt_type = BOLT_TYPE_LOCKING
 	need_bolt_lock_to_interact = TRUE
 	can_be_sawn_off = FALSE
-	show_bolt_icon = TRUE
+	show_bolt_icon = FALSE
 	mag_display = FALSE
 	empty_indicator = FALSE
 	shiptest_manual_bolt_overlay = TRUE
@@ -437,7 +437,7 @@
 	weapon_weight = WEAPON_MEDIUM
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
 	force = 10
-	fire_sound = 'modular_rimstation/shiptest_weapons/sound/g36.ogg'
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/g36.wav'
 	rack_sound = 'modular_rimstation/shiptest_weapons/sound/ar_cock.ogg'
 	load_sound = 'modular_rimstation/shiptest_weapons/sound/ar_reload.ogg'
 	load_empty_sound = 'modular_rimstation/shiptest_weapons/sound/ar_reload.ogg'
@@ -483,7 +483,7 @@
 	weapon_weight = WEAPON_MEDIUM
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
 	force = 10
-	fire_sound = 'modular_rimstation/shiptest_weapons/sound/g36.ogg'
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/g36.wav'
 	rack_sound = 'modular_rimstation/shiptest_weapons/sound/ar_cock.ogg'
 	load_sound = 'modular_rimstation/shiptest_weapons/sound/ar_reload.ogg'
 	load_empty_sound = 'modular_rimstation/shiptest_weapons/sound/ar_reload.ogg'
@@ -525,7 +525,7 @@
 	weapon_weight = WEAPON_MEDIUM
 	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
 	force = 10
-	fire_sound = 'modular_rimstation/shiptest_weapons/sound/g36.ogg'
+	fire_sound = 'modular_rimstation/shiptest_weapons/sound/g36.wav'
 	rack_sound = 'modular_rimstation/shiptest_weapons/sound/ar_cock.ogg'
 	load_sound = 'modular_rimstation/shiptest_weapons/sound/ar_reload.ogg'
 	load_empty_sound = 'modular_rimstation/shiptest_weapons/sound/ar_reload.ogg'

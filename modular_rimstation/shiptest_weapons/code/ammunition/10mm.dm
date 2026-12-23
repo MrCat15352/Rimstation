@@ -11,7 +11,8 @@
 	damage = 25
 	armour_penetration = -20
 	stamina = 0
-	speed = 0.4
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.4
 
 /obj/item/ammo_box/magazine/shiptest_stack/c10mm
 	name = "handful of 10mm rounds"
@@ -40,7 +41,7 @@
 	damage = 25
 	armour_penetration = -20
 	stamina = 0
-	speed = 0.45
+	speed = 1 / 0.45
 
 /obj/item/ammo_box/magazine/shiptest_stack/c10mm/surplus
 	name = "handful of 10mm surplus rounds"
@@ -63,7 +64,7 @@
 	damage = 23
 	armour_penetration = 10
 	stamina = 0
-	speed = 0.35
+	speed = 1 / 0.35
 
 /obj/item/ammo_box/magazine/shiptest_stack/c10mm/ap
 	name = "handful of 10mm AP rounds"
@@ -86,7 +87,7 @@
 	damage = 35
 	armour_penetration = -30
 	stamina = 0
-	speed = 0.45
+	speed = 1 / 0.45
 
 /obj/item/ammo_box/magazine/shiptest_stack/c10mm/hp
 	name = "handful of 10mm HP rounds"
@@ -109,7 +110,7 @@
 	damage = 7
 	armour_penetration = -30
 	stamina = 35
-	speed = 0.5
+	speed = 1 / 0.5
 
 /obj/item/ammo_box/magazine/shiptest_stack/c10mm/rubber
 	name = "handful of 10mm rubber rounds"

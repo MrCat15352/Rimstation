@@ -17,7 +17,8 @@
 	projectile_piercing = NONE
 	projectile_phasing = NONE
 	ricochet_chance = 0
-	speed = 0.1
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.1
 
 /obj/item/ammo_casing/energy/shiptest_chrono
 	projectile_type = /obj/projectile/energy/chrono_beam/shiptest

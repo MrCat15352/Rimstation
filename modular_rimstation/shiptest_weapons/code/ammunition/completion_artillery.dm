@@ -1,7 +1,8 @@
 /obj/projectile/bullet/shiptest_artillery
 	name = "80mm shell"
 	icon_state = "mortar"
-	speed = 3
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 3
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_artillery_projectiles_32_32.dmi'
 
 /obj/projectile/bullet/shiptest_artillery/he
@@ -71,7 +72,7 @@
 /obj/projectile/bullet/shiptest_artillery/rocket
 	name = "rocket"
 	icon_state = "rocket"
-	speed = 1
+	speed = 1 / 1
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_artillery_projectiles_32_32.dmi'
 
 /obj/projectile/bullet/shiptest_artillery/rocket/he

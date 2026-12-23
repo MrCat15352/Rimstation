@@ -130,7 +130,7 @@
 	wear_rate = 1.6
 	stock_art = "skm-inteqsmg-stock"
 	stock_x = -6
-	stock_y = 20
+	stock_y = 2
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/mongrel/no_mag
 	spawnwithmagazine = FALSE

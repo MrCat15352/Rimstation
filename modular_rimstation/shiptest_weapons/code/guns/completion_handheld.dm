@@ -1,4 +1,5 @@
 /obj/item/gun/ballistic/shotgun/automatic/combat/shiptest
+	shiptest_controls = TRUE
 	name = "combat shotgun"
 	desc = "A semi-automatic shotgun with tactical furniture and six-shell capacity underneath."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_handheld_32_32.dmi'
@@ -22,6 +23,7 @@
 	projectile_damage_multiplier = 1
 
 /obj/item/gun/ballistic/shotgun/automatic/combat/compact/shiptest
+	shiptest_controls = TRUE
 	name = "compact combat shotgun"
 	desc = "A compact version of the semi-automatic combat shotgun. For close encounters."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_handheld_32_32.dmi'
@@ -31,7 +33,10 @@
 	inhand_icon_state = "shotgun_combat"
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
-	parent_type = /obj/item/gun/ballistic/shotgun/automatic/combat/compact
+	// Compact Rimstation uses a different bolt animation and laser atlas.
+	parent_type = /obj/item/gun/ballistic/shotgun/automatic/combat
+	worn_icon = null
+	worn_icon_state = "cshotgunc"
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/shot/shiptest_com_compact
 	spawn_magazine_type = /obj/item/ammo_box/magazine/internal/shot/shiptest_com_compact
 	weapon_weight = WEAPON_MEDIUM
@@ -61,6 +66,7 @@
 	load_sound = 'modular_rimstation/shiptest_weapons/sound/insert_shell.ogg'
 
 /obj/item/gun/ballistic/shotgun/doublebarrel/presawn/shiptest
+	shiptest_controls = TRUE
 	name = "double-barreled shotgun"
 	desc = "A break action shotgun cut down to the size of a sidearm. While the recoil is even harsher, it offers a lot of power in a very small package. Chambered in 12g."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_handheld_48_32.dmi'
@@ -68,7 +74,7 @@
 	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/completion_left_32_32.dmi'
 	righthand_file = 'modular_rimstation/shiptest_weapons/icons/completion_right_32_32.dmi'
 	inhand_icon_state = "dshotgun_sawn"
-	worn_icon = 'modular_rimstation/shiptest_weapons/icons/completion_worn_32_32.dmi'
+	worn_icon = null
 	worn_icon_state = "dshotgun_sawn"
 	parent_type = /obj/item/gun/ballistic/shotgun/doublebarrel/presawn
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/shot/shiptest_dual_lethal
@@ -87,6 +93,7 @@
 	load_sound = 'modular_rimstation/shiptest_weapons/sound/insert_shell.ogg'
 
 /obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_trabuco
+	shiptest_controls = TRUE
 	name = "six-barreled \"TRABUCO\" shotgun"
 	desc = "Dear fucking god, what the fuck even is this!? The recoil caused by the sheer act of firing this thing would probably kill you, if the gun itself doesn't explode in your face first! Theres a green flag with a blue circle and a yellow diamond around it. Some text in the circle says: \"ORDEM E PROGRESSO.\""
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_handheld_48_32.dmi'
@@ -113,6 +120,7 @@
 	load_sound = 'modular_rimstation/shiptest_weapons/sound/quadinsert.ogg'
 	recoil = 30
 	base_icon_state = "shotgun_brazil"
+	worn_icon_state = "dshotgun"
 
 /obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_trabuco/force_of_nature
 	name = "Force of Nature"
@@ -165,6 +173,7 @@
 	abstract_type = /obj/item/gun/ballistic/shotgun/shiptest_underbarrel
 
 /obj/item/gun/ballistic/shotgun/doublebarrel/shiptest_empty
+	shiptest_controls = TRUE
 	parent_type = /obj/item/gun/ballistic/shotgun/doublebarrel
 	spawn_magazine_type = /obj/item/ammo_box/magazine/internal/shot/shiptest_empty
 
@@ -177,12 +186,13 @@
 	desc = "A basic energy-based gun."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_handheld_32_32.dmi'
 	icon_state = "esniper"
-	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/completion_left_32_32.dmi'
-	righthand_file = 'modular_rimstation/shiptest_weapons/icons/completion_right_32_32.dmi'
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/support_left_32_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/support_right_32_32.dmi'
 	inhand_icon_state = "esniper"
 	parent_type = /obj/item/gun/energy/shiptest/support/particle_rifle
 	cell_type = /obj/item/stock_parts/power_store/cell/shiptest/support_infinite
 	can_charge = FALSE
+	worn_icon_state = "esniper"
 
 /obj/item/gun/energy/shiptest/nanotrasen_standard
 	name = "nanotrasen-sharplite gun"
@@ -205,8 +215,8 @@
 	desc = "This is the SL X-00, an antique laser gun, out of production for decades and well beyond anyone's capacity to recreate. It seems all the high quality materials it was once made of are now scratched up and torn. The nuclear power cell has been removed, and the gun will no longer automatically recharge."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_handheld_48_32.dmi'
 	icon_state = "capgun_brazil"
-	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/completion_left_32_32.dmi'
-	righthand_file = 'modular_rimstation/shiptest_weapons/icons/completion_right_32_32.dmi'
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_left_32_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_right_32_32.dmi'
 	inhand_icon_state = "caplaser"
 	parent_type = /obj/item/gun/energy/shiptest/x00
 	selfcharge = FALSE
@@ -216,8 +226,8 @@
 	desc = "It's somehow modified to have more firemodes."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_handheld_48_32.dmi'
 	icon_state = "capgun_brazil_hos"
-	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/completion_left_32_32.dmi'
-	righthand_file = 'modular_rimstation/shiptest_weapons/icons/completion_right_32_32.dmi'
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_left_32_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_right_32_32.dmi'
 	inhand_icon_state = "hoslaserkill0"
 	parent_type = /obj/item/gun/energy/shiptest/multiphase
 
@@ -226,8 +236,8 @@
 	desc = "This genuine antique laser gun, modified with an experimental suite of alternative firing modes based on the X-01 MultiPhase Energy Gun, is now truly one of the finest weapons in the frontier."
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_handheld_48_32.dmi'
 	icon_state = "capgun_hos"
-	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/completion_left_32_32.dmi'
-	righthand_file = 'modular_rimstation/shiptest_weapons/icons/completion_right_32_32.dmi'
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_left_32_32.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_right_32_32.dmi'
 	inhand_icon_state = "hoslaserkill0"
 	parent_type = /obj/item/gun/energy/shiptest/hos_brazil
 	selfcharge = TRUE

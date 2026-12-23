@@ -31,7 +31,7 @@
 	icon = 'modular_rimstation/shiptest_weapons/icons/completion_special_loads_32_32.dmi'
 	icon_state = "pistol-brass"
 	projectile_type = /obj/projectile/energy/shiptest_plasmabolt
-	parent_type = /obj/item/ammo_casing/caseless
+	parent_type = /obj/item/ammo_casing/caseless/shiptest_static
 	base_icon_state = "pistol-brass"
 
 /obj/item/ammo_box/magazine/shiptest_stack/c46x30mm_bof
@@ -88,7 +88,7 @@
 	pellets = 6
 	variance = 40
 	harmful = FALSE
-	select_name = "netting"
+	select_name = "net"
 	fire_sound = 'modular_rimstation/shiptest_weapons/sound/sharplite-fire.ogg'
 
 /obj/item/ammo_box/shiptest_shuffler
@@ -106,6 +106,7 @@
 	multiple_sprites = AMMO_BOX_PER_BULLET
 	ammo_type = /obj/item/ammo_casing/shiptest/shotgun/buckshot
 	base_icon_state = "buckshot_shuffler"
+	multiple_sprite_use_base = TRUE
 
 /obj/item/ammo_box/magazine/internal/shiptest_rus357
 	parent_type = /obj/item/ammo_box/magazine/internal/cylinder/rus357

@@ -1,4 +1,5 @@
 /obj/item/gun/energy/shiptest
+	shiptest_controls = TRUE
 	abstract_type = /obj/item/gun/energy/shiptest
 	desc_controls = "Use in hand to grip with two hands. Right-click in hand to switch ammunition modes."
 	vary_fire_sound = FALSE
@@ -31,6 +32,11 @@
 	if(shiptest_no_cell || (spawn_without_cell && !shiptest_fixed_cell))
 		chambered = null
 		QDEL_NULL(cell)
+		update_appearance()
+	else if(dead_cell && cell)
+		cell.use(cell.charge, force = TRUE)
+		chambered = null
+		update_appearance()
 	AddComponent(/datum/component/shiptest_cell_socket, cell, shiptest_compatible_cells, replacement_delay = 1.2 SECONDS, fixed_battery = shiptest_fixed_cell)
 	AddComponent(/datum/component/two_handed)
 	AddComponent(/datum/component/scope/shiptest_energy, range_modifier = shiptest_zoom / 7.5, zoom_method = ZOOM_METHOD_ITEM_ACTION, item_action_type = /datum/action/item_action/shiptest_pistol_aim)
@@ -38,8 +44,6 @@
 	RegisterSignal(src, COMSIG_TWOHANDED_UNWIELD, PROC_REF(unwield_shiptest_energy))
 	if(!shiptest_fixed_cell)
 		add_item_action(/datum/action/item_action/shiptest_remove_cell)
-	if(length(ammo_type) > 1)
-		add_item_action(/datum/action/item_action/shiptest_energy_ammunition)
 	if(shiptest_select_automatic || shiptest_select_burst)
 		add_item_action(/datum/action/item_action/shiptest_energy_rate)
 	if(shiptest_start_burst)
@@ -51,7 +55,7 @@
 /obj/item/gun/energy/shiptest/Destroy()
 	if(shiptest_wield_timer)
 		deltimer(shiptest_wield_timer)
-	if(ismob(loc))
+	if(HAS_TRAIT(src, TRAIT_WIELDED) && ismob(loc))
 		var/mob/holder = loc
 		holder.remove_movespeed_modifier(/datum/movespeed_modifier/shiptest_energy_grip)
 	QDEL_NULL(shiptest_autofire)
@@ -64,7 +68,7 @@
 	return SEND_SIGNAL(src, COMSIG_ITEM_ATTACK_SELF, user) & COMPONENT_CANCEL_ATTACK_CHAIN
 
 /obj/item/gun/energy/shiptest/attack_self_secondary(mob/user, modifiers)
-	if(length(ammo_type) > 1)
+	if(can_select && length(ammo_type) > 1)
 		select_fire(user)
 	else if(shiptest_select_burst || shiptest_select_automatic)
 		toggle_shiptest_energy_rate(user)
@@ -123,6 +127,7 @@
 	else
 		return FALSE
 	apply_shiptest_energy_cycle()
+	refresh_shiptest_rate()
 	playsound(src, fire_mode_switch_sound, 50, TRUE)
 	return TRUE
 
@@ -225,17 +230,20 @@
 	return ..()
 
 /datum/action/item_action/shiptest_energy_ammunition
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/weapon_actions.dmi'
+	button_icon_state = "beam1"
 	name = "Switch Energy Mode"
 	desc = "Select the weapon's next energy mode."
 
 /datum/action/item_action/shiptest_energy_ammunition/do_effect(trigger_flags)
-	var/obj/item/gun/energy/shiptest/gun = target
-	if(!owner.is_holding(gun) || gun.firing_burst)
+	var/obj/item/gun/energy/gun = target
+	if(owner.get_active_held_item() != gun || gun.firing_burst || !gun.can_select || length(gun.ammo_type) < 2)
 		return FALSE
 	gun.select_fire(owner)
 	return TRUE
 
 /datum/action/item_action/shiptest_energy_rate
+	parent_type = /datum/action/item_action/shiptest_rate
 	name = "Switch Fire Rate"
 	desc = "Toggle the alternate firing cadence."
 

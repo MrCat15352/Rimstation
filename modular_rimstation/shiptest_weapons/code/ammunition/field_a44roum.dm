@@ -16,7 +16,8 @@
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
 	stamina = 0
-	speed = 0.4
+	// Shiptest uses deciseconds per tile. Rimstation uses tiles per decisecond.
+	speed = 1 / 0.4
 
 /obj/item/ammo_box/magazine/shiptest_stack/a44roum
 	name = "handful of .44 roumain rounds"
@@ -44,7 +45,7 @@
 	ricochets_max = 5
 	ricochet_chance = 0
 	ricochet_decay_damage = 0.5
-	speed = 0.45
+	speed = 1 / 0.45
 
 /obj/item/ammo_box/magazine/shiptest_stack/a44roum/hp
 	name = "handful of .44 roumain hollow point rounds"
@@ -73,7 +74,7 @@
 	ricochets_max = 5
 	ricochet_chance = 30
 	ricochet_decay_damage = 0.5
-	speed = 0.5
+	speed = 1 / 0.5
 
 /obj/item/ammo_box/magazine/shiptest_stack/a44roum/rubber
 	name = "handful of .44 roumain rubber rounds"

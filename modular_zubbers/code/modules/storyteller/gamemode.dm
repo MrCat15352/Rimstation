@@ -51,6 +51,14 @@ SUBSYSTEM_DEF(gamemode)
 		EVENT_TRACK_GHOSTSET = GHOSTSET_MIN_POP
 		)
 
+	/// Configurable multipliers for point gain over time.
+	var/list/point_gain_multipliers = list(
+		EVENT_TRACK_MUNDANE = 1,
+		EVENT_TRACK_MODERATE = 1,
+		EVENT_TRACK_MAJOR = 1,
+		EVENT_TRACK_CREWSET = 1,
+		EVENT_TRACK_GHOSTSET = 1
+		)
 	/// Associative list of control events by their track category. Compiled in Init
 	var/list/event_pools = list()
 
@@ -710,6 +718,31 @@ SUBSYSTEM_DEF(gamemode)
 	min_pop_thresholds[EVENT_TRACK_CREWSET] = CONFIG_GET(number/crewset_min_pop)
 	min_pop_thresholds[EVENT_TRACK_GHOSTSET] = CONFIG_GET(number/ghostset_min_pop)
 
+/// Returns the population component of storyteller point gain for a track.
+/datum/controller/subsystem/gamemode/proc/get_population_frequency_multiplier(track, player_pop)
+	if(!allow_pop_scaling)
+		return 1
+	var/population_threshold = max(0, pop_scale_thresholds[track])
+	if(!population_threshold)
+		return 1
+	var/maximum_penalty = clamp(pop_scale_penalties[track], 0, 100) / 100
+	var/population_ratio = clamp(max(0, player_pop) / population_threshold, 0, 1)
+	return max(0, 1 - maximum_penalty * (1 - population_ratio))
+
+/**
+ * Estimated deciseconds until `track` reaches its point threshold at the last observed gain rate.
+ *
+ * Returns null when the track is gaining nothing, because "never at this rate" is not "right now".
+ */
+/datum/controller/subsystem/gamemode/proc/estimate_track_eta(track)
+	var/gain_per_tick = last_point_gains[track]
+	if(gain_per_tick <= 0)
+		return null
+	var/remaining_points = point_thresholds[track] - event_track_points[track]
+	if(remaining_points <= 0)
+		return 0
+	return (remaining_points / gain_per_tick) * STORYTELLER_WAIT_TIME
+
 /datum/controller/subsystem/gamemode/proc/storyteller_vote_choices()
 	var/client_amount = GLOB.clients.len
 	var/list/choices = list()
@@ -733,7 +766,7 @@ SUBSYSTEM_DEF(gamemode)
 	return choices
 
 /**
- * Turns a vote result into a storyteller type that set_storyteller() will accept.
+ * Turns a vote result into a storyteller key that set_storyteller() will accept.
  *
  * A configured DEFAULT_STORYTELLER outranks the vote, because that entry exists to override it.
  * Anything unusable - no winner, an unknown name, a bad config path - resolves to the default storyteller
@@ -742,7 +775,7 @@ SUBSYSTEM_DEF(gamemode)
 /datum/controller/subsystem/gamemode/proc/resolve_storyteller_choice(winner_name)
 	var/configured_default = CONFIG_GET(string/default_storyteller)
 	if(configured_default)
-		var/configured_type = text2path(configured_default)
+		var/configured_type = findtext(configured_default, "/datum/storyteller/") == 1 ? copytext(configured_default, length("/datum/storyteller/") + 1) : configured_default
 		if(storytellers[configured_type])
 			return configured_type
 		log_config("Configured DEFAULT_STORYTELLER '[configured_default]' is not a valid storyteller type, using the vote result instead.")
@@ -752,7 +785,7 @@ SUBSYSTEM_DEF(gamemode)
 		if(storyboy.name == winner_name)
 			return storyteller_type
 
-	return /datum/storyteller/default
+	return storytellers["default"] ? "default" : "extended"
 
 /datum/controller/subsystem/gamemode/proc/storyteller_vote_result(winner_name)
 	/// Find the winner. init_storyteller() is what refuses to overwrite an admin-set storyteller, not this.

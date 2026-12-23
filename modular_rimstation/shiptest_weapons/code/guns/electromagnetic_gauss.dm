@@ -6,7 +6,7 @@
 	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_left_32_32.dmi'
 	righthand_file = 'modular_rimstation/shiptest_weapons/icons/electromagnetic_right_32_32.dmi'
 	inhand_icon_state = "nt_generic"
-	worn_icon_state = "gun"
+	worn_icon_state = "gauss"
 	shiptest_gauss_cell = /obj/item/stock_parts/power_store/cell/shiptest/standard
 	shiptest_gauss_compatible_cells = list(/obj/item/stock_parts/power_store/cell/shiptest/standard, /obj/item/stock_parts/power_store/cell/shiptest/upgraded, /obj/item/stock_parts/power_store/cell/shiptest/sharplite, /obj/item/stock_parts/power_store/cell/shiptest/sharplite_plus)
 	accepted_magazine_type = /obj/item/ammo_box/magazine/shiptest_field/gauss_gauss
@@ -32,6 +32,7 @@
 	wielded_recoil = 0
 	grip_slowdown = 0.6
 	wield_delay = 1 SECONDS
+	worn_icon = 'modular_rimstation/shiptest_weapons/icons/carried_back.dmi'
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/gauss/no_mag
 	spawnwithmagazine = FALSE
@@ -154,6 +155,7 @@
 	grip_slowdown = 0.6
 	wield_delay = 1 SECONDS
 	wear_minor_threshold = 360
+	worn_icon = null
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/gauss/model_h/no_mag
 	spawnwithmagazine = FALSE
