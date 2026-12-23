@@ -1,6 +1,34 @@
 // 7mm (SAW)
 // BUBBER BUFFS modular_zubbers\code\modules\projectiles\projectile\bullets\lmg.dm
+/datum/acoustic_soundbank/soundbank_7mm
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_indoors_large_close_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/tail_urban_city_close_01.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/tail_urban_city_far_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_indoors_large_close_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 44
+	tail_range = 4
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
+/datum/acoustic_soundbank/soundbank_7mm_suppressed
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_sniper_02.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 32
+	tail_range = 3
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
 /obj/item/ammo_casing/m7mm
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_7mm
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_7mm_suppressed
 	name = "7mm bullet casing"
 	desc = "A 7mm bullet casing."
 	icon_state = "762-casing"

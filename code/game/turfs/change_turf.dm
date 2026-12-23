@@ -98,6 +98,10 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 
 	var/old_bp = blueprint_data
 	var/old_acoustic_auto_profile = acoustic_auto_profile
+	var/old_acoustic_room_profile = acoustic_room_profile
+	var/old_acoustic_material = acoustic_material
+	var/list/old_acoustic_absorption_list = acoustic_absorption
+	var/old_acoustic_absorption = islist(acoustic_absorption) ? old_acoustic_absorption_list.Copy() : acoustic_absorption
 	blueprint_data = null
 
 	var/list/old_baseturfs = baseturfs
@@ -106,7 +110,8 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	weak_reference = null
 
 	var/list/post_change_callbacks = list()
-	GLOB.acoustic_system?.invalidate_turf(src)
+	if(GLOB.acoustic_system)
+		GLOB.acoustic_system.get_host_adapter().handle_turf_replaced(GLOB.acoustic_system, src)
 	SEND_SIGNAL(src, COMSIG_TURF_CHANGE, path, new_baseturfs, flags, post_change_callbacks)
 
 	changing_turf = TRUE
@@ -119,6 +124,9 @@ GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, typecacheof(list(
 	var/turf/new_turf = new path(src, old_listen_lookup, old_signal_procs)
 	new_turf.turf_flags |= carryover_turf_flags
 	new_turf.acoustic_auto_profile = old_acoustic_auto_profile
+	new_turf.acoustic_room_profile = old_acoustic_room_profile
+	new_turf.acoustic_material = old_acoustic_material
+	new_turf.acoustic_absorption = old_acoustic_absorption
 
 	for(var/datum/callback/callback as anything in post_change_callbacks)
 		callback.InvokeAsync(new_turf)

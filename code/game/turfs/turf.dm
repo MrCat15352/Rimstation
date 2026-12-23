@@ -115,8 +115,12 @@ GLOBAL_LIST_EMPTY(station_turfs)
 
 	/// Overrides the sound played when a casing bounces on this turf. Null uses the casing's sound.
 	var/override_shell_bounce_sound = null
-	/// Acoustic room profile for this tile. This is separate from the area's ambience profile.
+	/// Acoustic room profile for this tile. This overrides the containing area's explicit profile.
 	var/acoustic_room_profile
+	/// Optional authored surface class: grass, carpet, wood, concrete, stone, metal, or other.
+	var/acoustic_material
+	/// Optional absorption coefficient: scalar 0..1 or list(low, mid, high), each 0..1.
+	var/acoustic_absorption
 	/// Marks template/mapgen turf for automatic room profiling without mapper-authored area settings.
 	var/acoustic_auto_profile = FALSE
 	/// Runtime-filled BYOND reverb environment assigned by the acoustic room resolver.

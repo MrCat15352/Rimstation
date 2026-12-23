@@ -25,6 +25,7 @@ var mc_tab_parts = [['Loading...']];
 var href_token = null;
 var verb_tabs = [];
 var verbs = [['', '']]; // list with a list inside
+var verb_search_query = '';
 var tickets = [];
 var interviewManager = { status: '', interviews: [] };
 var sdql2 = [];
@@ -176,6 +177,20 @@ function verbs_cat_check(cat) {
   }
 }
 
+function is_verb_available(part) {
+  // BYOND serializes DM FALSE as numeric 0, not necessarily JS false.
+  // Older two-field entries are ordinary, available verbs.
+  return part.length <= 2 || !!part[2];
+}
+
+// Tabs with dedicated renderers are not verb-category tabs, even if the
+// server also tracks them in verb_tabs for panel synchronization.
+var NON_VERB_TABS = ['Status', 'MC', 'Tickets', 'SDQL2', 'Debug Stat Panel'];
+
+function is_verb_tab(tab) {
+  return verb_tabs.includes(tab) && !NON_VERB_TABS.includes(tab);
+}
+
 function findVerbindex(name, verblist) {
   for (var i = 0; i < verblist.length; i++) {
     var part = verblist[i];
@@ -214,11 +229,17 @@ function tab_change(tab) {
   if (tab == current_tab) return;
   if (document.getElementById(current_tab))
     document.getElementById(current_tab).className = 'button'; // disable active on last button
+  // Match Rivermist's behavior: the search belongs to the selected verb tab.
+  // Switching tabs starts a fresh search instead of leaking the old query.
+  verb_search_query = '';
+  if (verbSearchInput) verbSearchInput.value = '';
+  var searchContainer = document.getElementById('verb-search-container');
+  if (searchContainer) searchContainer.style.display = is_verb_tab(tab) ? '' : 'none';
   current_tab = tab;
   set_byond_tab(tab);
   if (document.getElementById(tab))
     document.getElementById(tab).className = 'button active'; // make current button active
-  var verb_tabs_thingy = verb_tabs.includes(tab);
+  var verb_tabs_thingy = is_verb_tab(tab);
   statcontentdiv.className = 'statcontent';
   if (tab == 'Status') {
     draw_status();
@@ -644,6 +665,72 @@ function make_verb_onclick(command) {
 }
 
 function draw_verbs(cat) {
+  var query = (verb_search_query || '').toLowerCase();
+  if (query) {
+    statcontentdiv.textContent = '';
+    var grouped = {};
+    var matchCount = 0;
+    var searchCategory = cat;
+    if (split_admin_tabs && searchCategory.lastIndexOf('.') != -1) {
+      var selectedParts = searchCategory.split('.');
+      if (selectedParts[0] === 'Admin') searchCategory = selectedParts.slice(1).join('.');
+    }
+
+    for (var i = 0; i < verbs.length; i++) {
+      var part = verbs[i];
+      var command = part[1];
+      if (!command || command.toLowerCase().indexOf(query) === -1) continue;
+
+      var category = part[0] || 'Other';
+      if (split_admin_tabs && category.indexOf('Admin.') === 0) {
+        category = category.substring(6);
+      }
+      // Search only this tab, including its nested subcategories.
+      if (category !== searchCategory && category.indexOf(searchCategory + '.') !== 0) continue;
+
+      var subCategory = category === searchCategory ? '' : category.substring(searchCategory.length + 1).split('.')[0];
+      var groupName = subCategory || searchCategory;
+      if (!grouped[groupName]) grouped[groupName] = document.createElement('div');
+      grouped[groupName].className = 'grid-container';
+
+      var available = is_verb_available(part);
+      var item = document.createElement('a');
+      item.className = available ? 'grid-item' : 'grid-item unavailable';
+      if (available) {
+        item.href = '#';
+        item.onclick = make_verb_onclick(command.replace(/\s/g, '-'));
+      } else {
+        item.setAttribute('aria-disabled', 'true');
+        item.title = part[3] || 'Not currently available to this character.';
+      }
+      var label = document.createElement('span');
+      label.textContent = command;
+      label.className = 'grid-item-text';
+      item.appendChild(label);
+      grouped[groupName].appendChild(item);
+      matchCount++;
+    }
+
+    var categories = Object.keys(grouped).sort(function (a, b) {
+      return a.toLowerCase().localeCompare(b.toLowerCase());
+    });
+    for (var c = 0; c < categories.length; c++) {
+      if (categories[c] !== searchCategory) {
+        var header = document.createElement('h3');
+        header.textContent = categories[c];
+        statcontentdiv.appendChild(header);
+      }
+      statcontentdiv.appendChild(grouped[categories[c]]);
+    }
+    if (!matchCount) {
+      var empty = document.createElement('div');
+      empty.className = 'verb-search-empty';
+      empty.textContent = 'No matching verbs in this tab.';
+      statcontentdiv.appendChild(empty);
+    }
+    return;
+  }
+
   statcontentdiv.textContent = '';
   var table = document.createElement('div');
   var additions = {}; // additional sub-categories to be rendered
@@ -665,6 +752,7 @@ function draw_verbs(cat) {
 
     if (
       command &&
+      is_verb_available(part) &&
       name.lastIndexOf(cat, 0) != -1 &&
       (name.length == cat.length || name.charAt(cat.length) == '.')
     ) {
@@ -730,7 +818,13 @@ function set_tabs_style(style) {
   }
 }
 
-function restoreFocus() {
+function restoreFocus(event) {
+  // The search field must retain keyboard focus while the user types.
+  // The stat-panel's global focus recovery otherwise steals it after each key.
+  var target = event && event.target;
+  if (target && (target.id === 'verb-search' || target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+    return;
+  }
   run_after_focus(() => {
     Byond.winset('map', {
       focus: true,
@@ -756,6 +850,7 @@ function add_verb_list(payload) {
   to_add.sort(); // sort what we're adding
   for (var i = 0; i < to_add.length; i++) {
     var part = to_add[i];
+    var unavailable = part.length > 2 && !is_verb_available(part);
     if (!part[0]) continue;
     var category = part[0];
     if (category.indexOf('.') != -1) {
@@ -764,6 +859,11 @@ function add_verb_list(payload) {
       else category = splitName[0];
     }
     if (findVerbindex(part[1], verbs)) continue;
+    if (unavailable) {
+      // Keep unavailable entries searchable without creating tabs for them.
+      verbs.push(part);
+      continue;
+    }
     if (verb_tabs.includes(category)) {
       verbs.push(part);
       if (current_tab == category) {
@@ -775,6 +875,24 @@ function add_verb_list(payload) {
       createStatusTab(category);
     }
   }
+  if (verb_search_query) draw_verbs(current_tab);
+}
+
+var verbSearchInput = document.getElementById('verb-search');
+if (verbSearchInput) {
+  var initialSearchContainer = document.getElementById('verb-search-container');
+  if (initialSearchContainer) initialSearchContainer.style.display = 'none';
+  verbSearchInput.addEventListener('input', function () {
+    verb_search_query = this.value.trim();
+    if (verb_search_query) {
+      draw_verbs(current_tab);
+      return;
+    }
+    // Restore the selected tab's normal view when the query is cleared.
+    var selectedTab = current_tab || defaultTab;
+    current_tab = null;
+    tab_change(selectedTab);
+  });
 }
 
 document.addEventListener('mouseup', restoreFocus);

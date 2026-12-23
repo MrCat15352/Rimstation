@@ -383,10 +383,10 @@
 		else
 			impact_sound = target.impact_sound
 			get_sfx()
-		playsound(src, get_sfx_skyrat(impact_sound), vol_by_damage(), TRUE, -1)
+		playsound(src, get_sfx_skyrat(impact_sound), vol_by_damage(), TRUE, -1, acoustic_profile = /datum/acoustic_event_profile/projectile_impact)
 
 		if(isturf(target) && hitsound_wall)
-			playsound(src, hitsound_wall, clamp(vol_by_damage() + (suppressed ? 0 : 20), 0, 100), TRUE, -1)
+			playsound(src, hitsound_wall, clamp(vol_by_damage() + (suppressed ? 0 : 20), 0, 100), TRUE, -1, acoustic_profile = /datum/acoustic_event_profile/projectile_impact)
 	// SKYRAT EDIT ADDITION END
 
 	if(damage > 0 && (damage_type == BRUTE || damage_type == BURN) && iswallturf(target_turf) && prob(75))

@@ -39,6 +39,12 @@
 	var/vary_fire_sound = TRUE
 	var/fire_sound_volume = 50
 	var/fire_sound_acoustic_profile = /datum/acoustic_event_profile/weapon_report
+	/// Exact casing captured at the firing boundary; avoids relying on chamber state after casing ejection/racking.
+	var/obj/item/ammo_casing/acoustic_firing_casing = null
+	/// Reserved channel for this gun's currently playing acoustic tail.
+	var/acoustic_tail_channel = null
+	/// Timer that releases the reserved tail channel after the sample finishes.
+	var/acoustic_tail_timer = null
 	var/dry_fire_sound = 'sound/items/weapons/gun/general/dry_fire.ogg'
 	var/dry_fire_sound_volume = 30
 	/// Whether or not a message is displayed when fired
@@ -130,6 +136,12 @@
 	RegisterSignal(src, COMSIG_ITEM_IN_UNWRAPPED_TRAITOR_MAIL, PROC_REF(on_mail_unwrap))
 
 /obj/item/gun/Destroy()
+	if(acoustic_tail_timer)
+		deltimer(acoustic_tail_timer)
+		acoustic_tail_timer = null
+	if(acoustic_tail_channel)
+		SSsounds.free_sound_channel(acoustic_tail_channel)
+		acoustic_tail_channel = null
 	if(isobj(pin)) //Can still be the initial path, then we skip
 		QDEL_NULL(pin)
 	QDEL_NULL(chambered)
@@ -232,35 +244,73 @@
 
 /obj/item/gun/proc/shoot_with_empty_chamber(mob/living/user as mob|obj)
 	balloon_alert_to_hearers("*click*")
-	playsound(src, dry_fire_sound, dry_fire_sound_volume, TRUE)
+	playsound(src, dry_fire_sound, dry_fire_sound_volume, TRUE, acoustic_profile = /datum/acoustic_event_profile/weapon_handling)
 
 /obj/item/gun/proc/fire_sounds(list/precomputed_listeners = null)
 	var/sound_to_play = suppressed ? suppressed_sound : fire_sound
 	if(suppressed)
-		playsound(src, sound_to_play, suppressed_volume, vary_fire_sound, ignore_walls = FALSE, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0)
+		playsound(src, sound_to_play, suppressed_volume, vary_fire_sound, extrarange = SILENCED_SOUND_EXTRARANGE, falloff_distance = 0, acoustic_profile = /datum/acoustic_event_profile/weapon_report, precomputed_listeners = precomputed_listeners, use_precomputed_listeners = !isnull(precomputed_listeners))
 	else
 		playsound(src, sound_to_play, fire_sound_volume, vary_fire_sound, acoustic_profile = fire_sound_acoustic_profile, precomputed_listeners = precomputed_listeners, use_precomputed_listeners = !isnull(precomputed_listeners))
 	return sound_to_play
 
 /// Selects a tail from the fired casing's bank using the firing room's exact tail class.
 /// A missing casing bank or room entry intentionally means no tail; weapon defaults are not substituted.
-/obj/item/gun/proc/play_fire_sound_tail(turf/firing_origin, was_suppressed = FALSE, list/precomputed_listeners = null)
-	if(!firing_origin || !chambered)
+/obj/item/gun/proc/play_fire_sound_tail(turf/firing_origin, was_suppressed = FALSE, list/precomputed_listeners = null, obj/item/ammo_casing/fired_ammunition = null)
+	if(!firing_origin)
+		return
+	// An active tail does not block the next shot. Reuse the weapon's reserved channel;
+	// playsound() on that channel replaces the previous tail instance for each listener.
+	// Do not spend sound channels or propagation work on tails in vacuum or a space room.
+	if(istype(firing_origin, /turf/open/space))
+		return
+	var/datum/gas_mixture/source_air = firing_origin.return_air()
+	if(!source_air || source_air.return_pressure() < SOUND_MINIMUM_PRESSURE)
 		return
 	var/datum/acoustic_room_profile/source_room = GLOB.acoustic_system.get_room_profile(firing_origin)
-	if(!source_room)
+	if(!source_room || istype(source_room, /datum/acoustic_room_profile/space))
 		return
-	var/datum/acoustic_soundbank/soundbank = GLOB.acoustic_system.get_ammunition_soundbank(chambered, was_suppressed)
+	if(!fired_ammunition)
+		fired_ammunition = acoustic_firing_casing || chambered
+	if(!fired_ammunition)
+		return
+	var/datum/acoustic_soundbank/soundbank = GLOB.acoustic_system.get_ammunition_soundbank(fired_ammunition, was_suppressed)
 	if(!soundbank)
 		return
-	var/tail_sound = GLOB.acoustic_system.get_ammunition_room_tail(chambered, source_room, was_suppressed)
+	var/tail_sound = soundbank.room_tails[source_room.room_sound_tail]
 	if(!tail_sound)
 		return
+	// Reserve a channel only while this tail is actually playing. Reusing the same
+	// channel for this gun prevents automatic fire from consuming one channel per shot.
+	if(!acoustic_tail_channel)
+		acoustic_tail_channel = SSsounds.reserve_sound_channel()
+	if(!acoustic_tail_channel)
+		return
+	// The reserved channel is deliberately reused on every shot. Cancel the previous
+	// release timer before retriggering, otherwise it could free the channel while this
+	// newer tail is still playing.
+	if(acoustic_tail_timer)
+		deltimer(acoustic_tail_timer)
+		acoustic_tail_timer = null
 	var/origin_x = firing_origin.x
 	var/origin_y = firing_origin.y
 	var/origin_z = firing_origin.z
-	// Queue the exact ammunition/environment tail as the report begins.
-	play_weapon_sound_tail(origin_x, origin_y, origin_z, tail_sound, soundbank.tail_volume, FALSE, soundbank.tail_range, soundbank.tail_acoustic_profile, precomputed_listeners)
+	play_weapon_sound_tail(origin_x, origin_y, origin_z, tail_sound, soundbank.tail_volume, FALSE, soundbank.tail_range, soundbank.tail_acoustic_profile, precomputed_listeners, acoustic_tail_channel)
+	// get_sound_length returns deciseconds (the ambience subsystem consumes it directly
+	// as a decisecond cooldown); addtimer also uses deciseconds. Keep a conservative
+	// fallback for builds without rust_g or assets whose duration cannot be resolved.
+	var/tail_lifetime = 30
+	if(RUST_G)
+		var/tail_duration = SSsounds.get_sound_length(tail_sound)
+		if(tail_duration > 0)
+			tail_lifetime = max(1, round(tail_duration) + 1)
+	acoustic_tail_timer = addtimer(CALLBACK(src, PROC_REF(release_acoustic_tail_channel)), tail_lifetime, TIMER_STOPPABLE)
+
+/obj/item/gun/proc/release_acoustic_tail_channel()
+	acoustic_tail_timer = null
+	if(acoustic_tail_channel)
+		SSsounds.free_sound_channel(acoustic_tail_channel)
+		acoustic_tail_channel = null
 
 /obj/item/gun/proc/muzzle_flash_on()
 	if (can_muzzle_flash)
@@ -278,21 +328,27 @@
 		simulate_recoil(user, recoil, actual_angle)
 	var/turf/firing_origin = get_turf(src)
 	var/list/shot_sound_listeners
-	if(!suppressed && firing_origin)
-		// The report and optional tail share one spatial listener query. Their individual
-		// playsound calls still enforce their own propagation maps and audible ranges.
-		var/datum/acoustic_event_profile/report_profile = GLOB.acoustic_system.get_event_profile(fire_sound_acoustic_profile)
-		var/report_listener_range = SOUND_RANGE * (report_profile ? report_profile.range_multiplier : 1)
+	var/obj/item/ammo_casing/fired_ammunition = acoustic_firing_casing || chambered
+	// Suppressed ballistic shots previously skipped this shared query. The report and
+	// tail then each performed their own listener discovery, doubling the spatial lookup
+	// cost during automatic fire. Discover one superset for both layers.
+	var/needs_shared_weapon_listeners = !suppressed || istype(src, /obj/item/gun/ballistic)
+	if(firing_origin && needs_shared_weapon_listeners)
+		var/report_profile_path = suppressed ? /datum/acoustic_event_profile/weapon_report : fire_sound_acoustic_profile
+		var/datum/acoustic_event_profile/report_profile = GLOB.acoustic_system.get_event_profile(report_profile_path)
+		var/report_base_range = SOUND_RANGE + (suppressed ? SILENCED_SOUND_EXTRARANGE : 0)
+		var/report_listener_range = report_base_range * (report_profile ? report_profile.range_multiplier : 1)
 		var/combined_listener_range = report_listener_range
 		var/datum/acoustic_room_profile/source_room = GLOB.acoustic_system.get_room_profile(firing_origin)
-		var/datum/acoustic_soundbank/soundbank = GLOB.acoustic_system.get_ammunition_soundbank(chambered, FALSE)
+		var/datum/acoustic_soundbank/soundbank = GLOB.acoustic_system.get_ammunition_soundbank(fired_ammunition, !!suppressed)
 		var/tail_sound_for_range = (source_room && soundbank) ? soundbank.room_tails[source_room.room_sound_tail] : null
 		if(tail_sound_for_range)
 			var/datum/acoustic_event_profile/tail_profile = GLOB.acoustic_system.get_event_profile(soundbank.tail_acoustic_profile)
 			var/tail_listener_range = (SOUND_RANGE + soundbank.tail_range) * (tail_profile ? tail_profile.range_multiplier : 1)
 			combined_listener_range = max(combined_listener_range, tail_listener_range)
 		shot_sound_listeners = get_acoustic_sound_listener_candidates(firing_origin, combined_listener_range)
-	play_fire_sound_tail(firing_origin, !!suppressed, shot_sound_listeners)
+	play_fire_sound_tail(firing_origin, !!suppressed, shot_sound_listeners, fired_ammunition)
+	acoustic_firing_casing = null
 	fire_sounds(shot_sound_listeners)
 	muzzle_flash_on()
 	if(suppressed || !message)
@@ -538,11 +594,15 @@
 	else //Smart spread
 		sprd = round((((burst_spread_mult/burst_size) * iteration) - (0.5 + (burst_spread_mult * 0.25))) * (random_spread))
 	before_firing(target,user)
+	if(istype(src, /obj/item/gun/ballistic))
+		acoustic_firing_casing = chambered
 	if(!chambered.fire_casing(target, user, params, 0, suppressed, zone_override, sprd, src))
+		acoustic_firing_casing = null
 		shoot_with_empty_chamber(user)
 		firing_burst = FALSE
 		return FALSE
 	shoot_live_shot(user, get_dist(user, target) <= 1, target, message)
+	acoustic_firing_casing = null
 	if (iteration >= burst_size)
 		firing_burst = FALSE
 

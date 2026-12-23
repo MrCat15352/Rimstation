@@ -1,6 +1,34 @@
 // Junk
 
+/datum/acoustic_soundbank/soundbank_junk
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_close_06.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/tail_urban_town_mid_04.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/tail_indoors_large_close_01.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_indoors_small_close_06.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/noise_field_close_end_02.ogg',
+	)
+	tail_volume = 26
+	tail_range = 2
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
+/datum/acoustic_soundbank/soundbank_junk_suppressed
+	room_tails = list(
+		"middle" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"reflective" = 'sound/weapons/gun/acoustic_tails/reflection_sniper_02.ogg',
+		"large" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+		"tunnel" = 'sound/weapons/gun/acoustic_tails/noise_field_mid_end_02.ogg',
+		"dull" = 'sound/weapons/gun/acoustic_tails/tail_suppressed_sniper_01.ogg',
+		"open_space" = 'sound/weapons/gun/acoustic_tails/sniper_core_distant_outside_03.ogg',
+	)
+	tail_volume = 19
+	tail_range = 1
+	tail_acoustic_profile = /datum/acoustic_event_profile/weapon_tail
+
 /obj/item/ammo_casing/junk
+	acoustic_soundbank = /datum/acoustic_soundbank/soundbank_junk
+	acoustic_soundbank_suppressed = /datum/acoustic_soundbank/soundbank_junk_suppressed
 	name = "improvised junk round"
 	desc = "What is in the shell? Shoot it to find out."
 	icon_state = "improvshell"

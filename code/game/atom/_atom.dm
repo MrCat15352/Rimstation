@@ -730,6 +730,14 @@
 	. = density
 	density = new_value
 	SEND_SIGNAL(src, COMSIG_ATOM_DENSITY_CHANGED)
+	// Objects that were initially non-dense have no acoustic movement listener.
+	// Register one on the first transition into an acoustic boundary state.
+	if(ismovable(src))
+		var/atom/movable/moved_atom = src
+		if(moved_atom.register_acoustic_boundary_signals())
+			GLOB.acoustic_system?.invalidate_turf(get_turf(src))
+	else if(isturf(src))
+		GLOB.acoustic_system?.invalidate_turf(src)
 
 ///Setter for the `base_pixel_x` variable to append behavior related to its changing.
 /atom/proc/set_base_pixel_x(new_value)
