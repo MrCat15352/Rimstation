@@ -199,6 +199,8 @@
 		select_fire(user)
 
 /obj/item/gun/energy/can_shoot()
+	if(rim_build && !rim_build.complete())
+		return FALSE
 	var/obj/item/ammo_casing/energy/shot = ammo_type[select]
 	return !QDELETED(cell) ? (cell.charge >= shot.e_cost) : FALSE
 

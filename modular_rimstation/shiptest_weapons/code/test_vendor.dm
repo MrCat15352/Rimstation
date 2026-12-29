@@ -15,6 +15,11 @@
 			"name" = "Loaded weapons",
 			"icon" = "gun",
 			"products" = list(
+				/obj/item/gun/ballistic/automatic/pistol = 5,
+				/obj/item/gun/energy/shiptest/e80 = 5,
+				/obj/item/storage/box/rim_gun_parts = 10,
+				/obj/item/storage/box/rim_gun_parts/pm = 10,
+				/obj/item/storage/box/rim_gun_parts/e80 = 10,
 				/obj/item/gun/ballistic/automatic/pistol/shiptest_disposable = 5,
 				/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/himehabu = 5,
 				/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/m17 = 5,
@@ -442,6 +447,7 @@
 			"name" = "Attachments",
 			"icon" = "wrench",
 			"products" = list(
+				/obj/item/toy/crayon/spraycan = 20,
 				/obj/item/shiptest_cm23_laser_sight = 5,
 				/obj/item/suppressor/shiptest_cobra = 5,
 				/obj/item/knife/combat = 10,
@@ -671,6 +677,7 @@
 				/obj/item/ammo_box/magazine/shiptest_field/m57_39_asp = 10,
 				/obj/item/ammo_box/magazine/shiptest_field/m57_39_sidewinder = 10,
 				/obj/item/ammo_box/magazine/shiptest_field/skm_762_40 = 10,
+				/obj/item/ammo_box/magazine/m9mm = 10,
 				/obj/item/ammo_box/magazine/shiptest_field/skm_762_40/drum = 10,
 				/obj/item/ammo_box/magazine/shiptest_field/skm_762_40/extended = 10,
 				/obj/item/ammo_box/magazine/shiptest_field/cm40_762_40_box = 10,

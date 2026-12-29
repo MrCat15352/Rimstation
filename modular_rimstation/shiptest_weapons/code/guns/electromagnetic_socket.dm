@@ -52,6 +52,7 @@
 		energy_gun.cell = battery
 		energy_gun.chambered = null
 		energy_gun.recharge_newshot(TRUE)
+		SEND_SIGNAL(energy_gun, COMSIG_UPDATE_AMMO_HUD)
 	var/datum/action/item_action/shiptest_remove_cell/action = locate() in gun.actions
 	if(action)
 		gun.grant_action_to_bearer(action)

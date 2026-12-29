@@ -32,6 +32,9 @@
 	var/obj/item/gun/rifle = receiver
 	if(!is_type_in_typecache(rifle, allowed_rifles) || rifle.w_class < WEIGHT_CLASS_BULKY)
 		return NONE
+	if(rifle.rim_build)
+		rifle.balloon_alert(user, "нет крепления для модуля!")
+		return ITEM_INTERACT_BLOCKING
 	var/obj/item/gun/ballistic/automatic/shiptest_hydra/hydra = rifle
 	var/datum/component/seclite_attachable/rail_light = rifle.GetComponent(/datum/component/seclite_attachable)
 	if(mounted_rifle || rifle.GetComponent(/datum/component/shiptest_underbarrel_rail) || (istype(hydra) && (hydra.rail_launcher || rail_light?.light)))

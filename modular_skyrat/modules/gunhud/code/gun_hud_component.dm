@@ -100,6 +100,10 @@
 		hud.icon_state = "eammo_counter"
 		hud.cut_overlays()
 		hud.maptext_x = -12
+		if(!pew.cell?.maxcharge)
+			hud.icon_state = "eammo_counter_empty"
+			hud.maptext = null
+			return
 		var/obj/item/ammo_casing/energy/shot = pew.ammo_type[pew.select]
 		var/batt_percent = FLOOR(clamp(pew.cell.charge / pew.cell.maxcharge, 0, 1) * 100, 1)
 		var/shot_cost_percent = FLOOR(clamp(shot.e_cost / pew.cell.maxcharge, 0, 1) * 100, 1)

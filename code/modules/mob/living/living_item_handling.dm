@@ -65,7 +65,8 @@
 					return FALSE
 	else
 		thrown_thing = held_item.on_thrown(src, target)
-	if(!thrown_thing)
+	// Dropping a temporary item (e.g. a CTF gun) can delete it during on_thrown().
+	if(QDELETED(thrown_thing))
 		return FALSE
 	if(isliving(thrown_thing))
 		var/turf/start_T = get_turf(loc) //Get the start and target tile for the descriptors
