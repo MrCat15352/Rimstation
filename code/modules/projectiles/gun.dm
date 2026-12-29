@@ -138,7 +138,6 @@
 	RegisterSignal(src, COMSIG_ITEM_IN_UNWRAPPED_TRAITOR_MAIL, PROC_REF(on_mail_unwrap))
 
 /obj/item/gun/Destroy()
-	QDEL_NULL(rim_build)
 	if(acoustic_tail_timer)
 		deltimer(acoustic_tail_timer)
 		acoustic_tail_timer = null
@@ -486,10 +485,6 @@
 /obj/item/gun/proc/fire_gun(atom/target, mob/living/user, flag, params)
 	if(QDELETED(target))
 		return NONE
-	if(rim_build && !rim_build.complete())
-		if(user)
-			balloon_alert(user, "оружие не собрано!")
-		return ITEM_INTERACT_BLOCKING
 	if(firing_burst)
 		return NONE
 
@@ -577,7 +572,7 @@
 	SEND_SIGNAL(src, COMSIG_GUN_REPLENISHED_CHARGE)
 
 /obj/item/gun/proc/process_burst(mob/living/user, atom/target, message = TRUE, params=null, zone_override = "", random_spread = 0, burst_spread_mult = 0, iteration = 0)
-	if(!user || !firing_burst || (rim_build && !rim_build.complete()))
+	if(!user || !firing_burst)
 		firing_burst = FALSE
 		return FALSE
 	if(!issilicon(user))
@@ -651,9 +646,6 @@
 
 ///returns true if the gun successfully fires
 /obj/item/gun/proc/process_fire(atom/target, mob/living/user, message = TRUE, params = null, zone_override = "", bonus_spread = 0)
-	// Direct and delayed fire paths can bypass fire_gun().
-	if(rim_build && !rim_build.complete())
-		return NONE
 	var/base_bonus_spread = 0
 	if(user)
 		var/list/bonus_spread_values = list(base_bonus_spread, bonus_spread)

@@ -190,3 +190,30 @@
 
 /obj/item/gun/energy/shiptest/e11/empty_cell
 	dead_cell = TRUE
+
+/obj/item/gun/energy/shiptest/e80
+	name = "\improper E-80"
+	desc = "A hybrid energy rifle with a removable power cell and selectable disabler and laser modes."
+	icon = 'modular_rimstation/shiptest_weapons/icons/e80_world.dmi'
+	icon_state = "e80"
+	lefthand_file = 'modular_rimstation/shiptest_weapons/icons/e80_left.dmi'
+	righthand_file = 'modular_rimstation/shiptest_weapons/icons/e80_right.dmi'
+	inhand_icon_state = "e80"
+	worn_icon_state = "gun"
+	ammo_type = list(/obj/item/ammo_casing/energy/shiptest/disabler, /obj/item/ammo_casing/energy/shiptest/laser/eoehoma)
+	cell_type = /obj/item/stock_parts/power_store/cell/shiptest/standard
+	shiptest_compatible_cells = list(/obj/item/stock_parts/power_store/cell/shiptest/standard, /obj/item/stock_parts/power_store/cell/shiptest/upgraded)
+	w_class = WEIGHT_CLASS_NORMAL
+	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
+	force = 10
+	throwforce = 5
+	spread = 4
+	shiptest_wielded_spread = 2
+
+/obj/item/gun/energy/shiptest/e80/update_icon_state()
+	. = ..()
+	// The world sprite already uses the standard cell overlay.
+	var/hand_state = cell ? initial(inhand_icon_state) : "e80_no_cell"
+	if(inhand_icon_state != hand_state)
+		inhand_icon_state = hand_state
+		update_slot_icon()

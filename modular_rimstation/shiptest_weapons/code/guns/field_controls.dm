@@ -1,6 +1,4 @@
 /obj/item/gun/ballistic/automatic/shiptest_smg/proc/has_bipod_support(mob/living/user)
-	if(rim_build && !rim_build.mounted("barrel"))
-		return FALSE
 	if(!user.is_holding(src) || !HAS_TRAIT(src, TRAIT_WIELDED) || wield_timer)
 		return FALSE
 	if(user.body_position == LYING_DOWN)

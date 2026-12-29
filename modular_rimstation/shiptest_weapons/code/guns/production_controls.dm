@@ -1,7 +1,5 @@
 /obj/item/gun/ballistic/automatic/shiptest_smg/update_overlays()
 	. = ..()
-	if(rim_build)
-		return
 	var/bipod_overlay = bipod_user ? field_deployed_overlay : field_folded_overlay
 	if(bipod_overlay)
 		. += bipod_overlay
@@ -29,8 +27,6 @@
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/proc/toggle_folding_stock(mob/user)
 	if(!stock_art || !user.is_holding(src))
-		return FALSE
-	if(rim_build && !rim_build.mounted("stock"))
 		return FALSE
 	stock_extended = !stock_extended
 	update_weight_class(initial(w_class) + stock_extended)

@@ -17,9 +17,6 @@
 			"products" = list(
 				/obj/item/gun/ballistic/automatic/pistol = 5,
 				/obj/item/gun/energy/shiptest/e80 = 5,
-				/obj/item/storage/box/rim_gun_parts = 10,
-				/obj/item/storage/box/rim_gun_parts/pm = 10,
-				/obj/item/storage/box/rim_gun_parts/e80 = 10,
 				/obj/item/gun/ballistic/automatic/pistol/shiptest_disposable = 5,
 				/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/himehabu = 5,
 				/obj/item/gun/ballistic/automatic/pistol/shiptest/serviceable/m17 = 5,

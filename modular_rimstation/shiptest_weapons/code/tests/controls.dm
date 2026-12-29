@@ -49,6 +49,68 @@
 	TEST_ASSERT(user.equip_to_slot_if_possible(rifle, ITEM_SLOT_BACK), "Failed check for user equip to slot if possible.")
 	TEST_ASSERT_NULL(safety.owner, "Safety owner should be cleared.")
 
+/datum/unit_test/shiptest_native_attachments/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/gun/ballistic/automatic/pistol/pistol = allocate(/obj/item/gun/ballistic/automatic/pistol)
+	var/obj/item/suppressor/silencer = allocate(/obj/item/suppressor)
+	user.put_in_active_hand(pistol)
+	user.put_in_inactive_hand(silencer)
+	TEST_ASSERT_EQUAL(pistol.click_alt_secondary(user), NONE, "Alt-RMB intercepted on the Makarov.")
+	TEST_ASSERT_EQUAL(pistol.item_interaction(user, silencer, list()), ITEM_INTERACT_SUCCESS, "Cannot fit a suppressor directly to the Makarov.")
+	TEST_ASSERT_EQUAL(pistol.suppressor, silencer, "The Makarov did not retain its suppressor.")
+	user.dropItemToGround(pistol, TRUE)
+
+	var/obj/item/shiptest_accessory/scope/sight = allocate(/obj/item/shiptest_accessory/scope)
+	for(var/gun_type in list(
+		/obj/item/gun/ballistic/automatic/shiptest_smg/skm24,
+		/obj/item/gun/ballistic/automatic/shiptest_smg/skm24u,
+		/obj/item/gun/ballistic/automatic/shiptest_smg/skm24v,
+		/obj/item/gun/ballistic/automatic/shiptest_smg/mongrel,
+		/obj/item/gun/energy/shiptest/e80,
+	))
+		var/obj/item/gun/rifle = allocate(gun_type)
+		user.put_in_active_hand(rifle)
+		user.put_in_inactive_hand(sight)
+		TEST_ASSERT_EQUAL(rifle.click_alt_secondary(user), NONE, "Alt-RMB intercepted on [gun_type].")
+		TEST_ASSERT_EQUAL(sight.attempt_attachment(sight, user, rifle, list()), ITEM_INTERACT_SUCCESS, "Cannot mount a scope on [gun_type] by hand.")
+		TEST_ASSERT(sight.removal_action.Trigger(user), "Cannot remove scope from [gun_type].")
+		TEST_ASSERT(user.is_holding(sight), "Scope lost after removal from [gun_type].")
+		user.dropItemToGround(sight, TRUE)
+		user.dropItemToGround(rifle, TRUE)
+
+/datum/unit_test/shiptest_e80_controls/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/gun/energy/shiptest/e80/rifle = allocate(/obj/item/gun/energy/shiptest/e80)
+	user.put_in_active_hand(rifle)
+	TEST_ASSERT(rifle.can_shoot(), "The E-80 should start charged.")
+	rifle.attack_self_secondary(user)
+	TEST_ASSERT_EQUAL(rifle.select, 2, "Right-click did not switch the E-80 to laser mode.")
+	var/obj/item/stock_parts/power_store/cell/battery = rifle.cell
+	var/datum/component/ammo_hud/counter = rifle.GetComponent(/datum/component/ammo_hud)
+	var/atom/movable/screen/ammo_counter/display = allocate(/atom/movable/screen/ammo_counter)
+	counter.hud = display
+	counter.update_hud()
+	TEST_ASSERT(display.maptext, "Missing initial E-80 charge.")
+	var/datum/action/item_action/shiptest_remove_cell/eject_cell = locate() in rifle.actions
+	TEST_ASSERT(eject_cell.Trigger(user), "Cannot remove the E-80 cell.")
+	TEST_ASSERT(user.is_holding(battery) && !rifle.cell && !rifle.can_shoot(), "The E-80 did not eject its cell.")
+	TEST_ASSERT(!display.maptext, "Stale charge after battery removal.")
+	TEST_ASSERT_EQUAL(display.icon_state, "eammo_counter_empty", "Missing empty HUD state.")
+	TEST_ASSERT_EQUAL(rifle.inhand_icon_state, "e80_no_cell", "Empty E-80 still shows a cell.")
+	TEST_ASSERT_EQUAL(rifle.item_interaction(user, battery, list()), ITEM_INTERACT_SUCCESS, "Cannot insert a cell by hand.")
+	TEST_ASSERT(rifle.cell == battery && rifle.can_shoot() && display.maptext, "Power or charge display not restored.")
+	TEST_ASSERT_EQUAL(rifle.inhand_icon_state, "e80", "Inserted cell is missing from the hand sprite.")
+	for(var/hand in list(rifle.lefthand_file, rifle.righthand_file))
+		TEST_ASSERT(icon_exists(hand, "e80") && icon_exists(hand, "e80_no_cell"), "Missing E-80 hand sprites in [hand].")
+	TEST_ASSERT(icon_exists(rifle.icon, "e80") && icon_exists(rifle.icon, "e80_cell"), "Missing E-80 world sprites.")
+
+/datum/unit_test/shiptest_ctf_drop/Run()
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/gun/ctf = allocate(/obj/item/gun/ballistic/automatic/shiptest_smg/skm24/shiptest_ctf)
+	TEST_ASSERT(user.put_in_active_hand(ctf), "Cannot pick up CTF gun.")
+	TEST_ASSERT(!user.throw_item(run_loc_floor_top_right), "A DROPDEL weapon was thrown after deletion.")
+	TEST_ASSERT(QDELETED(ctf), "CTF drop behaviour was lost.")
+
 /datum/unit_test/shiptest_module_actions/Run()
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
 	var/obj/item/gun/ballistic/automatic/shiptest_hydra/rifle = allocate(/obj/item/gun/ballistic/automatic/shiptest_hydra)

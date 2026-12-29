@@ -267,8 +267,6 @@
 
 /obj/item/gun/ballistic/update_overlays()
 	. = ..()
-	if(rim_build)
-		return
 
 	if(selector_switch_icon)
 		if(burst_fire_selection)
@@ -562,8 +560,6 @@
 		balloon_alert(user, "[magazine_wording] unloaded")
 
 /obj/item/gun/ballistic/can_shoot()
-	if(rim_build && !rim_build.complete())
-		return FALSE
 	return chambered?.loaded_projectile
 
 /obj/item/gun/ballistic/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
@@ -593,9 +589,6 @@
 			return ITEM_INTERACT_FAILURE
 
 	if(istype(tool, /obj/item/suppressor))
-		if(rim_build)
-			balloon_alert(user, "установка через Alt + ПКМ!")
-			return ITEM_INTERACT_BLOCKING
 		if(!can_suppress)
 			balloon_alert(user, "[tool.name] doesn't fit!")
 			return ITEM_INTERACT_FAILURE

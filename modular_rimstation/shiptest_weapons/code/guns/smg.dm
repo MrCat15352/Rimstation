@@ -64,8 +64,6 @@
 		add_item_action(/datum/action/item_action/shiptest_fold_stock)
 	if(has_field_bipod)
 		add_item_action(/datum/action/item_action/shiptest_toggle_bipod)
-	if(istype(src, /obj/item/gun/ballistic/automatic/shiptest_smg/skm24) || istype(src, /obj/item/gun/ballistic/automatic/shiptest_smg/skm24u) || istype(src, /obj/item/gun/ballistic/automatic/shiptest_smg/skm24v) || istype(src, /obj/item/gun/ballistic/automatic/shiptest_smg/mongrel))
-		setup_rim_build("skm", initial(icon_state))
 
 /obj/item/gun/ballistic/automatic/shiptest_smg/Destroy()
 	fold_field_bipod(refresh = FALSE)

@@ -27,20 +27,12 @@
 		return NONE
 	if(host_weapon || !user.is_holding(gun))
 		return ITEM_INTERACT_BLOCKING
-	if(gun.rim_build)
-		gun.balloon_alert(user, "установка через Alt + ПКМ!")
-		return ITEM_INTERACT_BLOCKING
 	for(var/obj/item/shiptest_accessory/existing in gun)
 		if(existing.slot_category == slot_category)
 			balloon_alert(user, "slot occupied!")
 			return ITEM_INTERACT_BLOCKING
 	if(!user.transferItemToLoc(src, gun))
 		return ITEM_INTERACT_BLOCKING
-	finish_attachment(gun, user)
-	return ITEM_INTERACT_SUCCESS
-
-/// Caller validated the mount and transferred this accessory to the weapon.
-/obj/item/shiptest_accessory/proc/finish_attachment(obj/item/gun/gun, mob/living/user)
 	host_weapon = gun
 	if(needs_control(gun))
 		var/datum/action/item_action/shiptest_accessory_action/control = new(gun)
@@ -55,6 +47,7 @@
 	RegisterSignal(gun, COMSIG_ATOM_EXITED, PROC_REF(on_weapon_exit))
 	attached(user)
 	gun.update_appearance(UPDATE_OVERLAYS)
+	return ITEM_INTERACT_SUCCESS
 
 /obj/item/shiptest_accessory/proc/on_weapon_exit(datum/source, atom/movable/gone, direction)
 	SIGNAL_HANDLER
@@ -80,8 +73,6 @@
 
 /obj/item/shiptest_accessory/proc/on_weapon_overlay(datum/source, list/overlays)
 	SIGNAL_HANDLER
-	if(host_weapon?.rim_build && istype(src, /obj/item/shiptest_accessory/scope))
-		return // The same optic is drawn by the assembly in both sprite sets.
 	var/state = attached_state()
 	var/mutable_appearance/accessory_icon = mutable_appearance(icon, icon_exists(icon, state) ? state : icon_state)
 	switch(slot_category)
