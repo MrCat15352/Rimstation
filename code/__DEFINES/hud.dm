@@ -40,6 +40,7 @@
 
 // Hud keys for accessing hud objects
 #define HUD_MOB_TOGGLE_PALETTE "mob_toggle_palette"
+#define HUD_MOB_TOGGLE_ACTIONS "mob_toggle_actions"
 #define HUD_MOB_PALETTE_UP "mob_palette_up"
 #define HUD_MOB_PALETTE_DOWN "mob_palette_down"
 #define HUD_MOB_SCREENTIP "mob_screentips"

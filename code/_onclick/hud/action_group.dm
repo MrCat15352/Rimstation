@@ -89,6 +89,8 @@
 	var/visual_column = number % column_max
 	var/coord_col = "+[visual_column]"
 	var/coord_col_offset = 4 + 2 * (visual_column + 1)
+	if(location == SCRN_OBJ_IN_LIST)
+		coord_col_offset += 12 // Leave the first 18 pixels for the collapse tab and its margin.
 	return "WEST[coord_col]:[coord_col_offset],NORTH[coord_row]:-[pixel_north_offset]"
 
 /datum/action_group/proc/check_against_view()
@@ -174,11 +176,14 @@
 
 	palette.screen_loc = ui_action_palette_offset(actions_above)
 	var/action_count = length(owner?.mymob?.actions)
+	var/atom/movable/screen/toggle_actions/toggle = owner.screen_objects[HUD_MOB_TOGGLE_ACTIONS]
+	toggle.screen_loc = action_count ? "WEST+0:1,NORTH+0:-6" : null
+	var/show_palette = action_count && !toggle.is_collapsed()
 	var/our_row_count = round((length(actions) - 1) / column_max)
-	if(!action_count)
+	if(!show_palette)
 		palette.screen_loc = null
 
-	if(palette.expanded && action_count && our_row_count >= max_rows)
+	if(palette.expanded && show_palette && our_row_count >= max_rows)
 		scroll_down.screen_loc = ui_palette_scroll_offset(actions_above)
 		scroll_up.screen_loc = ui_palette_scroll_offset(actions_above)
 	else

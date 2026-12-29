@@ -17,6 +17,45 @@
 	REMOVE_TRAIT(dummy, TRAIT_SECURITY_HUD, TRAIT_SOURCE_UNIT_TESTS)
 	TEST_ASSERT(!testhud.hud_users_all_z_levels[dummy], "HUD not removed when trait of HUD was removed")
 
+/datum/unit_test/action_bar_collapse/Run()
+	var/mob/living/carbon/human/consistent/user = EASY_ALLOCATE()
+	user.mock_client = new()
+	user.set_hud_used(new user.hud_type(user))
+	var/datum/hud/display = user.hud_used
+	var/atom/movable/screen/toggle_actions/tab = display.screen_objects[HUD_MOB_TOGGLE_ACTIONS]
+	var/atom/movable/screen/button_palette/palette = display.screen_objects[HUD_MOB_TOGGLE_PALETTE]
+	var/datum/action/listed = allocate(/datum/action)
+	var/datum/action/pinned = allocate(/datum/action)
+	var/datum/action/stored = allocate(/datum/action)
+	listed.Grant(user)
+	pinned.Grant(user)
+	stored.Grant(user)
+	var/atom/movable/screen/movable/action_button/first = listed.viewers[display]
+	var/atom/movable/screen/movable/action_button/floating = pinned.viewers[display]
+	var/atom/movable/screen/movable/action_button/extra = stored.viewers[display]
+	display.position_action(floating, "WEST+4,NORTH-3")
+	display.position_action(extra, SCRN_OBJ_IN_PALETTE)
+	var/start_pos = first.screen_loc
+	var/pinned_pos = floating.screen_loc
+	TEST_ASSERT(tab.screen_loc && icon_exists(tab.icon, "collapse"), "Missing collapse tab")
+	TEST_ASSERT(tab.toggle(user), "Could not collapse action bar")
+	TEST_ASSERT(tab.screen_loc && tab.icon_state == "expand" && icon_exists(tab.icon, "expand"), "No way to restore actions")
+	TEST_ASSERT(!palette.screen_loc, "Palette left visible")
+	TEST_ASSERT_EQUAL(first.invisibility, INVISIBILITY_ABSTRACT, "Listed action still visible")
+	TEST_ASSERT_EQUAL(extra.invisibility, INVISIBILITY_ABSTRACT, "Palette action still visible")
+	TEST_ASSERT_EQUAL(floating.invisibility, INVISIBILITY_ABSTRACT, "Floating action still visible")
+	var/datum/action/added = allocate(/datum/action)
+	added.Grant(user)
+	var/atom/movable/screen/movable/action_button/late = added.viewers[display]
+	TEST_ASSERT_EQUAL(late.invisibility, INVISIBILITY_ABSTRACT, "New action bypassed collapse")
+	stored.Remove(user)
+	TEST_ASSERT(tab.toggle(user), "Could not expand action bar")
+	TEST_ASSERT(!first.invisibility && !floating.invisibility && !late.invisibility, "Actions failed to reappear")
+	TEST_ASSERT_EQUAL(first.screen_loc, start_pos, "Changed the listed button order")
+	TEST_ASSERT_EQUAL(floating.screen_loc, pinned_pos, "Changed a manually positioned button")
+	TEST_ASSERT(!stored.viewers[display], "Removed action was restored")
+	TEST_ASSERT(tab.icon_state == "collapse" && palette.screen_loc, "Incorrect expanded controls")
+
 ///We're gonna give every HUD type to a mob to see if they are missing action intent/health doll.
 ///This destroys the HUD of the mob we're using (but it doesn't matter cause it's a test)
 /datum/unit_test/verify_basic_huds

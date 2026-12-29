@@ -118,6 +118,7 @@ GLOBAL_LIST_INIT(available_erp_ui_styles, list(
 		erp_ui_style = erp_ui_style2icon(owner.client?.prefs?.read_preference(/datum/preference/choiced/ui_style)) //SKYRAT EDIT - ADDITION - ERP ICONS FIX
 
 	add_screen_object(/atom/movable/screen/button_palette, HUD_MOB_TOGGLE_PALETTE)
+	add_screen_object(/atom/movable/screen/toggle_actions, HUD_MOB_TOGGLE_ACTIONS)
 	add_screen_object(/atom/movable/screen/palette_scroll/down, HUD_MOB_PALETTE_DOWN)
 	add_screen_object(/atom/movable/screen/palette_scroll/up, HUD_MOB_PALETTE_UP)
 

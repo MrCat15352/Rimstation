@@ -3466,6 +3466,7 @@
 #include "code\game\turfs\open\misc.dm"
 #include "code\game\turfs\open\openspace.dm"
 #include "code\game\turfs\open\planet.dm"
+#include "modular_rimstation\code\modules\hud\action_bar.dm"
 #include "modular_rimstation\code\modules\colony_campaign\colonists\admin_verbs.dm"
 #include "modular_rimstation\code\modules\colony_campaign\colonists\binding.dm"
 #include "modular_rimstation\code\modules\colony_campaign\colonists\record.dm"

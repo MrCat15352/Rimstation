@@ -24,6 +24,12 @@
 	/// if observers can trigger this action at any time
 	var/allow_observer_click = FALSE
 
+/atom/movable/screen/movable/action_button/Initialize(mapload, datum/hud/hud_owner)
+	. = ..()
+	var/atom/movable/screen/toggle_actions/tab = hud_owner?.screen_objects[HUD_MOB_TOGGLE_ACTIONS]
+	if(tab?.is_collapsed())
+		invisibility = INVISIBILITY_ABSTRACT
+
 /atom/movable/screen/movable/action_button/Destroy()
 	if(our_hud)
 		var/mob/viewer = our_hud.mymob
@@ -388,6 +394,8 @@ GLOBAL_LIST_INIT(palette_removed_matrix, list(1.4,0,0,0, 0.7,0.4,0,0, 0.4,0,0.6,
 	set_expanded(!expanded)
 
 /atom/movable/screen/button_palette/proc/clicked_while_open(datum/source, atom/target, atom/location, control, params, mob/user)
+	if(target == our_hud.screen_objects[HUD_MOB_TOGGLE_ACTIONS])
+		return
 	if(istype(target, /atom/movable/screen/movable/action_button) || istype(target, /atom/movable/screen/palette_scroll) || target == src) // If you're clicking on an action button, or us, you can live
 		return
 	set_expanded(FALSE)

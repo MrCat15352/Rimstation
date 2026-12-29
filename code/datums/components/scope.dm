@@ -321,10 +321,15 @@
 	REMOVE_TRAIT(user, TRAIT_USER_SCOPED, REF(src))
 
 /datum/component/scope/proc/update_button()
-	if(QDELETED(scope_action) || !istype(scope_action, /datum/action/item_action/weapon_scope))
+	var/datum/action/item_action/weapon_sight/sight = scope_action
+	if(QDELETED(sight) || !istype(sight) || !sight.active_icon_state)
 		return
-	scope_action.button_icon_state = viewer ? "scope_on" : "scope_off"
-	scope_action.build_all_button_icons()
+	sight.button_icon_state = viewer ? sight.active_icon_state : initial(sight.button_icon_state)
+	sight.build_all_button_icons()
+
+/datum/action/item_action/weapon_sight
+	/// Optional icon while looking through this sight.
+	var/active_icon_state
 
 /// Use the standard item action group and its incapacitation checks.
 /datum/action/item_action/weapon_scope
@@ -333,6 +338,7 @@
 	desc = "Look along the sights of the weapon in your active hand. Turn to aim. Press again to lower the scope."
 	button_icon = 'modular_rimstation/icons/optics.dmi'
 	button_icon_state = "scope_off"
+	active_icon_state = "scope_on"
 
 /datum/action/item_action/weapon_sight/do_effect(trigger_flags)
 	var/obj/item/item = target

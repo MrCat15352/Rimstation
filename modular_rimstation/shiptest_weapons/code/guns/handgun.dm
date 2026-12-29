@@ -69,8 +69,9 @@
 	parent_type = /datum/action/item_action/weapon_sight
 	name = "Aim"
 	desc = "Steady the weapon with both hands and look along its sights."
-	button_icon = 'icons/hud/actions.dmi'
-	button_icon_state = "sniper_zoom"
+	button_icon = 'modular_rimstation/shiptest_weapons/icons/iron_sights.dmi'
+	button_icon_state = "aim_off"
+	active_icon_state = "aim_on"
 
 /datum/component/scope/shiptest_pistol
 	require_wield = TRUE
