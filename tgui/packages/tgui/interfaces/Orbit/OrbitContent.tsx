@@ -53,6 +53,11 @@ export function OrbitContent(props) {
       title: 'Ghosts',
     },
     {
+      color: 'teal',
+      content: data.maps,
+      title: 'Maps',
+    },
+    {
       content: data.misc,
       title: 'Misc',
     },

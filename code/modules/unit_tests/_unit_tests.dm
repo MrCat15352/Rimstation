@@ -273,6 +273,7 @@
 #include "omnitools.dm"
 #include "operating_table.dm"
 #include "optics.dm"
+#include "orbit_maps.dm"
 #include "orderable_items.dm"
 #include "organ_bodypart_shuffle.dm"
 #include "organs.dm"

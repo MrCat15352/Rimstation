@@ -23,23 +23,26 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 
 	switch(action)
 		if("orbit")
+			var/mob/dead/observer/user = ui.user
+			if(!isobserver(user))
+				return FALSE
 			var/ref = params["ref"]
 			var/auto_observe = params["auto_observe"]
 			var/atom/poi = SSpoints_of_interest.get_poi_atom_by_ref(ref)
+			var/obj/effect/landmark/orbit_map/destination = poi
 
 			if((ismob(poi) && !SSpoints_of_interest.is_valid_poi(poi, CALLBACK(src, PROC_REF(validate_mob_poi)))) \
+				|| (istype(destination) && !destination.available_to(user)) \
 				|| !SSpoints_of_interest.is_valid_poi(poi)
 			)
-				to_chat(usr, span_notice("That point of interest is no longer valid."))
+				to_chat(user, span_notice("That point of interest is no longer valid."))
 				return TRUE
 
-			var/mob/dead/observer/user = usr
 			user.ManualFollow(poi)
 			user.reset_perspective(null)
 			user.orbiting_ref = ref
-			if (auto_observe)
-				if (poi != user)
-					user.do_observe(poi)
+			if(auto_observe && ismob(poi) && poi != user)
+				user.do_observe(poi)
 			return TRUE
 		if ("refresh")
 			ui.send_full_update()
@@ -68,6 +71,7 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 	var/list/deadchat_controlled = list()
 	var/list/dead = list()
 	var/list/ghosts = list()
+	var/list/maps = list()
 	var/list/misc = list()
 	var/list/npcs = list()
 
@@ -120,6 +124,18 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 	for(var/name in new_other_pois)
 		var/atom/atom_poi = new_other_pois[name]
 
+		if(istype(atom_poi, /obj/effect/landmark/orbit_map))
+			var/obj/effect/landmark/orbit_map/destination = atom_poi
+			if(destination.available_to(user))
+				var/area/map_area = get_area(destination)
+				maps += list(list(
+					"ref" = REF(destination),
+					"full_name" = name,
+					"map_area" = map_area.name,
+					"extra" = destination.map_hint ? "Map: [destination.map_hint]" : "Area: [map_area.name]",
+				))
+			continue
+
 		// Deadchat Controlled objects are orbitable
 		if(atom_poi.GetComponent(/datum/component/deadchat_control))
 			var/number_of_orbiters = length(atom_poi.get_all_orbiters())
@@ -145,6 +161,7 @@ GLOBAL_DATUM_INIT(orbit_menu, /datum/orbit_menu, new)
 		"deadchat_controlled" = deadchat_controlled,
 		"dead" = dead,
 		"ghosts" = ghosts,
+		"maps" = maps,
 		"misc" = misc,
 		"npcs" = npcs,
 		"can_observe" = !HAS_TRAIT(user, TRAIT_NO_OBSERVE),

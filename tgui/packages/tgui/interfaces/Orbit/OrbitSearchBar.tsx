@@ -25,7 +25,7 @@ export function OrbitSearchBar(props) {
   const { act, data } = useBackend<OrbitData>();
 
   /** Gets a list of Observables, then filters the most relevant to orbit */
-  function orbitMostRelevant() {
+  function orbitMostRelevant(query: string) {
     const mostRelevant = [
       data.alive,
       data.antagonists,
@@ -33,11 +33,13 @@ export function OrbitSearchBar(props) {
       data.deadchat_controlled,
       data.dead,
       data.ghosts,
+      data.maps,
       data.misc,
       data.npcs,
     ]
       .flat()
-      .filter((observable) => isJobCkeyOrNameMatch(observable, searchQuery))
+      // The expensive input may still have a pending debounced onChange.
+      .filter((observable) => isJobCkeyOrNameMatch(observable, query))
       .sort(sortByOrbiters)[0];
 
     if (mostRelevant !== undefined) {

@@ -126,10 +126,11 @@ export function isJobCkeyOrNameMatch(
 ): boolean {
   if (!searchQuery) return true;
 
-  const { full_name, job, name, ckey } = observable;
+  const { full_name, job, name, ckey, map_area } = observable;
 
   return (
     full_name?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
+    map_area?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
     name?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
     job?.toLowerCase().includes(searchQuery?.toLowerCase()) ||
     ckey?.toLowerCase().includes(searchQuery?.toLowerCase()) ||

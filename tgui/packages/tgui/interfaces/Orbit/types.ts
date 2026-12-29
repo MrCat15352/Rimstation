@@ -18,6 +18,7 @@ export type OrbitData = {
   dead: Observable[];
   deadchat_controlled: Observable[];
   ghosts: Observable[];
+  maps: Observable[];
   misc: Observable[];
   npcs: Observable[];
   orbiting: Observable | null;
@@ -37,6 +38,7 @@ export type Observable = {
   mind_icon: string;
   mind_icon_state: string;
   job: string;
+  map_area: string;
   mind_job: string;
   mind_job_icon: string;
   name: string;

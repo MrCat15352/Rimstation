@@ -368,6 +368,25 @@ INITIALIZE_IMMEDIATE(/obj/effect/landmark/start/new_player)
 	name = "Observer-Start"
 	icon_state = "observer_start"
 
+/// Celadon Shiptest's Orbit map tokens. Mappers can override the default area name.
+/obj/effect/landmark/orbit_map
+	name = "Orbit map destination"
+	icon_state = "x4"
+	/// Optional mapper-provided detail shown in Orbit.
+	var/map_hint
+
+/obj/effect/landmark/orbit_map/Initialize(mapload)
+	. = ..()
+	if(name == initial(name))
+		var/area/destination = get_area(src)
+		name = destination?.name || name
+	// The POI element unregisters the marker when its map is unloaded.
+	SSpoints_of_interest.make_point_of_interest(src)
+
+/// Match ManualFollow's secret-level restriction when listing and selecting a destination.
+/obj/effect/landmark/orbit_map/proc/available_to(mob/user)
+	return isobserver(user) && isturf(loc) && (!is_secret_level(z) || user.client?.holder)
+
 //generic maintenance locations
 /obj/effect/landmark/generic_maintenance_landmark
 	name = "generic_maintenance_spawn"

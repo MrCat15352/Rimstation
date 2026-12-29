@@ -3048,6 +3048,14 @@
 	},
 /turf/open/floor/iron/grimy,
 /area/centcom/central_command_areas/admin)
+"lY" = (
+/obj/effect/landmark/orbit_map{
+	map_hint = "Shiptest Weapons Test Vendor";
+	name = "CentCom — Полигон"
+	},
+/obj/effect/turf_decal/stripes/red/line,
+/turf/open/floor/iron/dark/side,
+/area/centcom/central_command_areas/poligon)
 "lZ" = (
 /obj/machinery/vending/shiptest_weapon_test,
 /turf/open/floor/iron/dark,
@@ -63872,7 +63880,7 @@ hx
 pu
 qJ
 Sj
-Sc
+lY
 lZ
 sP
 cg
