@@ -78,6 +78,28 @@
 		user.dropItemToGround(sight, TRUE)
 		user.dropItemToGround(rifle, TRUE)
 
+/datum/unit_test/shiptest_weapon_hud/Run()
+	var/mob/living/carbon/human/consistent/user = EASY_ALLOCATE()
+	user.mock_client = new()
+	user.set_hud_used(new user.hud_type(user))
+	var/atom/movable/screen/ammo_counter/display = user.hud_used.screen_objects[HUD_MOB_AMMO_COUNTER]
+	var/obj/item/weldingtool/welder = allocate(/obj/item/weldingtool)
+	TEST_ASSERT(user.put_in_active_hand(welder), "Could not equip welder.")
+	TEST_ASSERT_EQUAL(display.invisibility, 0, "The welder lost its fuel display.")
+	user.dropItemToGround(welder, TRUE)
+	for(var/gun_type in list(
+		/obj/item/gun/ballistic/automatic/pistol,
+		/obj/item/gun/ballistic/automatic/shiptest_smg/skm24,
+		/obj/item/gun/energy/shiptest/e80,
+	))
+		var/obj/item/gun/weapon = allocate(gun_type)
+		TEST_ASSERT(user.put_in_active_hand(weapon), "Could not equip [gun_type].")
+		TEST_ASSERT_NULL(weapon.GetComponent(/datum/component/ammo_hud), "Unexpected weapon counter on [gun_type].")
+		TEST_ASSERT_EQUAL(display.invisibility, INVISIBILITY_ABSTRACT, "Weapon readout visible on [gun_type].")
+		for(var/datum/action/action as anything in weapon.actions)
+			TEST_ASSERT(action.name != "Check Ammunition" && action.name != "Check Charge", "Counter action present on [gun_type].")
+		user.dropItemToGround(weapon, TRUE)
+
 /datum/unit_test/shiptest_e80_controls/Run()
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
 	var/obj/item/gun/energy/shiptest/e80/rifle = allocate(/obj/item/gun/energy/shiptest/e80)
@@ -86,19 +108,14 @@
 	rifle.attack_self_secondary(user)
 	TEST_ASSERT_EQUAL(rifle.select, 2, "Right-click did not switch the E-80 to laser mode.")
 	var/obj/item/stock_parts/power_store/cell/battery = rifle.cell
-	var/datum/component/ammo_hud/counter = rifle.GetComponent(/datum/component/ammo_hud)
-	var/atom/movable/screen/ammo_counter/display = allocate(/atom/movable/screen/ammo_counter)
-	counter.hud = display
-	counter.update_hud()
-	TEST_ASSERT(display.maptext, "Missing initial E-80 charge.")
+	var/initial_charge = battery.charge
 	var/datum/action/item_action/shiptest_remove_cell/eject_cell = locate() in rifle.actions
 	TEST_ASSERT(eject_cell.Trigger(user), "Cannot remove the E-80 cell.")
 	TEST_ASSERT(user.is_holding(battery) && !rifle.cell && !rifle.can_shoot(), "The E-80 did not eject its cell.")
-	TEST_ASSERT(!display.maptext, "Stale charge after battery removal.")
-	TEST_ASSERT_EQUAL(display.icon_state, "eammo_counter_empty", "Missing empty HUD state.")
 	TEST_ASSERT_EQUAL(rifle.inhand_icon_state, "e80_no_cell", "Empty E-80 still shows a cell.")
 	TEST_ASSERT_EQUAL(rifle.item_interaction(user, battery, list()), ITEM_INTERACT_SUCCESS, "Cannot insert a cell by hand.")
-	TEST_ASSERT(rifle.cell == battery && rifle.can_shoot() && display.maptext, "Power or charge display not restored.")
+	TEST_ASSERT(rifle.cell == battery && rifle.can_shoot(), "Power not restored.")
+	TEST_ASSERT_EQUAL(battery.charge, initial_charge, "Reinserting the cell changed its charge.")
 	TEST_ASSERT_EQUAL(rifle.inhand_icon_state, "e80", "Inserted cell is missing from the hand sprite.")
 	for(var/hand in list(rifle.lefthand_file, rifle.righthand_file))
 		TEST_ASSERT(icon_exists(hand, "e80") && icon_exists(hand, "e80_no_cell"), "Missing E-80 hand sprites in [hand].")

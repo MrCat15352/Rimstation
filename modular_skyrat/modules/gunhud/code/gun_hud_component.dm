@@ -160,14 +160,7 @@
 		hud.set_hud(backing_color, oth_o, oth_t, oth_h, indicator)
 
 
-/obj/item/gun/ballistic/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/ammo_hud)
-
-/obj/item/gun/energy/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/ammo_hud)
-
+// Only welders use the shared readout by default.
 /obj/item/weldingtool/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/ammo_hud)

@@ -4,7 +4,7 @@ MODULE ID: GUNHUD
 
 ### Description:
 
-Adds a dynamic hud system for energy and some ballistics guns.
+The shared readout displays welding fuel. Rimstation does not attach the component to ballistic or energy weapons by default.
 
 ### TG Proc Changes:
 - N/A
